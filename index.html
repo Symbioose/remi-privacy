@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<!--
+  Privacy policy of « Rémi: Real Spoken French » (code name pierre). One static page, no external
+  resources, readable without JavaScript (all four languages then show one after the other).
+  Written from the code on 2026-12-05: server/src/app.ts, providers/*, usage.ts, costs.ts, friends.ts,
+  entitlement.ts, free-quota.ts, app/src/lib/{api,store,purchases,reminders,duo,cloud}.ts.
+  D31 (2026-12-05): progress backed up to the learner's own iCloud key-value store (sections 3, 6, 10).
+  If the code changes what leaves the phone or what the server keeps, update all four languages.
+
+  TODO(owner) before publishing, replace in ALL FOUR languages (search for "[" and for <mark>):
+    [Publisher legal name]   legal name of the publisher (person or company)
+    [postal address]         postal address of the publisher
+    privacy@[domain]         a real, monitored contact address (appears in each language)
+  Hosting (D30, 2026-12-05): Cloudflare Workers (global network), server data in Cloudflare D1 in Asia-Pacific,
+  Workers Logs kept 7 days at most. The page itself is served by the same Worker at /privacy.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index, follow">
+<meta name="description" content="Privacy policy of Rémi: Real Spoken French, the iPhone app where you speak French with a Parisian pigeon.">
+<title>Privacy Policy · Rémi: Real Spoken French</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='38' rx='26' ry='14' fill='%23D93A3F'/%3E%3Crect x='29' y='14' width='6' height='12' rx='3' fill='%23B42B31'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #FFF8EE;          /* cream paper (app theme bg) */
+    --bg-deep: #F6EBDA;
+    --paper: #FFFFFF;
+    --ink: #26324A;         /* 12.6:1 on bg */
+    --ink-soft: #4A5672;    /* 7.3:1 */
+    --muted: #636776;       /* 5.3:1 */
+    --line: #EADFCB;
+    --red: #D93A3F;         /* Rémi's beret */
+    --red-text: #B42B31;    /* links and accents on cream */
+    --red-soft: #FCE9E7;
+    --gold-soft: #FFF1D6;
+    --gold-text: #965E10;
+    --shadow: 0 6px 18px rgba(91, 69, 36, 0.08);
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1D2640;
+      --bg-deep: #232D4B;
+      --paper: #26304F;
+      --ink: #F4ECDD;
+      --ink-soft: #D3D8E6;
+      --muted: #B3BACB;
+      --line: #3A456B;
+      --red: #F0767A;
+      --red-text: #FF9EA0;
+      --red-soft: #3B2B44;
+      --gold-soft: #3A3526;
+      --gold-text: #F2C46F;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 var(--sans);
+  }
+  :lang(yue) { font-family: -apple-system, "PingFang HK", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  :lang(zh-Hant) { font-family: -apple-system, "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  :lang(zh-Hans) { font-family: -apple-system, "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+  a { color: var(--red-text); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; border-radius: 6px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--paper); padding: .5rem .8rem; }
+
+  .top {
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner { max-width: 46rem; margin: 0 auto; padding: .6rem 1.1rem; display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: .5rem; font-family: var(--serif); font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; margin-right: auto; }
+  .brand svg { width: 1.7rem; height: 1.7rem; flex: none; }
+  .langs { display: flex; gap: .3rem; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+  .langs a {
+    display: inline-block; min-height: 2.4rem; padding: .35rem .75rem; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none;
+    font-size: .93rem; line-height: 1.6;
+  }
+  .langs a[aria-current="true"] { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { .langs a[aria-current="true"] { color: #1D2640; } }
+
+  main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.1rem 4rem; }
+  article + article { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 2px dashed var(--line); }
+  .js article + article { margin-top: 0; padding-top: 0; border-top: 0; }
+  .kicker { margin: 0; color: var(--red-text); font-weight: 600; letter-spacing: .02em; font-size: .95rem; }
+  h1 { font-family: var(--serif); font-size: clamp(2rem, 6vw, 2.6rem); line-height: 1.15; margin: .2rem 0 .4rem; }
+  :lang(yue) h1, :lang(zh) h1, :lang(yue) h2, :lang(zh) h2, :lang(yue) h3, :lang(zh) h3 { font-family: inherit; }
+  .meta { color: var(--muted); margin: 0 0 1.4rem; font-size: .95rem; }
+  h2 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.3; margin: 2.4rem 0 .6rem; }
+  h3 { font-size: 1.05rem; margin: 1.4rem 0 .3rem; }
+  p, ul, dl { margin: 0 0 1rem; }
+  ul { padding-left: 1.25rem; }
+  li { margin: .3rem 0; }
+  .lede { font-size: 1.08rem; color: var(--ink-soft); }
+  .glance { background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--red); border-radius: 16px; padding: 1rem 1.2rem .4rem; box-shadow: var(--shadow); }
+  .glance h2 { margin-top: .2rem; }
+  .cards { display: grid; gap: .8rem; margin: 0 0 1rem; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: .9rem 1.1rem .2rem; box-shadow: var(--shadow); }
+  .card h3 { margin-top: 0; }
+  .card p { font-size: .97rem; }
+  dl.ret { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: .3rem 1.1rem; box-shadow: var(--shadow); }
+  dl.ret dt { font-weight: 650; margin-top: .8rem; }
+  dl.ret dd { margin: .15rem 0 .8rem; color: var(--ink-soft); padding-bottom: .8rem; border-bottom: 1px solid var(--line); }
+  dl.ret dd:last-child { border-bottom: 0; }
+  mark.todo { background: var(--gold-soft); color: var(--gold-text); padding: 0 .2em; border-radius: 4px; font-weight: 600; }
+  .note { font-size: .93rem; color: var(--muted); }
+  footer { max-width: 46rem; margin: 0 auto; padding: 0 1.1rem 3rem; color: var(--muted); font-size: .9rem; }
+  @media print { .top { position: static; } .langs { display: none; } article[hidden] { display: block !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#content">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="32" cy="40" rx="27" ry="13" fill="#D93A3F"/><ellipse cx="32" cy="36" rx="22" ry="8" fill="#E25A5E" opacity=".55"/><rect x="29" y="17" width="6" height="13" rx="3" fill="#B42B31"/></svg>
+      <span>Rémi</span>
+    </a>
+    <nav aria-label="Language · 語言 · 语言">
+      <ul class="langs">
+        <li><a href="#en" hreflang="en" lang="en" data-lang="en">English</a></li>
+        <li><a href="#yue" hreflang="yue-Hant-HK" lang="yue-Hant-HK" data-lang="yue">廣東話</a></li>
+        <li><a href="#zh-Hant" hreflang="zh-Hant-TW" lang="zh-Hant-TW" data-lang="zh-Hant">繁體中文</a></li>
+        <li><a href="#zh-Hans" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+
+<!-- ======================================================================= ENGLISH -->
+<article id="en" lang="en" data-title="Privacy Policy · Rémi: Real Spoken French">
+  <header>
+    <p class="kicker">Rémi: Real Spoken French</p>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: 5 December 2026</p>
+  </header>
+  <p class="lede">Rémi is an iPhone app where you practise spoken French by talking with Rémi, a Parisian pigeon brought to life by AI. This policy explains in plain words what data the app uses, where it goes, how long it is kept and what you can do about it. It describes what the app and our server actually do.</p>
+
+  <section class="glance">
+    <h2>At a glance</h2>
+    <ul>
+      <li><strong>No account.</strong> No email, no password, no sign-in. The app identifies itself with a random ID it creates on your phone.</li>
+      <li><strong>Your voice and your words</strong> pass through our server to AI services that transcribe them and write Rémi's replies. Our server does not save your recordings or your conversations.</li>
+      <li><strong>Your notebook, your progress and what Rémi and the people you meet in the app remember about you</strong> are stored on your phone, and backed up to your own iCloud so a new iPhone or a reinstall finds them again. We never see that copy.</li>
+      <li><strong>No ads, no tracking,</strong> no analytics or advertising SDKs. We don't sell or share your personal information.</li>
+      <li><strong>Subscriptions</strong> are handled by Apple and RevenueCat. We never see your payment details.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>1. Who we are</h2>
+    <p>The app is published by <mark class="todo">[Publisher legal name]</mark>, <mark class="todo">[postal address]</mark> ("we", "us"). We are the controller (in Hong Kong, the "data user") of the personal data described here. Contact: <mark class="todo">privacy@[domain]</mark>.</p>
+  </section>
+
+  <section>
+    <h2>2. What we use, and why</h2>
+
+    <h3>2.1 A random app ID</h3>
+    <p>On first launch, the app creates a random identifier (it looks like <code>dev_…</code>). It is not your name, phone number, a hardware ID or the advertising ID (IDFA). The app sends it with every request to our server, and RevenueCat uses it as your anonymous customer ID. We use it to check your subscription, apply the daily fair-use limit, run the Carrier pigeon duo streak and protect the service from abuse. You can see it at the bottom of the <strong>Me</strong> tab, under « Your app ID (for privacy requests) »; tap it to copy or share it.</p>
+
+    <h3>2.2 Your voice</h3>
+    <p>The app records only while you hold the microphone button, and only after you have allowed microphone access. The recording goes to our server, which forwards it to Deepgram to turn it into text. This is used for conversations and for pronunciation checks (onboarding and challenges). Our server holds the recording in memory only while it handles the request: it never writes it to disk or to its logs. You can type instead of speaking.</p>
+
+    <h3>2.3 What you say or type, and the conversation context</h3>
+    <p>To write Rémi's reply, our server sends OpenAI: your line (transcribed or typed); the earlier lines of the current conversation; the first name you gave, if any; your level and learning goals; the facts Rémi remembers about you (for example your city, your job or your travel plans, which are stored on your phone); in a scene with one of the people of the app (the baker, the waiter…), the two or three short notes that person remembers about you (for example « takes his baguette well done » or « trip to Lyon in April »), also stored on your phone and sent only for that person's scene; the expression of the day and a few saved phrases to practise; your local hour and the number of days since your last conversation (for Rémi's greeting); and the app language. When a conversation ends, it is sent again to write your summary and, in a scene with one of the people of the app, what that person will remember about you and how they will greet you next time (returned to your phone, not kept by our server). Our server does not store any of this, and no identifier is sent to OpenAI with it. Please don't tell Rémi anything sensitive (health, finances, passwords and so on).</p>
+
+    <h3>2.4 Rémi's voice</h3>
+    <p>The French lines Rémi speaks (his replies, suggestions, corrected versions of your sentences, and notebook phrases you tap to hear) are sent as text to ElevenLabs, or to OpenAI's text-to-speech service when ElevenLabs is not available, which return audio. We keep that audio in a cache on our server so the same line is not produced twice. Cached files are named with a code computed from the text, carry no identifier and are not linked to you; a line can still contain something said in the conversation, such as your first name. When the server voice is unavailable, the app uses your iPhone's built-in voice.</p>
+
+    <h3>2.5 Usage counters</h3>
+    <p>Our server counts the seconds of conversation per app ID each day, to apply a daily fair-use limit (currently 20 minutes). It also writes one record per conversation session for cost accounting: the app ID, start and end time, number of turns, the amount of AI processing used (tokens, characters, seconds) and the estimated cost. These records contain no text and no audio. A few short-lived counters (free onboarding checks per day, rate limits) are deleted after two days at most, and a 5-minute cache of your subscription status is kept in memory only.</p>
+
+    <h3>2.6 Carrier pigeon duo (optional)</h3>
+    <p>If you create an invite or join a friend, our server stores, under your app ID: the display name you choose (1 to 20 characters), an emoji, your time-zone offset from UTC and your last four practice days, plus the invite code and your shared streak. Your friend sees your name, your emoji, whether you practised today and the streak. Nothing from your conversations is shared.</p>
+
+    <h3>2.7 Subscriptions</h3>
+    <p>Purchases go through Apple's App Store. The RevenueCat SDK in the app, and our server when it checks your subscription, exchange your anonymous app ID and purchase history (product, dates, status) with RevenueCat. The SDK also sends technical data such as device model, system version, app version and store country; see RevenueCat's policy. We never receive your name, your Apple Account or your card details.</p>
+
+    <h3>2.8 Technical logs</h3>
+    <p>Our server logs each request's method, path, status code and duration, and the error messages returned by providers. These logs don't contain your recordings, your messages or Rémi's replies. As with any internet service, your IP address is used to send the answer back to your phone; our server code does not record it, but Cloudflare, which hosts our server, may keep it in its own request logs, together with the request's details (such as the address called and the app ID sent with it).</p>
+
+    <p class="note">If you don't provide a piece of data: without microphone access you can still type; without the random app ID the app cannot use our server; the first name and the duo are optional.</p>
+  </section>
+
+  <section>
+    <h2>3. What stays on your phone</h2>
+    <p>These are stored only in the app's storage on your iPhone: your profile (first name, level, goals), what Rémi remembers about you, what the people you met in the app remember about you (at most three short notes each, and their next greeting), your notebook, your progress (streak, baguettes, map, postcards, stamps, records, including your longest line), your review schedule and your settings. Reminders are local notifications scheduled by your phone: no push token is sent anywhere. You can delete what Rémi remembers in the <strong>Me</strong> tab, one item at a time or all at once (« Forget everything » also makes the people you met forget you), and what each person remembers in the <strong>Notebook</strong> tab, under « People », one item at a time. « Delete everything on this phone », at the bottom of the same tab, erases all of it (and leaves your duo, if you have one) and starts the app again from the beginning. This data may be included in your own iPhone backups, which you control, but it is not copied to our server, so we cannot restore it for you.</p>
+    <p><strong>Your iCloud copy.</strong> If iCloud is on for your iPhone, the app also keeps a copy of all of this (except the cache of the day's scenes and your subscription status, which is checked again with Apple and RevenueCat) in your own iCloud, in the app's iCloud key-value storage, so that a new iPhone or a reinstall of the app finds your progress again, with no account or sign-in. It goes from your phone to Apple directly, under your own iCloud account and Apple's terms: it never passes through our server, and we cannot see, read or restore it. If you use Rémi on two iPhones with the same Apple Account, the most recent progress is kept on both (your best streak never goes down). Deleting the app deletes what is on the phone but not this copy; « Delete everything on this phone » deletes it too. If iCloud is off, nothing is copied.</p>
+  </section>
+
+  <section>
+    <h2>4. Who processes your data for us</h2>
+    <p>We use these service providers. Apart from RevenueCat and our hosting provider, none of them receives your app ID from us.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>OpenAI (United States)</h3>
+        <p><strong>Receives:</strong> the conversation text and context in 2.3; Rémi's lines when it provides his voice (2.4).<br>
+        <strong>Retention:</strong> under OpenAI's API terms, API data is not used to train its models by default, and inputs and outputs may be kept for up to 30 days to provide the service and detect abuse, then deleted unless the law requires otherwise.<br>
+        <a href="https://openai.com/enterprise-privacy/" rel="noopener">OpenAI API data privacy</a> · <a href="https://openai.com/policies/privacy-policy/" rel="noopener">Privacy policy</a></p>
+      </div>
+      <div class="card">
+        <h3>Deepgram (United States)</h3>
+        <p><strong>Receives:</strong> your voice recordings (2.2).<br>
+        <strong>Retention:</strong> every request is sent with Deepgram's opt-out from its Model Improvement Program, so recordings are not used to improve its models. Deepgram states that data from opted-out requests is kept only as long as needed to process the request.<br>
+        <a href="https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program" rel="noopener">Model Improvement Program</a> · <a href="https://deepgram.com/privacy" rel="noopener">Privacy policy</a></p>
+      </div>
+      <div class="card">
+        <h3>ElevenLabs</h3>
+        <p><strong>Receives:</strong> the text of Rémi's lines to be spoken (2.4), with no identifier.<br>
+        <strong>Retention:</strong> under ElevenLabs' own policy.<br>
+        <a href="https://elevenlabs.io/privacy-policy" rel="noopener">Privacy policy</a></p>
+      </div>
+      <div class="card">
+        <h3>RevenueCat (United States)</h3>
+        <p><strong>Receives:</strong> your anonymous app ID, purchase history and technical device data (2.7).<br>
+        <strong>Retention:</strong> under RevenueCat's policy.<br>
+        <a href="https://www.revenuecat.com/privacy" rel="noopener">Privacy policy</a></p>
+      </div>
+      <div class="card">
+        <h3>Apple</h3>
+        <p><strong>Handles:</strong> the App Store, payment and subscription management, under your Apple Account.<br>
+        <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple privacy policy</a></p>
+      </div>
+      <div class="card">
+        <h3>Cloudflare (United States; global network)</h3>
+        <p><strong>Handles:</strong> runs our server on its global network (each request is handled in a Cloudflare data centre, usually one near you) and stores the server data described in this policy in a Cloudflare D1 database located in the Asia-Pacific region.<br>
+        <strong>Retention:</strong> as described in section 6; its request logs are kept for 7 days at most.<br>
+        <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Privacy policy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. What we don't do</h2>
+    <ul>
+      <li>No account, email, phone number, contacts, photos, location or health data.</li>
+      <li>No advertising, no ad SDKs, no advertising ID (IDFA), no tracking across other companies' apps or websites.</li>
+      <li>No analytics or crash-reporting SDKs.</li>
+      <li>We don't sell or share your personal information (including in the sense of California law), and we don't use it for targeted advertising.</li>
+      <li>We don't use your conversations to train AI models, and with the settings described above our providers don't either.</li>
+      <li>No decisions with legal or similarly significant effects are made by automated means: the AI only writes Rémi's replies and feedback.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. How long data is kept</h2>
+    <dl class="ret">
+      <dt>Voice recordings</dt>
+      <dd>Our server: not stored (in memory only while the request is handled). Deepgram: only as long as needed to process the request.</dd>
+      <dt>Conversation text and context</dt>
+      <dd>Our server: not stored. OpenAI: up to 30 days, as described above.</dd>
+      <dt>Cache of Rémi's voice</dt>
+      <dd>A file not used for 90 days is deleted automatically. The cache also has a size limit, beyond which the least recently used files are deleted first.</dd>
+      <dt>Daily conversation counter</dt>
+      <dd>Today only (UTC day); earlier days are deleted automatically.</dd>
+      <dt>Session cost records</dt>
+      <dd>90 days, then deleted automatically. You can ask us to delete the records for your app ID sooner.</dd>
+      <dt>Carrier pigeon duo</dt>
+      <dd>While your invite is open (7 days at most) or your duo exists. Deleted when either of you leaves the duo (« Delete everything on this phone » leaves it too), when an invite expires, or automatically when neither of you has practised for 60 days.</dd>
+      <dt>Subscription data</dt>
+      <dd>Kept by Apple and RevenueCat under their policies and legal obligations (for example tax records).</dd>
+      <dt>Server logs</dt>
+      <dd>7 days at most (Cloudflare Workers Logs), then deleted automatically.</dd>
+      <dt>Data on your phone</dt>
+      <dd>Until you delete it in the app (« Delete everything on this phone » in the Me tab) or delete the app.</dd>
+      <dt>The copy in your iCloud</dt>
+      <dd>Until « Delete everything on this phone » in the Me tab, which deletes it. Deleting the app alone keeps it, so that reinstalling finds your progress again. It is in your iCloud, not with us.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>7. Legal bases (EEA and UK)</h2>
+    <ul>
+      <li><strong>Contract:</strong> to provide the app you asked for: conversations, transcription, Rémi's voice, subscriptions and the duo.</li>
+      <li><strong>Consent:</strong> for microphone access and voice recordings. You can withdraw it at any time by turning off microphone access in iOS Settings and typing instead.</li>
+      <li><strong>Legitimate interests:</strong> the fair-use limit, cost accounting, the voice cache, security and abuse prevention.</li>
+      <li><strong>Legal obligation:</strong> purchase records kept by Apple and RevenueCat.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. International transfers</h2>
+    <p>Our server runs on Cloudflare's global network: each request is handled in a Cloudflare data centre, usually one near you, and the server data described in this policy is stored in a Cloudflare D1 database in the Asia-Pacific region. OpenAI, Deepgram, ElevenLabs and RevenueCat process data mainly in the United States. Your data may therefore be transferred outside the country where you live, including outside Hong Kong, Taiwan or the European Economic Area, for the purposes in this policy. Where the law requires it, these transfers rely on safeguards such as the European Commission's Standard Contractual Clauses included in the providers' data processing terms.</p>
+  </section>
+
+  <section>
+    <h2>9. Children</h2>
+    <p>The app is not directed at children under 13, and we don't knowingly collect their data. If you are under the age of digital consent in your country (up to 16 in some EU countries), use the app only with a parent's permission. If you think a child has used the app, contact us and we will delete the data we can find.</p>
+  </section>
+
+  <section>
+    <h2>10. Your rights</h2>
+    <p>Depending on where you live (GDPR and UK GDPR, Hong Kong's Personal Data (Privacy) Ordinance, Taiwan's Personal Data Protection Act, California's CCPA and similar laws), you may ask to access or get a copy of your data, correct it, delete it, restrict or object to its processing, receive it in a portable format, or have us stop collecting, processing or using it, and you may withdraw your consent. We will not treat you differently for using these rights. Requests are free.</p>
+    <h3>How to use them</h3>
+    <ul>
+      <li><strong>On your phone:</strong> delete what Rémi remembers in the Me tab and what the people you met remember in Notebook › People, or erase everything, the iCloud copy included, with « Delete everything on this phone » at the bottom of that tab (deleting the app erases what is on the phone, not the iCloud copy).</li>
+      <li><strong>Duo:</strong> leave the duo in the app; its data is deleted at once.</li>
+      <li><strong>Subscription:</strong> manage or cancel it in iPhone Settings › Apple Account › Subscriptions.</li>
+      <li><strong>Data on our server:</strong> since there is no account, the only link between that data and you is the random app ID. Copy it from the bottom of the Me tab (« Your app ID (for privacy requests) ») and send it to <mark class="todo">privacy@[domain]</mark> with your request: we will find and delete the matching records. If you no longer have it (for example after deleting the app), tell us roughly when you used the app and, if you can, your duo display name, and we will do our best. Data that is not linked to any ID (such as the voice cache) cannot be traced back to you.</li>
+    </ul>
+    <p>We reply within 15 days to requests to see or copy your data and within 30 days to other requests, and we will tell you if we need more time where the law allows it. You can also complain to a data protection authority, for example your national authority in the EU, the ICO in the UK, the Office of the Privacy Commissioner for Personal Data (PCPD) in Hong Kong, or the competent authority in Taiwan.</p>
+  </section>
+
+  <section>
+    <h2>11. Security</h2>
+    <p>Connections between the app and our server are encrypted (HTTPS). Provider API keys stay on our server and are never in the app. We collect as little as we can, use a random ID instead of personal details, and serve cached voice files only at unguessable addresses. No system is perfectly secure; if a breach affects your data, we will notify you and the authorities as the law requires.</p>
+  </section>
+
+  <section>
+    <h2>12. Changes to this policy</h2>
+    <p>We will update this page and its effective date when our practices change. If a change is significant, we will also tell you in the app or in its App Store listing.</p>
+  </section>
+
+  <section>
+    <h2>13. Contact</h2>
+    <p><mark class="todo">[Publisher legal name]</mark>, <mark class="todo">[postal address]</mark> · <mark class="todo">privacy@[domain]</mark></p>
+  </section>
+</article>
+
+<!-- ======================================================================= 廣東話 (Hong Kong) -->
+<article id="yue" lang="yue-Hant-HK" data-title="私隱政策 · Rémi：同巴黎鴿子講法文">
+  <header>
+    <p class="kicker">Rémi：同巴黎鴿子講法文</p>
+    <h1>私隱政策</h1>
+    <p class="meta">生效日期：2026 年 12 月 5 日</p>
+  </header>
+  <p class="lede">Rémi 是一個 iPhone 應用程式，讓你透過與由 AI 演繹的巴黎鴿子 Rémi 對話，練習地道法文口語。本政策以淺白文字說明本 App 使用哪些資料、資料傳往何處、保留多久，以及你可以怎樣處理。內容按本 App 及我們伺服器的實際運作撰寫。</p>
+
+  <section class="glance">
+    <h2>重點一覽</h2>
+    <ul>
+      <li><strong>無需帳户。</strong>不需要電郵、密碼或登入。App 只會使用一個在你手機上隨機產生的識別碼。</li>
+      <li><strong>你的聲音及你所講的內容</strong>會經我們的伺服器交畀 AI 服務，用作轉換文字及撰寫 Rémi 的回覆。我們的伺服器不會儲存你的錄音或對話。</li>
+      <li><strong>你的收藏、學習進度，以及 Rémi 同你喺 App 入面識嘅人記得關於你的事</strong>都儲存在你的手機內，並會備份到你自己的 iCloud，換新 iPhone 或重新安裝時都可以搵返。我們看不到這份備份。</li>
+      <li><strong>沒有廣告、沒有追蹤</strong>，亦沒有任何分析或廣告 SDK。我們不會出售或分享你的個人資料。</li>
+      <li><strong>訂閱</strong>由 Apple 及 RevenueCat 處理，我們不會接觸到你的付款資料。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>1. 我們是誰</h2>
+    <p>本 App 由 <mark class="todo">[Publisher legal name]</mark>（地址：<mark class="todo">[postal address]</mark>，下稱「我們」）發佈。就本政策所述的個人資料而言，我們是《個人資料（私隱）條例》下的「資料使用者」（即歐盟法例下的資料控制者）。聯絡電郵：<mark class="todo">privacy@[domain]</mark>。</p>
+  </section>
+
+  <section>
+    <h2>2. 我們使用哪些資料及原因</h2>
+
+    <h3>2.1 隨機 App 識別碼</h3>
+    <p>首次開啟時，App 會產生一個隨機識別碼（格式類似 <code>dev_…</code>）。它不是你的姓名、電話號碼、硬件識別碼或廣告識別碼（IDFA）。App 每次連接我們的伺服器都會附上此識別碼，RevenueCat 亦以它作為你的匿名客户編號。我們用它來核實訂閱、執行每日合理使用上限、運作「信鴿拍檔」連續紀錄，以及防止濫用。你可在「我」分頁底部「你嘅 App ID（提出私隱要求時用）」查看此識別碼，輕按即可複製或分享。</p>
+
+    <h3>2.2 你的聲音</h3>
+    <p>App 只會在你按住咪高峰按鈕時錄音，而且必須先得到你授權使用咪高峰。錄音會傳送至我們的伺服器，再轉交 Deepgram 轉換成文字，用於對話及發音檢查（新手設定及挑戰）。我們的伺服器只會在處理該次請求期間把錄音暫存於記憶體，絕不會寫入硬碟或記錄檔。你亦可以改用打字。</p>
+
+    <h3>2.3 你所講或所打的內容及對話背景</h3>
+    <p>為撰寫 Rémi 的回覆，我們的伺服器會把以下資料傳送畀 OpenAI：你這一句（轉換的文字或你打的字）；今次對話較早的內容；你提供的名字（如有）；你的程度及學習目標；Rémi 記得關於你的事（例如居住城市、職業或旅行計劃，儲存在你的手機內）；如果場景入面有 App 裏面嘅人物（例如麵包師傅、侍應），亦會傳送該人物記得關於你的兩三項簡短筆記（例如「傳統法棍要烘脆啲」、「四月去里昂旅行」），同樣儲存在你的手機內，而且只會喺該人物嘅場景傳送；今日的地道表達及數句待練習的收藏句子；你當地的時間（以小時計）及距離上次對話的日數（用於 Rémi 的開場白）；以及 App 語言。對話結束時，整段對話會再傳送一次，以製作你的總結；如場景有 App 人物，亦會一併寫出該人物會記得你的事及下次的招呼語（傳回你的手機，我們的伺服器不會保留）。我們的伺服器不會儲存以上任何內容，傳送畀 OpenAI 時亦不會附上任何識別碼。請勿向 Rémi 透露敏感資料（例如健康、財務狀況或密碼）。</p>
+
+    <h3>2.4 Rémi 的聲音</h3>
+    <p>Rémi 讀出的法文句子（包括他的回覆、建議、你句子的修正版本，以及你點擊收聽的收藏句子）會以文字形式傳送至 ElevenLabs；如 ElevenLabs 未能使用，則改用 OpenAI 的語音合成服務，以產生語音。我們會把語音存放於伺服器上的快取，避免同一句重複產生。快取檔案以根據文字計算出的代碼命名，不附任何識別碼，亦不會與你連結；不過句子本身仍可能包含對話中提及的內容，例如你的名字。若伺服器語音未能使用，App 會改用 iPhone 內置語音。</p>
+
+    <h3>2.5 使用量計數</h3>
+    <p>我們的伺服器會按 App 識別碼計算每日對話秒數，以執行每日合理使用上限（目前為 20 分鐘）。伺服器亦會為每節對話寫入一項成本紀錄，內容包括 App 識別碼、開始及結束時間、對答次數、AI 處理用量（token、字元、秒數）及估算成本。這些紀錄不含任何文字或錄音。另有少量短暫計數（每日免費發音檢查次數、請求頻率限制）最多保留兩日便會刪除，而訂閱狀態的 5 分鐘快取只存於記憶體。</p>
+
+    <h3>2.6 信鴿拍檔（可選用）</h3>
+    <p>如你建立邀請或加入朋友，我們的伺服器會以你的 App 識別碼儲存：你選擇的顯示名稱（1 至 20 個字元）、一個 emoji、你與 UTC 的時差及你最近四個練習日，另加邀請碼及你們的共同連續紀錄。你的朋友會看到你的名稱、emoji、你今日有否練習及連續日數。你的對話內容一概不會分享。</p>
+
+    <h3>2.7 訂閱</h3>
+    <p>購買經 Apple App Store 進行。App 內的 RevenueCat SDK，以及我們核實訂閱狀態的伺服器，會與 RevenueCat 交換你的匿名 App 識別碼及購買紀錄（產品、日期、狀態）。SDK 亦會傳送技術資料，例如裝置型號、系統版本、App 版本及商店所屬國家或地區，詳見 RevenueCat 的私隱政策。我們絕不會收到你的姓名、Apple 帳户或信用卡資料。</p>
+
+    <h3>2.8 技術記錄</h3>
+    <p>我們的伺服器會記錄每個請求的方法、路徑、狀態碼及處理時間，以及服務供應商傳回的錯誤訊息。這些記錄不包括你的錄音、訊息或 Rémi 的回覆。與所有互聯網服務一樣，系統需要你的 IP 地址才能把回應傳回你的手機；我們的伺服器程式不會記錄 IP 地址，但為我們寄存伺服器的 Cloudflare 可能會在其請求記錄中保留，連同該請求的資料（例如所連接的網址及隨請求傳送的 App 識別碼）。</p>
+
+    <p class="note">如你不提供某些資料：未授權咪高峰仍可打字；沒有隨機 App 識別碼，App 便無法使用我們的伺服器；名字及信鴿拍檔均屬自選。</p>
+  </section>
+
+  <section>
+    <h2>3. 留在你手機上的資料</h2>
+    <p>以下資料只會儲存在你 iPhone 上本 App 的儲存空間：你的個人資料（名字、程度、目標）、Rémi 記得關於你的事、你在 App 入面識嘅人記得關於你的事（每人最多三項簡短筆記，以及下次的招呼語）、你的收藏、學習進度（連續紀錄、法棍、地圖、明信片、印章、個人紀錄，包括你講過最長的一句）、溫習排程及設定。提醒是由手機安排的本機通知，不會傳送任何推送代碼。你可在「我」分頁逐項或一次過刪除 Rémi 記得的事（「全部忘記」亦會令你識嘅人唔再記得你），亦可在「我嘅收藏 › 熟口面」逐項刪除每個人物記得的事。同一分頁底部的「刪除呢部手機上面嘅所有資料」會刪除以上所有資料（如你有信鴿拍檔，亦會同時結束拍檔），並讓 App 由頭開始。這些資料可能包含在你自己掌控的 iPhone 備份內，但不會複製到我們的伺服器，所以我們無法替你還原。</p>
+    <p><strong>你 iCloud 上的備份。</strong>如果你的 iPhone 已開啟 iCloud，App 亦會把以上資料（當日場景的快取及訂閱狀態除外，訂閱狀態每次都會再向 Apple 及 RevenueCat 確認）複製一份到你自己的 iCloud（App 的 iCloud 鍵值儲存），讓你換新 iPhone 或重新安裝 App 時，無需帳户或登入都可以搵返你的進度。這份備份由你的手機直接傳送到 Apple，受你自己的 iCloud 帳户及 Apple 的條款管轄，不會經過我們的伺服器，我們亦無法查看、讀取或還原。如果你用同一個 Apple 帳户喺兩部 iPhone 用 Rémi，兩部都會保留最新的進度（你的最佳連續紀錄永遠不會減少）。刪除 App 會刪除手機上的資料，但不會刪除這份備份；「刪除呢部手機上面嘅所有資料」會一併刪除。如 iCloud 已關閉，則不會複製任何資料。</p>
+  </section>
+
+  <section>
+    <h2>4. 代我們處理資料的服務供應商</h2>
+    <p>我們使用以下服務供應商。除 RevenueCat 及我們的寄存服務供應商外，我們不會把你的 App 識別碼交畀任何一方。</p>
+    <div class="cards">
+      <div class="card">
+        <h3>OpenAI（美國）</h3>
+        <p><strong>收到：</strong>第 2.3 項所述的對話文字及背景資料；由它提供 Rémi 的聲音時，亦會收到 Rémi 的句子（第 2.4 項）。<br>
+        <strong>保留：</strong>根據 OpenAI 的 API 條款，API 資料預設不會用於訓練其模型；輸入及輸出內容可能保留最多 30 天，用於提供服務及偵測濫用，其後會被刪除，除非法律另有規定。<br>
+        <a href="https://openai.com/enterprise-privacy/" rel="noopener">OpenAI API 資料私隱</a> · <a href="https://openai.com/policies/privacy-policy/" rel="noopener">私隱政策</a></p>
+      </div>
+      <div class="card">
+        <h3>Deepgram（美國）</h3>
+        <p><strong>收到：</strong>你的錄音（第 2.2 項）。<br>
+        <strong>保留：</strong>我們每次請求都會選擇退出 Deepgram 的「模型改進計劃」，因此錄音不會用於改進其模型。Deepgram 表示，已退出計劃的請求資料只會保留至處理該請求所需的時間。<br>
+        <a href="https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program" rel="noopener">模型改進計劃</a> · <a href="https://deepgram.com/privacy" rel="noopener">私隱政策</a></p>
+      </div>
+      <div class="card">
+        <h3>ElevenLabs</h3>
+        <p><strong>收到：</strong>Rémi 要讀出的句子文字（第 2.4 項），不附任何識別碼。<br>
+        <strong>保留：</strong>按 ElevenLabs 的私隱政策處理。<br>
+        <a href="https://elevenlabs.io/privacy-policy" rel="noopener">私隱政策</a></p>
+      </div>
+      <div class="card">
+        <h3>RevenueCat（美國）</h3>
+        <p><strong>收到：</strong>你的匿名 App 識別碼、購買紀錄及裝置技術資料（第 2.7 項）。<br>
+        <strong>保留：</strong>按 RevenueCat 的私隱政策處理。<br>
+        <a href="https://www.revenuecat.com/privacy" rel="noopener">私隱政策</a></p>
+      </div>
+      <div class="card">
+        <h3>Apple</h3>
+        <p><strong>負責：</strong>App Store、付款及訂閱管理，以你的 Apple 帳户進行。<br>
+        <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple 私隱政策</a></p>
+      </div>
+      <div class="card">
+        <h3>Cloudflare（美國；全球網絡）</h3>
+        <p><strong>負責：</strong>在其全球網絡上運行我們的伺服器（每個請求由 Cloudflare 的數據中心處理，通常是離你較近的一個），並把本政策所述的伺服器資料儲存在位於亞太區的 Cloudflare D1 資料庫。<br>
+        <strong>保留：</strong>見第 6 節；其請求記錄最多保留 7 日。<br>
+        <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">私隱政策</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. 我們不會做的事</h2>
+    <ul>
+      <li>不會收集帳户、電郵、電話號碼、通訊錄、相片、位置或健康資料。</li>
+      <li>沒有廣告、沒有廣告 SDK、不使用廣告識別碼（IDFA），亦不會在其他公司的 App 或網站追蹤你。</li>
+      <li>沒有分析或當機報告 SDK。</li>
+      <li>我們不會出售或分享你的個人資料（包括加州法例所指的情況），亦不會用於精準廣告。</li>
+      <li>我們不會用你的對話訓練 AI 模型；在上述設定下，我們的服務供應商亦不會。</li>
+      <li>不會以自動化方式作出具法律效力或類似重大影響的決定：AI 只負責撰寫 Rémi 的回覆及學習建議。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. 資料保留期限</h2>
+    <dl class="ret">
+      <dt>錄音</dt>
+      <dd>我們的伺服器：不會儲存（只在處理請求期間存於記憶體）。Deepgram：只保留至處理請求所需的時間。</dd>
+      <dt>對話文字及背景資料</dt>
+      <dd>我們的伺服器：不會儲存。OpenAI：最多 30 天，詳見上文。</dd>
+      <dt>Rémi 的語音快取</dt>
+      <dd>任何檔案如 90 日內未被使用，會自動刪除。快取另設容量上限，超出時最久未使用的檔案會先被刪除。</dd>
+      <dt>每日對話計數</dt>
+      <dd>只保留當日（UTC 日）；之前的日子會自動刪除。</dd>
+      <dt>對話成本紀錄</dt>
+      <dd>保留 90 日，之後自動刪除。你亦可要求我們提早刪除與你 App 識別碼相關的紀錄。</dd>
+      <dt>信鴿拍檔</dt>
+      <dd>於邀請有效期間（最長 7 天）或拍檔關係存續期間保留。任何一方結束拍檔（「刪除呢部手機上面嘅所有資料」亦會結束拍檔）、邀請過期，或雙方連續 60 日均沒有練習時，資料會自動刪除。</dd>
+      <dt>訂閱資料</dt>
+      <dd>由 Apple 及 RevenueCat 按其私隱政策及法律責任（例如稅務紀錄）保留。</dd>
+      <dt>伺服器記錄</dt>
+      <dd>最多 7 日（Cloudflare Workers Logs），之後自動刪除。</dd>
+      <dt>你手機上的資料</dt>
+      <dd>直至你在 App 內刪除（「我」分頁的「刪除呢部手機上面嘅所有資料」）或刪除 App 為止。</dd>
+      <dt>你 iCloud 上的備份</dt>
+      <dd>直至你在「我」分頁按「刪除呢部手機上面嘅所有資料」為止（會一併刪除備份）。只刪除 App 不會刪除備份，所以重新安裝時可以搵返進度。備份儲存在你的 iCloud，而不是我們這裏。</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>7. 處理資料的法律依據（歐洲經濟區及英國）</h2>
+    <ul>
+      <li><strong>合約：</strong>提供你要求的 App 服務，包括對話、語音轉文字、Rémi 的聲音、訂閱及信鴿拍檔。</li>
+      <li><strong>同意：</strong>使用咪高峰及處理錄音。你可隨時在 iOS「設定」關閉咪高峰權限並改用打字，以撤回同意。</li>
+      <li><strong>正當利益：</strong>合理使用上限、成本核算、語音快取、保安及防止濫用。</li>
+      <li><strong>法律責任：</strong>Apple 及 RevenueCat 保留的購買紀錄。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. 跨境轉移</h2>
+    <p>我們的伺服器在 Cloudflare 的全球網絡上運行：每個請求由 Cloudflare 的數據中心處理，通常是離你較近的一個；本政策所述的伺服器資料則儲存在位於亞太區的 Cloudflare D1 資料庫。OpenAI、Deepgram、ElevenLabs 及 RevenueCat 主要在美國處理資料。因此，為達致本政策所述目的，你的資料可能會轉移至你所在地以外的地方，包括香港、台灣或歐洲經濟區以外。如法律有所要求，這些轉移會依賴服務供應商資料處理條款中的保障措施，例如歐盟委員會的標準合約條款。</p>
+  </section>
+
+  <section>
+    <h2>9. 兒童</h2>
+    <p>本 App 並非為 13 歲以下兒童而設，我們不會在知情下收集他們的資料。如你未達所在地的數碼同意年齡（部分歐盟國家為 16 歲），請在家長同意下才使用本 App。如你認為有兒童使用過本 App，請聯絡我們，我們會刪除能找到的資料。</p>
+  </section>
+
+  <section>
+    <h2>10. 你的權利</h2>
+    <p>視乎你所在地的法例（例如香港《個人資料（私隱）條例》、歐盟及英國《通用數據保障條例》、台灣《個人資料保護法》、美國加州 CCPA 等），你可以要求查閱或索取資料副本、更正、刪除、限制或反對處理、以可攜格式取得資料，或要求我們停止收集、處理或利用你的資料，並可撤回同意。你行使這些權利，不會因此受到差別對待。提出要求無須付費。</p>
+    <h3>如何行使</h3>
+    <ul>
+      <li><strong>手機上的資料：</strong>在「我」分頁刪除 Rémi 記得的事，在「我嘅收藏 › 熟口面」刪除各人物記得的事，或在該分頁底部以「刪除呢部手機上面嘅所有資料」清除所有資料，包括 iCloud 上的備份（刪除 App 只會刪除手機上的資料，不包括 iCloud 備份）。</li>
+      <li><strong>信鴿拍檔：</strong>在 App 內結束拍檔，有關資料會即時刪除。</li>
+      <li><strong>訂閱：</strong>在 iPhone「設定 › Apple 帳户 › 訂閱項目」管理或取消。</li>
+      <li><strong>我們伺服器上的資料：</strong>由於沒有帳户，這些資料與你之間唯一的連繫是隨機 App 識別碼。請在「我」分頁底部（「你嘅 App ID（提出私隱要求時用）」）複製該識別碼，連同你的要求電郵至 <mark class="todo">privacy@[domain]</mark>，我們會找出並刪除相關紀錄。如你已沒有該識別碼（例如已刪除 App），請告訴我們你大約何時使用本 App，如可以的話再提供你的拍檔顯示名稱，我們會盡力處理。沒有連繫任何識別碼的資料（例如語音快取）無法追溯到你。</li>
+    </ul>
+    <p>查閱或索取副本的要求，我們會在 15 天內回覆；其他要求則在 30 天內回覆。如法律容許我們延長時限，我們會通知你。你亦可向資料保障機構投訴，例如香港的個人資料私隱專員公署、你所在歐盟國家的機構、英國的 ICO，或台灣的主管機關。</p>
+  </section>
+
+  <section>
+    <h2>11. 保安</h2>
+    <p>App 與我們伺服器之間的連線已加密（HTTPS）。服務供應商的 API 金鑰只存放在我們的伺服器，從不放在 App 內。我們盡量少收集資料，以隨機識別碼代替個人資料，而快取語音檔案只能經無法猜測的網址取得。沒有任何系統絕對安全；如發生影響你資料的外洩事故，我們會按法律要求通知你及有關當局。</p>
+  </section>
+
+  <section>
+    <h2>12. 政策更新</h2>
+    <p>如我們的做法有變，我們會更新本頁及生效日期。如屬重大改動，我們亦會在 App 內或 App Store 頁面通知你。</p>
+  </section>
+
+  <section>
+    <h2>13. 聯絡我們</h2>
+    <p><mark class="todo">[Publisher legal name]</mark>，<mark class="todo">[postal address]</mark> · <mark class="todo">privacy@[domain]</mark></p>
+  </section>
+</article>
+
+<!-- ======================================================================= 繁體中文 (Taiwan) -->
+<article id="zh-Hant" lang="zh-Hant-TW" data-title="隱私政策 · Rémi：和巴黎鴿子說法文">
+  <header>
+    <p class="kicker">Rémi：和巴黎鴿子說法文</p>
+    <h1>隱私政策</h1>
+    <p class="meta">生效日期：2026 年 12 月 5 日</p>
+  </header>
+  <p class="lede">Rémi 是一款 iPhone App，讓你和由 AI 演出的巴黎鴿子 Rémi 對話，練習道地的法文口語。本政策用簡單的文字說明 App 使用哪些資料、資料傳到哪裡、保存多久，以及你可以怎麼處理。內容依照 App 和我們伺服器的實際運作撰寫。</p>
+
+  <section class="glance">
+    <h2>重點摘要</h2>
+    <ul>
+      <li><strong>不需要帳號。</strong>不用 Email、密碼，也不用登入。App 只使用一組在你手機上隨機產生的識別碼。</li>
+      <li><strong>你的聲音和你說的話</strong>會經由我們的伺服器交給 AI 服務，轉成文字並產生 Rémi 的回覆。我們的伺服器不會保存你的錄音或對話。</li>
+      <li><strong>你的收藏、學習進度，以及 Rémi 和你在 App 裡認識的人記得的關於你的事</strong>都存在你的手機裡，並備份到你自己的 iCloud，換新 iPhone 或重新安裝時就能找回。我們看不到這份備份。</li>
+      <li><strong>沒有廣告、沒有追蹤</strong>，也沒有任何分析或廣告 SDK。我們不會出售或分享你的個人資料。</li>
+      <li><strong>訂閱</strong>由 Apple 和 RevenueCat 處理，我們看不到你的付款資料。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>1. 我們是誰</h2>
+    <p>本 App 由 <mark class="todo">[Publisher legal name]</mark>（地址：<mark class="todo">[postal address]</mark>，以下稱「我們」）發行。對於本政策所述的個人資料，我們是蒐集、處理及利用的負責者（歐盟法規下的資料控管者）。聯絡信箱：<mark class="todo">privacy@[domain]</mark>。</p>
+  </section>
+
+  <section>
+    <h2>2. 我們使用哪些資料，以及原因</h2>
+
+    <h3>2.1 隨機 App 識別碼</h3>
+    <p>第一次開啟時，App 會產生一組隨機識別碼（格式類似 <code>dev_…</code>）。它不是你的姓名、電話號碼、硬體識別碼，也不是廣告識別碼（IDFA）。App 每次連線到我們的伺服器都會附上這組識別碼，RevenueCat 也用它作為你的匿名客戶編號。我們用它來確認訂閱、執行每日合理使用上限、運作「信鴿搭檔」連續紀錄，以及防止濫用。你可以在「我的」分頁底部的「你的 App ID（申請隱私相關請求時使用）」看到這組識別碼，點一下就能複製或分享。</p>
+
+    <h3>2.2 你的聲音</h3>
+    <p>只有在你按住麥克風按鈕時 App 才會錄音，而且必須先取得你的麥克風權限。錄音會傳到我們的伺服器，再轉交 Deepgram 轉成文字，用於對話和發音檢查（新手引導和挑戰）。我們的伺服器只在處理該次請求時把錄音暫存在記憶體中，絕不會寫入硬碟或紀錄檔。你也可以改用打字。</p>
+
+    <h3>2.3 你說或輸入的內容，以及對話背景</h3>
+    <p>為了產生 Rémi 的回覆，我們的伺服器會把以下資料傳給 OpenAI：你這一句（轉出的文字或你輸入的文字）；這次對話先前的內容；你提供的名字（如果有）；你的程度和學習目標；Rémi 記得的關於你的事（例如你住的城市、職業或旅行計畫，存在你的手機裡）；在有 App 人物（例如麵包師傅、服務生）的場景中，還會傳送該人物記得的關於你的兩三則簡短筆記（例如「傳統法棍要烤脆一點」、「四月要去里昂旅行」），同樣存在你的手機裡，而且只在該人物的場景傳送；今日道地用語和幾句要練習的收藏句子；你當地的時間（以小時計）和距離上次對話的天數（用於 Rémi 的開場白）；以及 App 語言。對話結束時，整段對話會再傳送一次，用來產生你的總結；如果場景裡有 App 人物，也會一併寫出該人物會記得你的事和下次的招呼語（傳回你的手機，我們的伺服器不會保存）。我們的伺服器不會保存以上任何內容，傳給 OpenAI 時也不會附上任何識別碼。請不要告訴 Rémi 敏感資料（例如健康、財務狀況或密碼）。</p>
+
+    <h3>2.4 Rémi 的聲音</h3>
+    <p>Rémi 唸出的法文句子（包括他的回覆、建議、你句子的修正版本，以及你點選收聽的收藏句子）會以文字形式傳給 ElevenLabs；ElevenLabs 無法使用時，改用 OpenAI 的語音合成服務來產生語音。我們會把語音存放在伺服器上的快取，避免同一句重複產生。快取檔案以根據文字計算出的代碼命名，不附任何識別碼，也不會和你連結；不過句子本身仍可能包含對話中提到的內容，例如你的名字。伺服器語音無法使用時，App 會改用 iPhone 內建語音。</p>
+
+    <h3>2.5 使用量計數</h3>
+    <p>我們的伺服器會依 App 識別碼計算每天的對話秒數，以執行每日合理使用上限（目前為 20 分鐘）。伺服器也會為每段對話寫入一筆成本紀錄：App 識別碼、開始和結束時間、對話輪數、AI 處理用量（token、字元、秒數）和估算成本。這些紀錄不含任何文字或錄音。另外有少數短暫的計數（每日免費發音檢查次數、請求頻率限制）最多保存兩天就會刪除，訂閱狀態的 5 分鐘快取則只存在記憶體中。</p>
+
+    <h3>2.6 信鴿搭檔（可選用）</h3>
+    <p>如果你建立邀請或加入朋友，我們的伺服器會以你的 App 識別碼儲存：你選擇的顯示名稱（1 到 20 個字元）、一個 emoji、你和 UTC 的時差，以及你最近四個練習日，另外還有邀請碼和你們共同的連續紀錄。你的朋友會看到你的名稱、emoji、你今天有沒有練習，以及連續天數。你的對話內容完全不會分享。</p>
+
+    <h3>2.7 訂閱</h3>
+    <p>購買透過 Apple App Store 進行。App 內的 RevenueCat SDK，以及我們用來確認訂閱狀態的伺服器，會和 RevenueCat 交換你的匿名 App 識別碼和購買紀錄（產品、日期、狀態）。SDK 也會傳送技術資料，例如裝置型號、系統版本、App 版本和商店所屬國家或地區，詳見 RevenueCat 的隱私政策。我們絕不會收到你的姓名、Apple 帳號或信用卡資料。</p>
+
+    <h3>2.8 技術紀錄</h3>
+    <p>我們的伺服器會記錄每個請求的方法、路徑、狀態碼和處理時間，以及服務供應商回傳的錯誤訊息。這些紀錄不包含你的錄音、訊息或 Rémi 的回覆。和所有網路服務一樣，系統需要你的 IP 位址才能把回應傳回你的手機；我們的伺服器程式不會記錄 IP 位址，但代管我們伺服器的 Cloudflare 可能會把它連同請求的相關資料（例如連線的網址和隨請求傳送的 App 識別碼）保存在它自己的請求紀錄中。</p>
+
+    <p class="note">如果你不提供某些資料：沒有麥克風權限仍可打字；沒有隨機 App 識別碼，App 就無法使用我們的伺服器；名字和信鴿搭檔都是選用的。</p>
+  </section>
+
+  <section>
+    <h2>3. 留在你手機上的資料</h2>
+    <p>以下資料只存在你 iPhone 上這個 App 的儲存空間：你的個人資料（名字、程度、目標）、Rémi 記得的關於你的事、你在 App 裡認識的人記得的關於你的事（每人最多三則簡短筆記，以及下次的招呼語）、你的收藏、學習進度（連續紀錄、法棍、地圖、明信片、印章、個人紀錄，包括你說過最長的一句）、複習排程和設定。提醒是由手機排程的本機通知，不會傳送任何推播權杖。你可以在「我的」分頁逐項或一次刪除 Rémi 記得的事（「全部忘記」也會讓你認識的人不再記得你），也可以在「我的收藏 › 熟面孔」逐項刪除每個人物記得的事。同一分頁底部的「刪除這台手機上的所有資料」會刪除以上所有資料（如果你有信鴿搭檔，也會同時退出搭檔），並讓 App 從頭開始。這些資料可能包含在你自己掌控的 iPhone 備份中，但不會複製到我們的伺服器，所以我們無法幫你還原。</p>
+    <p><strong>你 iCloud 上的備份。</strong>如果你的 iPhone 已開啟 iCloud，App 也會把以上資料（當天場景的快取和訂閱狀態除外，訂閱狀態每次都會再向 Apple 和 RevenueCat 確認）複製一份到你自己的 iCloud（App 的 iCloud 鍵值儲存），讓你換新 iPhone 或重新安裝 App 時，不需要帳號或登入就能找回進度。這份備份由你的手機直接傳到 Apple，受你自己的 iCloud 帳號和 Apple 的條款規範，不會經過我們的伺服器，我們也無法查看、讀取或還原。如果你用同一個 Apple 帳號在兩台 iPhone 上使用 Rémi，兩台都會保留最新的進度（你的最佳連續紀錄永遠不會減少）。刪除 App 會刪除手機上的資料，但不會刪除這份備份；「刪除這台手機上的所有資料」會一併刪除。如果 iCloud 已關閉，就不會複製任何資料。</p>
+  </section>
+
+  <section>
+    <h2>4. 代我們處理資料的服務供應商</h2>
+    <p>我們使用以下服務供應商。除了 RevenueCat 和我們的主機服務供應商之外，我們不會把你的 App 識別碼交給任何一方。</p>
+    <div class="cards">
+      <div class="card">
+        <h3>OpenAI（美國）</h3>
+        <p><strong>收到：</strong>第 2.3 點所述的對話文字和背景資料；由它提供 Rémi 的聲音時，也會收到 Rémi 的句子（第 2.4 點）。<br>
+        <strong>保存：</strong>依 OpenAI 的 API 條款，API 資料預設不會用於訓練其模型；輸入和輸出內容最多可能保存 30 天，用於提供服務和偵測濫用，之後即刪除，除非法律另有要求。<br>
+        <a href="https://openai.com/enterprise-privacy/" rel="noopener">OpenAI API 資料隱私</a> · <a href="https://openai.com/policies/privacy-policy/" rel="noopener">隱私政策</a></p>
+      </div>
+      <div class="card">
+        <h3>Deepgram（美國）</h3>
+        <p><strong>收到：</strong>你的錄音（第 2.2 點）。<br>
+        <strong>保存：</strong>我們的每個請求都選擇退出 Deepgram 的「模型改進計畫」，所以錄音不會被用來改進其模型。Deepgram 表示，退出計畫的請求資料只會保存到處理該請求所需的時間。<br>
+        <a href="https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program" rel="noopener">模型改進計畫</a> · <a href="https://deepgram.com/privacy" rel="noopener">隱私政策</a></p>
+      </div>
+      <div class="card">
+        <h3>ElevenLabs</h3>
+        <p><strong>收到：</strong>Rémi 要唸出的句子文字（第 2.4 點），不附任何識別碼。<br>
+        <strong>保存：</strong>依 ElevenLabs 的隱私政策。<br>
+        <a href="https://elevenlabs.io/privacy-policy" rel="noopener">隱私政策</a></p>
+      </div>
+      <div class="card">
+        <h3>RevenueCat（美國）</h3>
+        <p><strong>收到：</strong>你的匿名 App 識別碼、購買紀錄和裝置技術資料（第 2.7 點）。<br>
+        <strong>保存：</strong>依 RevenueCat 的隱私政策。<br>
+        <a href="https://www.revenuecat.com/privacy" rel="noopener">隱私政策</a></p>
+      </div>
+      <div class="card">
+        <h3>Apple</h3>
+        <p><strong>負責：</strong>App Store、付款和訂閱管理，透過你的 Apple 帳號進行。<br>
+        <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple 隱私權政策</a></p>
+      </div>
+      <div class="card">
+        <h3>Cloudflare（美國；全球網路）</h3>
+        <p><strong>負責：</strong>在它的全球網路上執行我們的伺服器（每個請求由 Cloudflare 的資料中心處理，通常是離你較近的一個），並把本政策所述的伺服器資料儲存在位於亞太地區的 Cloudflare D1 資料庫。<br>
+        <strong>保存：</strong>見第 6 節；它的請求紀錄最多保存 7 天。<br>
+        <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">隱私政策</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. 我們不做的事</h2>
+    <ul>
+      <li>不蒐集帳號、Email、電話號碼、聯絡人、照片、位置或健康資料。</li>
+      <li>沒有廣告、沒有廣告 SDK、不使用廣告識別碼（IDFA），也不會在其他公司的 App 或網站上追蹤你。</li>
+      <li>沒有分析或當機回報 SDK。</li>
+      <li>我們不會出售或分享你的個人資料（包括美國加州法律所指的情形），也不會用於精準廣告。</li>
+      <li>我們不會用你的對話訓練 AI 模型；在上述設定下，我們的服務供應商也不會。</li>
+      <li>不會以自動化方式做出具法律效果或類似重大影響的決定：AI 只負責產生 Rémi 的回覆和學習回饋。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. 資料保存期間</h2>
+    <dl class="ret">
+      <dt>錄音</dt>
+      <dd>我們的伺服器：不保存（只在處理請求時存在記憶體中）。Deepgram：只保存到處理請求所需的時間。</dd>
+      <dt>對話文字和背景資料</dt>
+      <dd>我們的伺服器：不保存。OpenAI：最多 30 天，詳見上文。</dd>
+      <dt>Rémi 的語音快取</dt>
+      <dd>任何檔案如果 90 天內沒有被使用，會自動刪除。快取另外設有容量上限，超過時最久未使用的檔案會先刪除。</dd>
+      <dt>每日對話計數</dt>
+      <dd>只保存當天（UTC 日）；之前的日子會自動刪除。</dd>
+      <dt>對話成本紀錄</dt>
+      <dd>保存 90 天，之後自動刪除。你也可以要求我們提早刪除和你 App 識別碼相關的紀錄。</dd>
+      <dt>信鴿搭檔</dt>
+      <dd>在邀請有效期間（最多 7 天）或搭檔關係存在期間保存。任何一方結束搭檔（「刪除這台手機上的所有資料」也會結束搭檔）、邀請過期，或雙方連續 60 天都沒有練習時，資料會自動刪除。</dd>
+      <dt>訂閱資料</dt>
+      <dd>由 Apple 和 RevenueCat 依其隱私政策和法律義務（例如稅務紀錄）保存。</dd>
+      <dt>伺服器紀錄</dt>
+      <dd>最多 7 天（Cloudflare Workers Logs），之後自動刪除。</dd>
+      <dt>你手機上的資料</dt>
+      <dd>保存到你在 App 中刪除（「我的」分頁的「刪除這台手機上的所有資料」）或刪除 App 為止。</dd>
+      <dt>你 iCloud 上的備份</dt>
+      <dd>保存到你在「我的」分頁點「刪除這台手機上的所有資料」為止（會一併刪除備份）。只刪除 App 不會刪除備份，所以重新安裝時能找回進度。備份存在你的 iCloud，不在我們這裡。</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>7. 處理資料的法律依據（歐洲經濟區和英國）</h2>
+    <ul>
+      <li><strong>契約：</strong>提供你要求的 App 服務，包括對話、語音轉文字、Rémi 的聲音、訂閱和信鴿搭檔。</li>
+      <li><strong>同意：</strong>使用麥克風和處理錄音。你可以隨時在 iOS「設定」關閉麥克風權限並改用打字，以撤回同意。</li>
+      <li><strong>正當利益：</strong>合理使用上限、成本核算、語音快取、資訊安全和防止濫用。</li>
+      <li><strong>法律義務：</strong>由 Apple 和 RevenueCat 保存的購買紀錄。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. 跨境傳輸</h2>
+    <p>我們的伺服器在 Cloudflare 的全球網路上執行：每個請求由 Cloudflare 的資料中心處理，通常是離你較近的一個；本政策所述的伺服器資料則儲存在位於亞太地區的 Cloudflare D1 資料庫。OpenAI、Deepgram、ElevenLabs 和 RevenueCat 主要在美國處理資料。因此，為了本政策所述的目的，你的資料可能會傳輸到你所在地以外的地方，包括台灣、香港或歐洲經濟區以外。法律有要求時，這些傳輸會依靠服務供應商資料處理條款中的保障措施，例如歐盟執委會的標準契約條款。</p>
+  </section>
+
+  <section>
+    <h2>9. 兒童</h2>
+    <p>本 App 不以 13 歲以下兒童為對象，我們不會在知情的情況下蒐集他們的資料。如果你未達所在地的數位同意年齡（部分歐盟國家為 16 歲），請在家長同意下使用本 App。如果你認為有兒童使用過本 App，請聯絡我們，我們會刪除能找到的資料。</p>
+  </section>
+
+  <section>
+    <h2>10. 你的權利</h2>
+    <p>依你所在地的法律（例如台灣《個人資料保護法》、香港《個人資料（私隱）條例》、歐盟和英國的 GDPR、美國加州 CCPA 等），你可以查詢或請求閱覽、請求製給複製本、請求補充或更正、請求停止蒐集、處理或利用、請求刪除，也可以請求限制或反對處理、以可攜格式取得資料，並撤回同意。你行使這些權利不會因此受到差別待遇。提出請求不收任何費用。</p>
+    <h3>如何行使</h3>
+    <ul>
+      <li><strong>手機上的資料：</strong>在「我的」分頁刪除 Rémi 記得的事，在「我的收藏 › 熟面孔」刪除各人物記得的事，或用該分頁底部的「刪除這台手機上的所有資料」清除所有資料，包括 iCloud 上的備份（刪除 App 只會刪除手機上的資料，不包括 iCloud 備份）。</li>
+      <li><strong>信鴿搭檔：</strong>在 App 中結束搭檔，相關資料會立即刪除。</li>
+      <li><strong>訂閱：</strong>在 iPhone「設定 › Apple 帳號 › 訂閱項目」管理或取消。</li>
+      <li><strong>我們伺服器上的資料：</strong>因為沒有帳號，這些資料和你之間唯一的連結是隨機 App 識別碼。請在「我的」分頁底部（「你的 App ID（申請隱私相關請求時使用）」）複製這組識別碼，連同你的請求寄到 <mark class="todo">privacy@[domain]</mark>，我們會找出並刪除相關紀錄。如果你已經沒有這組識別碼（例如已刪除 App），請告訴我們你大約什麼時候使用本 App，可以的話再提供你的搭檔顯示名稱，我們會盡力處理。沒有連結任何識別碼的資料（例如語音快取）無法追溯到你。</li>
+    </ul>
+    <p>查詢、閱覽或複製本的請求，我們會在 15 天內回覆；其他請求在 30 天內回覆。法律允許延長時，我們會通知你。你也可以向個人資料保護主管機關申訴，例如台灣的主管機關、香港的個人資料私隱專員公署、你所在歐盟國家的機關或英國的 ICO。</p>
+  </section>
+
+  <section>
+    <h2>11. 資訊安全</h2>
+    <p>App 和我們伺服器之間的連線經過加密（HTTPS）。服務供應商的 API 金鑰只存放在我們的伺服器，從不放在 App 中。我們盡量少蒐集資料，以隨機識別碼取代個人資料，快取的語音檔案也只能透過無法猜測的網址取得。沒有任何系統是絕對安全的；如果發生影響你資料的外洩事件，我們會依法律要求通知你和主管機關。</p>
+  </section>
+
+  <section>
+    <h2>12. 政策變更</h2>
+    <p>我們的做法改變時，會更新本頁和生效日期。如果是重大變更，我們也會在 App 中或 App Store 頁面通知你。</p>
+  </section>
+
+  <section>
+    <h2>13. 聯絡我們</h2>
+    <p><mark class="todo">[Publisher legal name]</mark>，<mark class="todo">[postal address]</mark> · <mark class="todo">privacy@[domain]</mark></p>
+  </section>
+</article>
+
+<!-- ======================================================================= 简体中文 -->
+<article id="zh-Hans" lang="zh-Hans" data-title="隐私政策 · Rémi：和巴黎鸽子说法语">
+  <header>
+    <p class="kicker">Rémi：和巴黎鸽子说法语</p>
+    <h1>隐私政策</h1>
+    <p class="meta">生效日期：2026 年 12 月 5 日</p>
+  </header>
+  <p class="lede">Rémi 是一款 iPhone 应用，让你和由 AI 演绎的巴黎鸽子 Rémi 对话，练习地道的法语口语。本政策用简单的文字说明应用使用哪些数据、数据发往哪里、保存多久，以及你可以怎样处理。内容按应用和我们服务器的实际运作编写。</p>
+
+  <section class="glance">
+    <h2>要点一览</h2>
+    <ul>
+      <li><strong>无需账号。</strong>不用邮箱、密码，也不用登录。应用只使用一个在你手机上随机生成的标识符。</li>
+      <li><strong>你的声音和你说的话</strong>会经我们的服务器交给 AI 服务，转成文字并生成 Rémi 的回复。我们的服务器不会保存你的录音或对话。</li>
+      <li><strong>你的收藏、学习进度，以及 Rémi 和你在应用里认识的人记得的关于你的事</strong>都保存在你的手机上，并备份到你自己的 iCloud，换新 iPhone 或重新安装时就能找回。我们看不到这份备份。</li>
+      <li><strong>没有广告、没有跟踪</strong>，也没有任何分析或广告 SDK。我们不会出售或共享你的个人信息。</li>
+      <li><strong>订阅</strong>由 Apple 和 RevenueCat 处理，我们看不到你的支付信息。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>1. 我们是谁</h2>
+    <p>本应用由 <mark class="todo">[Publisher legal name]</mark>（地址：<mark class="todo">[postal address]</mark>，以下称“我们”）发布。对于本政策所述的个人信息，我们是数据控制者。联系邮箱：<mark class="todo">privacy@[domain]</mark>。</p>
+  </section>
+
+  <section>
+    <h2>2. 我们使用哪些数据，以及原因</h2>
+
+    <h3>2.1 随机应用标识符</h3>
+    <p>首次打开时，应用会生成一个随机标识符（格式类似 <code>dev_…</code>）。它不是你的姓名、电话号码、硬件标识符，也不是广告标识符（IDFA）。应用每次连接我们的服务器都会附带这个标识符，RevenueCat 也用它作为你的匿名客户编号。我们用它来核实订阅、执行每日合理使用上限、运行“信鸽搭档”连续记录，以及防止滥用。你可以在“我的”标签页底部的“你的 App ID（申请隐私相关请求时使用）”看到这个标识符，轻点即可复制或分享。</p>
+
+    <h3>2.2 你的声音</h3>
+    <p>只有在你按住麦克风按钮时应用才会录音，而且必须先获得你的麦克风权限。录音会发送到我们的服务器，再转交 Deepgram 转成文字，用于对话和发音检查（新手引导和挑战）。我们的服务器只在处理该次请求时把录音暂存在内存中，绝不会写入硬盘或日志。你也可以改用打字。</p>
+
+    <h3>2.3 你说或输入的内容，以及对话背景</h3>
+    <p>为了生成 Rémi 的回复，我们的服务器会把以下数据发送给 OpenAI：你这一句（转出的文字或你输入的文字）；本次对话之前的内容；你提供的名字（如有）；你的水平和学习目标；Rémi 记得的关于你的事（例如你所在的城市、职业或旅行计划，保存在你的手机上）；在有应用人物（例如面包师傅、服务员）的场景中，还会发送该人物记得的关于你的两三条简短笔记（例如“传统法棍要烤脆一点”“四月要去里昂旅行”），同样保存在你的手机上，而且只在该人物的场景发送；今日地道表达和几句待练习的收藏句子；你当地的时间（按小时）和距上次对话的天数（用于 Rémi 的开场白）；以及应用语言。对话结束时，整段对话会再发送一次，用来生成你的总结；如果场景里有应用人物，也会一并写出该人物会记得你的事和下次的招呼语（发回你的手机，我们的服务器不会保存）。我们的服务器不会保存以上任何内容，发送给 OpenAI 时也不附带任何标识符。请不要告诉 Rémi 敏感信息（例如健康、财务状况或密码）。</p>
+
+    <h3>2.4 Rémi 的声音</h3>
+    <p>Rémi 读出的法语句子（包括他的回复、建议、你句子的修正版本，以及你点击收听的收藏句子）会以文字形式发送给 ElevenLabs；ElevenLabs 不可用时，改用 OpenAI 的语音合成服务来生成语音。我们会把语音存放在服务器上的缓存中，避免同一句重复生成。缓存文件以根据文字计算出的代码命名，不附带任何标识符，也不会与你关联；不过句子本身仍可能包含对话中提到的内容，例如你的名字。服务器语音不可用时，应用会改用 iPhone 自带语音。</p>
+
+    <h3>2.5 使用量计数</h3>
+    <p>我们的服务器会按应用标识符统计每天的对话秒数，以执行每日合理使用上限（目前为 20 分钟）。服务器还会为每段对话写入一条成本记录：应用标识符、开始和结束时间、对话轮数、AI 处理用量（token、字符、秒数）和估算成本。这些记录不含任何文字或录音。另有少量短暂的计数（每日免费发音检查次数、请求频率限制）最多保存两天后即删除，订阅状态的 5 分钟缓存则只保存在内存中。</p>
+
+    <h3>2.6 信鸽搭档（可选）</h3>
+    <p>如果你创建邀请或加入朋友，我们的服务器会以你的应用标识符保存：你选择的显示名称（1 到 20 个字符）、一个 emoji、你与 UTC 的时差，以及你最近四个练习日，另外还有邀请码和你们共同的连续记录。你的朋友会看到你的名称、emoji、你今天是否练习过，以及连续天数。你的对话内容完全不会共享。</p>
+
+    <h3>2.7 订阅</h3>
+    <p>购买通过 Apple App Store 进行。应用内的 RevenueCat SDK，以及我们用来核实订阅状态的服务器，会与 RevenueCat 交换你的匿名应用标识符和购买记录（产品、日期、状态）。SDK 还会发送技术数据，例如设备型号、系统版本、应用版本和商店所属国家或地区，详见 RevenueCat 的隐私政策。我们绝不会收到你的姓名、Apple 账户或银行卡信息。</p>
+
+    <h3>2.8 技术日志</h3>
+    <p>我们的服务器会记录每个请求的方法、路径、状态码和处理时间，以及服务提供商返回的错误信息。这些日志不包含你的录音、消息或 Rémi 的回复。和所有互联网服务一样，系统需要你的 IP 地址才能把响应发回你的手机；我们的服务器程序不会记录 IP 地址，但托管我们服务器的 Cloudflare 可能会将其连同请求的相关信息（例如访问的网址和随请求发送的应用标识符）保存在其自身的请求日志中。</p>
+
+    <p class="note">如果你不提供某些数据：没有麦克风权限仍可打字；没有随机应用标识符，应用就无法使用我们的服务器；名字和信鸽搭档都是可选的。</p>
+  </section>
+
+  <section>
+    <h2>3. 留在你手机上的数据</h2>
+    <p>以下数据只保存在你 iPhone 上本应用的存储空间中：你的个人资料（名字、水平、目标）、Rémi 记得的关于你的事、你在应用里认识的人记得的关于你的事（每人最多三条简短笔记，以及下次的招呼语）、你的收藏、学习进度（连续记录、法棍、地图、明信片、印章、个人记录，包括你说过最长的一句）、复习计划和设置。提醒是由手机安排的本地通知，不会发送任何推送令牌。你可以在“我的”标签页逐条或一次性删除 Rémi 记得的事（“全部忘记”也会让你认识的人不再记得你），也可以在“我的收藏 › 熟面孔”逐条删除每个人物记得的事。同一标签页底部的“删除这台手机上的所有数据”会删除以上全部数据（如果你有信鸽搭档，也会同时退出搭档），并让应用从头开始。这些数据可能包含在你自己掌控的 iPhone 备份中，但不会复制到我们的服务器，因此我们无法为你恢复。</p>
+    <p><strong>你 iCloud 上的备份。</strong>如果你的 iPhone 已打开 iCloud，应用也会把以上数据（当天场景的缓存和订阅状态除外，订阅状态每次都会再向 Apple 和 RevenueCat 确认）复制一份到你自己的 iCloud（应用的 iCloud 键值存储），让你换新 iPhone 或重新安装应用时，无需账号或登录就能找回进度。这份备份由你的手机直接传到 Apple，受你自己的 iCloud 账户和 Apple 的条款约束，不会经过我们的服务器，我们也无法查看、读取或恢复。如果你用同一个 Apple 账户在两台 iPhone 上使用 Rémi，两台都会保留最新的进度（你的最佳连续记录永远不会减少）。删除应用会删除手机上的数据，但不会删除这份备份；“删除这台手机上的所有数据”会一并删除。如果 iCloud 已关闭，就不会复制任何数据。</p>
+  </section>
+
+  <section>
+    <h2>4. 代我们处理数据的服务提供商</h2>
+    <p>我们使用以下服务提供商。除 RevenueCat 和我们的托管服务提供商外，我们不会把你的应用标识符提供给任何一方。</p>
+    <div class="cards">
+      <div class="card">
+        <h3>OpenAI（美国）</h3>
+        <p><strong>接收：</strong>第 2.3 条所述的对话文字和背景数据；由它提供 Rémi 的声音时，也会接收 Rémi 的句子（第 2.4 条）。<br>
+        <strong>保存：</strong>根据 OpenAI 的 API 条款，API 数据默认不会用于训练其模型；输入和输出内容最多可能保存 30 天，用于提供服务和检测滥用，之后即删除，法律另有要求的除外。<br>
+        <a href="https://openai.com/enterprise-privacy/" rel="noopener">OpenAI API 数据隐私</a> · <a href="https://openai.com/policies/privacy-policy/" rel="noopener">隐私政策</a></p>
+      </div>
+      <div class="card">
+        <h3>Deepgram（美国）</h3>
+        <p><strong>接收：</strong>你的录音（第 2.2 条）。<br>
+        <strong>保存：</strong>我们的每个请求都选择退出 Deepgram 的“模型改进计划”，因此录音不会被用于改进其模型。Deepgram 表示，退出计划的请求数据只保存到处理该请求所需的时间。<br>
+        <a href="https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program" rel="noopener">模型改进计划</a> · <a href="https://deepgram.com/privacy" rel="noopener">隐私政策</a></p>
+      </div>
+      <div class="card">
+        <h3>ElevenLabs</h3>
+        <p><strong>接收：</strong>Rémi 要读出的句子文字（第 2.4 条），不附带任何标识符。<br>
+        <strong>保存：</strong>按 ElevenLabs 的隐私政策处理。<br>
+        <a href="https://elevenlabs.io/privacy-policy" rel="noopener">隐私政策</a></p>
+      </div>
+      <div class="card">
+        <h3>RevenueCat（美国）</h3>
+        <p><strong>接收：</strong>你的匿名应用标识符、购买记录和设备技术数据（第 2.7 条）。<br>
+        <strong>保存：</strong>按 RevenueCat 的隐私政策处理。<br>
+        <a href="https://www.revenuecat.com/privacy" rel="noopener">隐私政策</a></p>
+      </div>
+      <div class="card">
+        <h3>Apple</h3>
+        <p><strong>负责：</strong>App Store、支付和订阅管理，通过你的 Apple 账户进行。<br>
+        <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple 隐私政策</a></p>
+      </div>
+      <div class="card">
+        <h3>Cloudflare（美国；全球网络）</h3>
+        <p><strong>负责：</strong>在其全球网络上运行我们的服务器（每个请求由 Cloudflare 的数据中心处理，通常是离你较近的一个），并将本政策所述的服务器数据保存在位于亚太地区的 Cloudflare D1 数据库中。<br>
+        <strong>保存：</strong>见第 6 节；其请求日志最多保存 7 天。<br>
+        <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">隐私政策</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. 我们不做的事</h2>
+    <ul>
+      <li>不收集账号、邮箱、电话号码、通讯录、照片、位置或健康数据。</li>
+      <li>没有广告、没有广告 SDK、不使用广告标识符（IDFA），也不会在其他公司的应用或网站上跟踪你。</li>
+      <li>没有分析或崩溃报告 SDK。</li>
+      <li>我们不会出售或共享你的个人信息（包括美国加州法律所指的情形），也不会用于定向广告。</li>
+      <li>我们不会用你的对话训练 AI 模型；在上述设置下，我们的服务提供商也不会。</li>
+      <li>不会以自动化方式作出具有法律效力或类似重大影响的决定：AI 只负责生成 Rémi 的回复和学习反馈。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. 数据保存期限</h2>
+    <dl class="ret">
+      <dt>录音</dt>
+      <dd>我们的服务器：不保存（只在处理请求时存在内存中）。Deepgram：只保存到处理请求所需的时间。</dd>
+      <dt>对话文字和背景数据</dt>
+      <dd>我们的服务器：不保存。OpenAI：最多 30 天，详见上文。</dd>
+      <dt>Rémi 的语音缓存</dt>
+      <dd>任何文件如果 90 天内未被使用，会自动删除。缓存另设有容量上限，超出时最久未使用的文件会先被删除。</dd>
+      <dt>每日对话计数</dt>
+      <dd>只保存当天（UTC 日）；之前的日期会自动删除。</dd>
+      <dt>对话成本记录</dt>
+      <dd>保存 90 天，之后自动删除。你也可以要求我们提前删除与你的应用标识符相关的记录。</dd>
+      <dt>信鸽搭档</dt>
+      <dd>在邀请有效期内（最多 7 天）或搭档关系存续期间保存。任何一方结束搭档（“删除这台手机上的所有数据”也会结束搭档）、邀请过期，或双方连续 60 天都没有练习时，数据会自动删除。</dd>
+      <dt>订阅数据</dt>
+      <dd>由 Apple 和 RevenueCat 按其隐私政策和法律义务（例如税务记录）保存。</dd>
+      <dt>服务器日志</dt>
+      <dd>最多 7 天（Cloudflare Workers Logs），之后自动删除。</dd>
+      <dt>你手机上的数据</dt>
+      <dd>保存到你在应用中删除（“我的”标签页的“删除这台手机上的所有数据”）或删除应用为止。</dd>
+      <dt>你 iCloud 上的备份</dt>
+      <dd>保存到你在“我的”标签页点“删除这台手机上的所有数据”为止（会一并删除备份）。只删除应用不会删除备份，所以重新安装时能找回进度。备份存在你的 iCloud，不在我们这里。</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>7. 处理数据的法律依据（欧洲经济区和英国）</h2>
+    <ul>
+      <li><strong>合同：</strong>提供你要求的应用服务，包括对话、语音转文字、Rémi 的声音、订阅和信鸽搭档。</li>
+      <li><strong>同意：</strong>使用麦克风和处理录音。你可以随时在 iOS“设置”中关闭麦克风权限并改用打字，以撤回同意。</li>
+      <li><strong>正当利益：</strong>合理使用上限、成本核算、语音缓存、安全和防止滥用。</li>
+      <li><strong>法律义务：</strong>由 Apple 和 RevenueCat 保存的购买记录。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. 跨境传输</h2>
+    <p>我们的服务器运行在 Cloudflare 的全球网络上：每个请求由 Cloudflare 的数据中心处理，通常是离你较近的一个；本政策所述的服务器数据则保存在位于亚太地区的 Cloudflare D1 数据库中。OpenAI、Deepgram、ElevenLabs 和 RevenueCat 主要在美国处理数据。因此，为实现本政策所述目的，你的数据可能会传输到你所在地以外的地方，包括新加坡、马来西亚、香港、台湾或欧洲经济区以外。法律有要求时，这些传输依靠服务提供商数据处理条款中的保障措施，例如欧盟委员会的标准合同条款。</p>
+  </section>
+
+  <section>
+    <h2>9. 儿童</h2>
+    <p>本应用不面向 13 岁以下儿童，我们不会在知情的情况下收集他们的数据。如果你未达到所在地的数字同意年龄（部分欧盟国家为 16 岁），请在家长同意下使用本应用。如果你认为有儿童使用过本应用，请联系我们，我们会删除能找到的数据。</p>
+  </section>
+
+  <section>
+    <h2>10. 你的权利</h2>
+    <p>根据你所在地的法律（例如欧盟和英国的 GDPR、新加坡《个人数据保护法》、香港《个人资料（私隐）条例》、台湾《个人资料保护法》、美国加州 CCPA 等），你可以要求查阅或获取数据副本、更正、删除、限制或反对处理、以可携带格式获取数据，或要求我们停止收集、处理或使用你的数据，并可以撤回同意。你行使这些权利不会因此受到区别对待。提出请求不收取任何费用。</p>
+    <h3>如何行使</h3>
+    <ul>
+      <li><strong>手机上的数据：</strong>在“我的”标签页删除 Rémi 记得的事，在“我的收藏 › 熟面孔”删除各人物记得的事，或用该标签页底部的“删除这台手机上的所有数据”清除全部数据，包括 iCloud 上的备份（删除应用只会删除手机上的数据，不包括 iCloud 备份）。</li>
+      <li><strong>信鸽搭档：</strong>在应用中结束搭档，相关数据会立即删除。</li>
+      <li><strong>订阅：</strong>在 iPhone“设置 › Apple 账户 › 订阅”中管理或取消。</li>
+      <li><strong>我们服务器上的数据：</strong>由于没有账号，这些数据与你之间唯一的关联是随机应用标识符。请在“我的”标签页底部（“你的 App ID（申请隐私相关请求时使用）”）复制该标识符，连同你的请求发邮件至 <mark class="todo">privacy@[domain]</mark>，我们会找到并删除相关记录。如果你已经没有该标识符（例如已删除应用），请告诉我们你大约什么时候使用过本应用，如有可能再提供你的搭档显示名称，我们会尽力处理。未关联任何标识符的数据（例如语音缓存）无法追溯到你。</li>
+    </ul>
+    <p>对于查阅或获取副本的请求，我们会在 15 天内答复；其他请求在 30 天内答复。法律允许延长时，我们会通知你。你也可以向数据保护机构投诉，例如你所在欧盟国家的机构、英国的 ICO、新加坡个人数据保护委员会（PDPC）或香港个人资料私隐专员公署。</p>
+  </section>
+
+  <section>
+    <h2>11. 安全</h2>
+    <p>应用与我们服务器之间的连接经过加密（HTTPS）。服务提供商的 API 密钥只保存在我们的服务器上，从不放在应用中。我们尽量少收集数据，用随机标识符代替个人信息，缓存的语音文件也只能通过无法猜测的网址获取。没有任何系统是绝对安全的；如果发生影响你数据的泄露事件，我们会按法律要求通知你和有关机构。</p>
+  </section>
+
+  <section>
+    <h2>12. 政策变更</h2>
+    <p>我们的做法发生变化时，会更新本页和生效日期。如果是重大变更，我们还会在应用内或 App Store 页面通知你。</p>
+  </section>
+
+  <section>
+    <h2>13. 联系我们</h2>
+    <p><mark class="todo">[Publisher legal name]</mark>，<mark class="todo">[postal address]</mark> · <mark class="todo">privacy@[domain]</mark></p>
+  </section>
+</article>
+
+</main>
+
+<footer>
+  <p>© Rémi · <span lang="en">Privacy Policy</span> · <span lang="yue-Hant-HK">私隱政策</span> · <span lang="zh-Hant-TW">隱私政策</span> · <span lang="zh-Hans">隐私政策</span></p>
+</footer>
+
+<script>
+// Language switch: no storage, no network. Hash (#en, #yue, #zh-Hant, #zh-Hans) wins, then the
+// browser language. Without JavaScript every article stays visible, one after the other.
+(function () {
+  var codes = ["en", "yue", "zh-Hant", "zh-Hans"];
+  var root = document.documentElement;
+  var articles = {};
+  codes.forEach(function (c) { articles[c] = document.getElementById(c); });
+  var links = document.querySelectorAll(".langs a[data-lang]");
+
+  function fromBrowser() {
+    var l = ((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
+    if (/^yue/.test(l) || /^zh-(hant-)?(hk|mo)\b/.test(l)) return "yue";
+    if (/^zh-(hant|tw)\b/.test(l)) return "zh-Hant";
+    if (/^zh\b/.test(l)) return "zh-Hans";
+    return "en";
+  }
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    return codes.indexOf(h) >= 0 ? h : null;
+  }
+  function show(code, scroll) {
+    codes.forEach(function (c) { articles[c].hidden = c !== code; });
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute("data-lang") === code) links[i].setAttribute("aria-current", "true");
+      else links[i].removeAttribute("aria-current");
+    }
+    root.lang = articles[code].lang;
+    document.title = articles[code].getAttribute("data-title");
+    if (scroll) window.scrollTo(0, 0);
+  }
+
+  root.className += " js";
+  show(fromHash() || fromBrowser(), true);
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function (e) {
+      e.preventDefault();
+      var code = this.getAttribute("data-lang");
+      if (history.replaceState) history.replaceState(null, "", "#" + code);
+      show(code, true);
+    });
+  }
+  window.addEventListener("hashchange", function () {
+    var code = fromHash();
+    if (code) show(code, true);
+  });
+})();
+</script>
+</body>
+</html>
