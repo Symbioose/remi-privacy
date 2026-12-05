@@ -155,7 +155,7 @@
     <ul>
       <li><strong>No account.</strong> No email, no password, no sign-in. The app identifies itself with a random ID it creates on your phone.</li>
       <li><strong>Your voice and your words</strong> pass through our server to AI services that transcribe them and write Rémi's replies. Our server does not save your recordings or your conversations.</li>
-      <li><strong>Your notebook, your progress and what Rémi and the people you meet in the app remember about you</strong> are stored on your phone, and backed up to your own iCloud so a new iPhone or a reinstall finds them again. We never see that copy.</li>
+      <li><strong>Your phrases, your progress and what Rémi and the people you meet in the app remember about you</strong> are stored on your phone, and backed up to your own iCloud so a new iPhone or a reinstall finds them again. We never see that copy.</li>
       <li><strong>No ads, no tracking,</strong> no analytics or advertising SDKs. We don't sell or share your personal information.</li>
       <li><strong>Subscriptions</strong> are handled by Apple and RevenueCat. We never see your payment details.</li>
     </ul>
@@ -170,7 +170,7 @@
     <h2>2. What we use, and why</h2>
 
     <h3>2.1 A random app ID</h3>
-    <p>On first launch, the app creates a random identifier (it looks like <code>dev_…</code>). It is not your name, phone number, a hardware ID or the advertising ID (IDFA). The app sends it with every request to our server, and RevenueCat uses it as your anonymous customer ID. We use it to check your subscription, apply the daily fair-use limit, run the Carrier pigeon duo streak and protect the service from abuse. You can see it at the bottom of the <strong>Me</strong> tab, under « Your app ID (for privacy requests) »; tap it to copy or share it.</p>
+    <p>On first launch, the app creates a random identifier (it looks like <code>dev_…</code>). It is not your name, phone number, a hardware ID or the advertising ID (IDFA). The app sends it with every request to our server, and RevenueCat uses it as your anonymous customer ID. We use it to check your subscription, apply the daily fair-use limit, run the Carrier pigeon duo streak and protect the service from abuse. You can see it at the bottom of <strong>Me › Settings</strong>, under « Your app ID (for privacy requests) »; tap it to copy or share it.</p>
 
     <h3>2.2 Your voice</h3>
     <p>The app records only while you hold the microphone button, and only after you have allowed microphone access. The recording goes to our server, which forwards it to Deepgram to turn it into text. This is used for conversations and for pronunciation checks (onboarding and challenges). Our server holds the recording in memory only while it handles the request: it never writes it to disk or to its logs. You can type instead of speaking.</p>
@@ -179,7 +179,7 @@
     <p>To write Rémi's reply, our server sends OpenAI: your line (transcribed or typed); the earlier lines of the current conversation; the first name you gave, if any; your level and learning goals; the facts Rémi remembers about you (for example your city, your job or your travel plans, which are stored on your phone); in a scene with one of the people of the app (the baker, the waiter…), the two or three short notes that person remembers about you (for example « takes his baguette well done » or « trip to Lyon in April »), also stored on your phone and sent only for that person's scene; the expression of the day and a few saved phrases to practise; your local hour and the number of days since your last conversation (for Rémi's greeting); and the app language. When a conversation ends, it is sent again to write your summary and, in a scene with one of the people of the app, what that person will remember about you and how they will greet you next time (returned to your phone, not kept by our server). Our server does not store any of this, and no identifier is sent to OpenAI with it. Please don't tell Rémi anything sensitive (health, finances, passwords and so on).</p>
 
     <h3>2.4 Rémi's voice</h3>
-    <p>The French lines Rémi speaks (his replies, suggestions, corrected versions of your sentences, and notebook phrases you tap to hear) are sent as text to ElevenLabs, or to OpenAI's text-to-speech service when ElevenLabs is not available, which return audio. We keep that audio in a cache on our server so the same line is not produced twice. Cached files are named with a code computed from the text, carry no identifier and are not linked to you; a line can still contain something said in the conversation, such as your first name. When the server voice is unavailable, the app uses your iPhone's built-in voice.</p>
+    <p>The French lines Rémi speaks (his replies, suggestions, corrected versions of your sentences, and saved phrases you tap to hear) are sent as text to ElevenLabs, or to OpenAI's text-to-speech service when ElevenLabs is not available, which return audio. We keep that audio in a cache on our server so the same line is not produced twice. Cached files are named with a code computed from the text, carry no identifier and are not linked to you; a line can still contain something said in the conversation, such as your first name. When the server voice is unavailable, the app uses your iPhone's built-in voice.</p>
 
     <h3>2.5 Usage counters</h3>
     <p>Our server counts the seconds of conversation per app ID each day, to apply a daily fair-use limit (currently 20 minutes). It also writes one record per conversation session for cost accounting: the app ID, start and end time, number of turns, the amount of AI processing used (tokens, characters, seconds) and the estimated cost. These records contain no text and no audio. A few short-lived counters (free onboarding checks per day, rate limits) are deleted after two days at most, and a 5-minute cache of your subscription status is kept in memory only.</p>
@@ -198,7 +198,7 @@
 
   <section>
     <h2>3. What stays on your phone</h2>
-    <p>These are stored only in the app's storage on your iPhone: your profile (first name, level, goals), what Rémi remembers about you, what the people you met in the app remember about you (at most three short notes each, and their next greeting), your notebook, your progress (streak, baguettes, map, postcards, stamps, records, including your longest line), your review schedule and your settings. Reminders are local notifications scheduled by your phone: no push token is sent anywhere. You can delete what Rémi remembers in the <strong>Me</strong> tab, one item at a time or all at once (« Forget everything » also makes the people you met forget you), and what each person remembers in the <strong>Notebook</strong> tab, under « People », one item at a time. « Delete everything on this phone », at the bottom of the same tab, erases all of it (and leaves your duo, if you have one) and starts the app again from the beginning. This data may be included in your own iPhone backups, which you control, but it is not copied to our server, so we cannot restore it for you.</p>
+    <p>These are stored only in the app's storage on your iPhone: your profile (first name, level, goals), what Rémi remembers about you, what the people you met in the app remember about you (at most three short notes each, and their next greeting), your phrases, your progress (streak, baguettes, map, postcards, stamps, records, including your longest line), your review schedule and your settings. Reminders are local notifications scheduled by your phone: no push token is sent anywhere. You can delete what Rémi remembers in <strong>Me › Settings</strong>, one item at a time or all at once (« Forget everything » also makes the people you met forget you), and what each person remembers in <strong>Me › The regulars</strong>, one item at a time. « Delete everything on this phone », at the bottom of <strong>Me › Settings</strong>, erases all of it (and leaves your duo, if you have one) and starts the app again from the beginning. This data may be included in your own iPhone backups, which you control, but it is not copied to our server, so we cannot restore it for you.</p>
     <p><strong>Your iCloud copy.</strong> If iCloud is on for your iPhone, the app also keeps a copy of all of this (except the cache of the day's scenes and your subscription status, which is checked again with Apple and RevenueCat) in your own iCloud, in the app's iCloud key-value storage, so that a new iPhone or a reinstall of the app finds your progress again, with no account or sign-in. It goes from your phone to Apple directly, under your own iCloud account and Apple's terms: it never passes through our server, and we cannot see, read or restore it. If you use Rémi on two iPhones with the same Apple Account, the most recent progress is kept on both (your best streak never goes down). Deleting the app deletes what is on the phone but not this copy; « Delete everything on this phone » deletes it too. If iCloud is off, nothing is copied.</p>
   </section>
 
@@ -276,9 +276,9 @@
       <dt>Server logs</dt>
       <dd>7 days at most (Cloudflare Workers Logs), then deleted automatically.</dd>
       <dt>Data on your phone</dt>
-      <dd>Until you delete it in the app (« Delete everything on this phone » in the Me tab) or delete the app.</dd>
+      <dd>Until you delete it in the app (« Delete everything on this phone » in Me › Settings) or delete the app.</dd>
       <dt>The copy in your iCloud</dt>
-      <dd>Until « Delete everything on this phone » in the Me tab, which deletes it. Deleting the app alone keeps it, so that reinstalling finds your progress again. It is in your iCloud, not with us.</dd>
+      <dd>Until « Delete everything on this phone » in Me › Settings, which deletes it. Deleting the app alone keeps it, so that reinstalling finds your progress again. It is in your iCloud, not with us.</dd>
     </dl>
   </section>
 
@@ -307,10 +307,10 @@
     <p>Depending on where you live (GDPR and UK GDPR, Hong Kong's Personal Data (Privacy) Ordinance, Taiwan's Personal Data Protection Act, California's CCPA and similar laws), you may ask to access or get a copy of your data, correct it, delete it, restrict or object to its processing, receive it in a portable format, or have us stop collecting, processing or using it, and you may withdraw your consent. We will not treat you differently for using these rights. Requests are free.</p>
     <h3>How to use them</h3>
     <ul>
-      <li><strong>On your phone:</strong> delete what Rémi remembers in the Me tab and what the people you met remember in Notebook › People, or erase everything, the iCloud copy included, with « Delete everything on this phone » at the bottom of that tab (deleting the app erases what is on the phone, not the iCloud copy).</li>
+      <li><strong>On your phone:</strong> delete what Rémi remembers in Me › Settings and what the people you met remember in Me › The regulars, or erase everything, the iCloud copy included, with « Delete everything on this phone » at the bottom of Me › Settings (deleting the app erases what is on the phone, not the iCloud copy).</li>
       <li><strong>Duo:</strong> leave the duo in the app; its data is deleted at once.</li>
       <li><strong>Subscription:</strong> manage or cancel it in iPhone Settings › Apple Account › Subscriptions.</li>
-      <li><strong>Data on our server:</strong> since there is no account, the only link between that data and you is the random app ID. Copy it from the bottom of the Me tab (« Your app ID (for privacy requests) ») and send it to <a href="mailto:sav.avisgenius@gmail.com">sav.avisgenius@gmail.com</a> with your request: we will find and delete the matching records. If you no longer have it (for example after deleting the app), tell us roughly when you used the app and, if you can, your duo display name, and we will do our best. Data that is not linked to any ID (such as the voice cache) cannot be traced back to you.</li>
+      <li><strong>Data on our server:</strong> since there is no account, the only link between that data and you is the random app ID. Copy it from the bottom of Me › Settings (« Your app ID (for privacy requests) ») and send it to <a href="mailto:sav.avisgenius@gmail.com">sav.avisgenius@gmail.com</a> with your request: we will find and delete the matching records. If you no longer have it (for example after deleting the app), tell us roughly when you used the app and, if you can, your duo display name, and we will do our best. Data that is not linked to any ID (such as the voice cache) cannot be traced back to you.</li>
     </ul>
     <p>We reply within 15 days to requests to see or copy your data and within 30 days to other requests, and we will tell you if we need more time where the law allows it. You can also complain to a data protection authority, for example your national authority in the EU, the ICO in the UK, the Office of the Privacy Commissioner for Personal Data (PCPD) in Hong Kong, or the competent authority in Taiwan.</p>
   </section>
@@ -345,7 +345,7 @@
     <ul>
       <li><strong>無需帳户。</strong>不需要電郵、密碼或登入。App 只會使用一個在你手機上隨機產生的識別碼。</li>
       <li><strong>你的聲音及你所講的內容</strong>會經我們的伺服器交畀 AI 服務，用作轉換文字及撰寫 Rémi 的回覆。我們的伺服器不會儲存你的錄音或對話。</li>
-      <li><strong>你的收藏、學習進度，以及 Rémi 同你喺 App 入面識嘅人記得關於你的事</strong>都儲存在你的手機內，並會備份到你自己的 iCloud，換新 iPhone 或重新安裝時都可以搵返。我們看不到這份備份。</li>
+      <li><strong>你儲存的講法、學習進度，以及 Rémi 同你喺 App 入面識嘅人記得關於你的事</strong>都儲存在你的手機內，並會備份到你自己的 iCloud，換新 iPhone 或重新安裝時都可以搵返。我們看不到這份備份。</li>
       <li><strong>沒有廣告、沒有追蹤</strong>，亦沒有任何分析或廣告 SDK。我們不會出售或分享你的個人資料。</li>
       <li><strong>訂閱</strong>由 Apple 及 RevenueCat 處理，我們不會接觸到你的付款資料。</li>
     </ul>
@@ -360,7 +360,7 @@
     <h2>2. 我們使用哪些資料及原因</h2>
 
     <h3>2.1 隨機 App 識別碼</h3>
-    <p>首次開啟時，App 會產生一個隨機識別碼（格式類似 <code>dev_…</code>）。它不是你的姓名、電話號碼、硬件識別碼或廣告識別碼（IDFA）。App 每次連接我們的伺服器都會附上此識別碼，RevenueCat 亦以它作為你的匿名客户編號。我們用它來核實訂閱、執行每日合理使用上限、運作「信鴿拍檔」連續紀錄，以及防止濫用。你可在「我」分頁底部「你嘅 App ID（提出私隱要求時用）」查看此識別碼，輕按即可複製或分享。</p>
+    <p>首次開啟時，App 會產生一個隨機識別碼（格式類似 <code>dev_…</code>）。它不是你的姓名、電話號碼、硬件識別碼或廣告識別碼（IDFA）。App 每次連接我們的伺服器都會附上此識別碼，RevenueCat 亦以它作為你的匿名客户編號。我們用它來核實訂閱、執行每日合理使用上限、運作「信鴿拍檔」連續紀錄，以及防止濫用。你可在「我 › 設定」底部「你嘅 App ID（提出私隱要求時用）」查看此識別碼，輕按即可複製或分享。</p>
 
     <h3>2.2 你的聲音</h3>
     <p>App 只會在你按住咪高峰按鈕時錄音，而且必須先得到你授權使用咪高峰。錄音會傳送至我們的伺服器，再轉交 Deepgram 轉換成文字，用於對話及發音檢查（新手設定及挑戰）。我們的伺服器只會在處理該次請求期間把錄音暫存於記憶體，絕不會寫入硬碟或記錄檔。你亦可以改用打字。</p>
@@ -388,7 +388,7 @@
 
   <section>
     <h2>3. 留在你手機上的資料</h2>
-    <p>以下資料只會儲存在你 iPhone 上本 App 的儲存空間：你的個人資料（名字、程度、目標）、Rémi 記得關於你的事、你在 App 入面識嘅人記得關於你的事（每人最多三項簡短筆記，以及下次的招呼語）、你的收藏、學習進度（連續紀錄、法棍、地圖、明信片、印章、個人紀錄，包括你講過最長的一句）、溫習排程及設定。提醒是由手機安排的本機通知，不會傳送任何推送代碼。你可在「我」分頁逐項或一次過刪除 Rémi 記得的事（「全部忘記」亦會令你識嘅人唔再記得你），亦可在「我嘅收藏 › 熟口面」逐項刪除每個人物記得的事。同一分頁底部的「刪除呢部手機上面嘅所有資料」會刪除以上所有資料（如你有信鴿拍檔，亦會同時結束拍檔），並讓 App 由頭開始。這些資料可能包含在你自己掌控的 iPhone 備份內，但不會複製到我們的伺服器，所以我們無法替你還原。</p>
+    <p>以下資料只會儲存在你 iPhone 上本 App 的儲存空間：你的個人資料（名字、程度、目標）、Rémi 記得關於你的事、你在 App 入面識嘅人記得關於你的事（每人最多三項簡短筆記，以及下次的招呼語）、你儲存的講法、學習進度（連續紀錄、法棍、地圖、明信片、印章、個人紀錄，包括你講過最長的一句）、溫習排程及設定。提醒是由手機安排的本機通知，不會傳送任何推送代碼。你可在「我 › 設定」逐項或一次過刪除 Rémi 記得的事（「全部忘記」亦會令你識嘅人唔再記得你），亦可在「我 › 熟客」逐項刪除每個人物記得的事。「我 › 設定」底部的「刪除呢部手機上面嘅所有資料」會刪除以上所有資料（如你有信鴿拍檔，亦會同時結束拍檔），並讓 App 由頭開始。這些資料可能包含在你自己掌控的 iPhone 備份內，但不會複製到我們的伺服器，所以我們無法替你還原。</p>
     <p><strong>你 iCloud 上的備份。</strong>如果你的 iPhone 已開啟 iCloud，App 亦會把以上資料（當日場景的快取及訂閱狀態除外，訂閱狀態每次都會再向 Apple 及 RevenueCat 確認）複製一份到你自己的 iCloud（App 的 iCloud 鍵值儲存），讓你換新 iPhone 或重新安裝 App 時，無需帳户或登入都可以搵返你的進度。這份備份由你的手機直接傳送到 Apple，受你自己的 iCloud 帳户及 Apple 的條款管轄，不會經過我們的伺服器，我們亦無法查看、讀取或還原。如果你用同一個 Apple 帳户喺兩部 iPhone 用 Rémi，兩部都會保留最新的進度（你的最佳連續紀錄永遠不會減少）。刪除 App 會刪除手機上的資料，但不會刪除這份備份；「刪除呢部手機上面嘅所有資料」會一併刪除。如 iCloud 已關閉，則不會複製任何資料。</p>
   </section>
 
@@ -466,9 +466,9 @@
       <dt>伺服器記錄</dt>
       <dd>最多 7 日（Cloudflare Workers Logs），之後自動刪除。</dd>
       <dt>你手機上的資料</dt>
-      <dd>直至你在 App 內刪除（「我」分頁的「刪除呢部手機上面嘅所有資料」）或刪除 App 為止。</dd>
+      <dd>直至你在 App 內刪除（「我 › 設定」的「刪除呢部手機上面嘅所有資料」）或刪除 App 為止。</dd>
       <dt>你 iCloud 上的備份</dt>
-      <dd>直至你在「我」分頁按「刪除呢部手機上面嘅所有資料」為止（會一併刪除備份）。只刪除 App 不會刪除備份，所以重新安裝時可以搵返進度。備份儲存在你的 iCloud，而不是我們這裏。</dd>
+      <dd>直至你在「我 › 設定」按「刪除呢部手機上面嘅所有資料」為止（會一併刪除備份）。只刪除 App 不會刪除備份，所以重新安裝時可以搵返進度。備份儲存在你的 iCloud，而不是我們這裏。</dd>
     </dl>
   </section>
 
@@ -497,10 +497,10 @@
     <p>視乎你所在地的法例（例如香港《個人資料（私隱）條例》、歐盟及英國《通用數據保障條例》、台灣《個人資料保護法》、美國加州 CCPA 等），你可以要求查閱或索取資料副本、更正、刪除、限制或反對處理、以可攜格式取得資料，或要求我們停止收集、處理或利用你的資料，並可撤回同意。你行使這些權利，不會因此受到差別對待。提出要求無須付費。</p>
     <h3>如何行使</h3>
     <ul>
-      <li><strong>手機上的資料：</strong>在「我」分頁刪除 Rémi 記得的事，在「我嘅收藏 › 熟口面」刪除各人物記得的事，或在該分頁底部以「刪除呢部手機上面嘅所有資料」清除所有資料，包括 iCloud 上的備份（刪除 App 只會刪除手機上的資料，不包括 iCloud 備份）。</li>
+      <li><strong>手機上的資料：</strong>在「我 › 設定」刪除 Rémi 記得的事，在「我 › 熟客」刪除各人物記得的事，或在「我 › 設定」底部以「刪除呢部手機上面嘅所有資料」清除所有資料，包括 iCloud 上的備份（刪除 App 只會刪除手機上的資料，不包括 iCloud 備份）。</li>
       <li><strong>信鴿拍檔：</strong>在 App 內結束拍檔，有關資料會即時刪除。</li>
       <li><strong>訂閱：</strong>在 iPhone「設定 › Apple 帳户 › 訂閱項目」管理或取消。</li>
-      <li><strong>我們伺服器上的資料：</strong>由於沒有帳户，這些資料與你之間唯一的連繫是隨機 App 識別碼。請在「我」分頁底部（「你嘅 App ID（提出私隱要求時用）」）複製該識別碼，連同你的要求電郵至 <a href="mailto:sav.avisgenius@gmail.com">sav.avisgenius@gmail.com</a>，我們會找出並刪除相關紀錄。如你已沒有該識別碼（例如已刪除 App），請告訴我們你大約何時使用本 App，如可以的話再提供你的拍檔顯示名稱，我們會盡力處理。沒有連繫任何識別碼的資料（例如語音快取）無法追溯到你。</li>
+      <li><strong>我們伺服器上的資料：</strong>由於沒有帳户，這些資料與你之間唯一的連繫是隨機 App 識別碼。請在「我 › 設定」底部（「你嘅 App ID（提出私隱要求時用）」）複製該識別碼，連同你的要求電郵至 <a href="mailto:sav.avisgenius@gmail.com">sav.avisgenius@gmail.com</a>，我們會找出並刪除相關紀錄。如你已沒有該識別碼（例如已刪除 App），請告訴我們你大約何時使用本 App，如可以的話再提供你的拍檔顯示名稱，我們會盡力處理。沒有連繫任何識別碼的資料（例如語音快取）無法追溯到你。</li>
     </ul>
     <p>查閱或索取副本的要求，我們會在 15 天內回覆；其他要求則在 30 天內回覆。如法律容許我們延長時限，我們會通知你。你亦可向資料保障機構投訴，例如香港的個人資料私隱專員公署、你所在歐盟國家的機構、英國的 ICO，或台灣的主管機關。</p>
   </section>
@@ -535,7 +535,7 @@
     <ul>
       <li><strong>不需要帳號。</strong>不用 Email、密碼，也不用登入。App 只使用一組在你手機上隨機產生的識別碼。</li>
       <li><strong>你的聲音和你說的話</strong>會經由我們的伺服器交給 AI 服務，轉成文字並產生 Rémi 的回覆。我們的伺服器不會保存你的錄音或對話。</li>
-      <li><strong>你的收藏、學習進度，以及 Rémi 和你在 App 裡認識的人記得的關於你的事</strong>都存在你的手機裡，並備份到你自己的 iCloud，換新 iPhone 或重新安裝時就能找回。我們看不到這份備份。</li>
+      <li><strong>你儲存的說法、學習進度，以及 Rémi 和你在 App 裡認識的人記得的關於你的事</strong>都存在你的手機裡，並備份到你自己的 iCloud，換新 iPhone 或重新安裝時就能找回。我們看不到這份備份。</li>
       <li><strong>沒有廣告、沒有追蹤</strong>，也沒有任何分析或廣告 SDK。我們不會出售或分享你的個人資料。</li>
       <li><strong>訂閱</strong>由 Apple 和 RevenueCat 處理，我們看不到你的付款資料。</li>
     </ul>
@@ -550,7 +550,7 @@
     <h2>2. 我們使用哪些資料，以及原因</h2>
 
     <h3>2.1 隨機 App 識別碼</h3>
-    <p>第一次開啟時，App 會產生一組隨機識別碼（格式類似 <code>dev_…</code>）。它不是你的姓名、電話號碼、硬體識別碼，也不是廣告識別碼（IDFA）。App 每次連線到我們的伺服器都會附上這組識別碼，RevenueCat 也用它作為你的匿名客戶編號。我們用它來確認訂閱、執行每日合理使用上限、運作「信鴿搭檔」連續紀錄，以及防止濫用。你可以在「我的」分頁底部的「你的 App ID（申請隱私相關請求時使用）」看到這組識別碼，點一下就能複製或分享。</p>
+    <p>第一次開啟時，App 會產生一組隨機識別碼（格式類似 <code>dev_…</code>）。它不是你的姓名、電話號碼、硬體識別碼，也不是廣告識別碼（IDFA）。App 每次連線到我們的伺服器都會附上這組識別碼，RevenueCat 也用它作為你的匿名客戶編號。我們用它來確認訂閱、執行每日合理使用上限、運作「信鴿搭檔」連續紀錄，以及防止濫用。你可以在「我 › 設定」底部的「你的 App ID（申請隱私相關請求時使用）」看到這組識別碼，點一下就能複製或分享。</p>
 
     <h3>2.2 你的聲音</h3>
     <p>只有在你按住麥克風按鈕時 App 才會錄音，而且必須先取得你的麥克風權限。錄音會傳到我們的伺服器，再轉交 Deepgram 轉成文字，用於對話和發音檢查（新手引導和挑戰）。我們的伺服器只在處理該次請求時把錄音暫存在記憶體中，絕不會寫入硬碟或紀錄檔。你也可以改用打字。</p>
@@ -578,7 +578,7 @@
 
   <section>
     <h2>3. 留在你手機上的資料</h2>
-    <p>以下資料只存在你 iPhone 上這個 App 的儲存空間：你的個人資料（名字、程度、目標）、Rémi 記得的關於你的事、你在 App 裡認識的人記得的關於你的事（每人最多三則簡短筆記，以及下次的招呼語）、你的收藏、學習進度（連續紀錄、法棍、地圖、明信片、印章、個人紀錄，包括你說過最長的一句）、複習排程和設定。提醒是由手機排程的本機通知，不會傳送任何推播權杖。你可以在「我的」分頁逐項或一次刪除 Rémi 記得的事（「全部忘記」也會讓你認識的人不再記得你），也可以在「我的收藏 › 熟面孔」逐項刪除每個人物記得的事。同一分頁底部的「刪除這台手機上的所有資料」會刪除以上所有資料（如果你有信鴿搭檔，也會同時退出搭檔），並讓 App 從頭開始。這些資料可能包含在你自己掌控的 iPhone 備份中，但不會複製到我們的伺服器，所以我們無法幫你還原。</p>
+    <p>以下資料只存在你 iPhone 上這個 App 的儲存空間：你的個人資料（名字、程度、目標）、Rémi 記得的關於你的事、你在 App 裡認識的人記得的關於你的事（每人最多三則簡短筆記，以及下次的招呼語）、你儲存的說法、學習進度（連續紀錄、法棍、地圖、明信片、印章、個人紀錄，包括你說過最長的一句）、複習排程和設定。提醒是由手機排程的本機通知，不會傳送任何推播權杖。你可以在「我 › 設定」逐項或一次刪除 Rémi 記得的事（「全部忘記」也會讓你認識的人不再記得你），也可以在「我 › 熟客」逐項刪除每個人物記得的事。「我 › 設定」底部的「刪除這台手機上的所有資料」會刪除以上所有資料（如果你有信鴿搭檔，也會同時退出搭檔），並讓 App 從頭開始。這些資料可能包含在你自己掌控的 iPhone 備份中，但不會複製到我們的伺服器，所以我們無法幫你還原。</p>
     <p><strong>你 iCloud 上的備份。</strong>如果你的 iPhone 已開啟 iCloud，App 也會把以上資料（當天場景的快取和訂閱狀態除外，訂閱狀態每次都會再向 Apple 和 RevenueCat 確認）複製一份到你自己的 iCloud（App 的 iCloud 鍵值儲存），讓你換新 iPhone 或重新安裝 App 時，不需要帳號或登入就能找回進度。這份備份由你的手機直接傳到 Apple，受你自己的 iCloud 帳號和 Apple 的條款規範，不會經過我們的伺服器，我們也無法查看、讀取或還原。如果你用同一個 Apple 帳號在兩台 iPhone 上使用 Rémi，兩台都會保留最新的進度（你的最佳連續紀錄永遠不會減少）。刪除 App 會刪除手機上的資料，但不會刪除這份備份；「刪除這台手機上的所有資料」會一併刪除。如果 iCloud 已關閉，就不會複製任何資料。</p>
   </section>
 
@@ -656,9 +656,9 @@
       <dt>伺服器紀錄</dt>
       <dd>最多 7 天（Cloudflare Workers Logs），之後自動刪除。</dd>
       <dt>你手機上的資料</dt>
-      <dd>保存到你在 App 中刪除（「我的」分頁的「刪除這台手機上的所有資料」）或刪除 App 為止。</dd>
+      <dd>保存到你在 App 中刪除（「我 › 設定」的「刪除這台手機上的所有資料」）或刪除 App 為止。</dd>
       <dt>你 iCloud 上的備份</dt>
-      <dd>保存到你在「我的」分頁點「刪除這台手機上的所有資料」為止（會一併刪除備份）。只刪除 App 不會刪除備份，所以重新安裝時能找回進度。備份存在你的 iCloud，不在我們這裡。</dd>
+      <dd>保存到你在「我 › 設定」點「刪除這台手機上的所有資料」為止（會一併刪除備份）。只刪除 App 不會刪除備份，所以重新安裝時能找回進度。備份存在你的 iCloud，不在我們這裡。</dd>
     </dl>
   </section>
 
@@ -687,10 +687,10 @@
     <p>依你所在地的法律（例如台灣《個人資料保護法》、香港《個人資料（私隱）條例》、歐盟和英國的 GDPR、美國加州 CCPA 等），你可以查詢或請求閱覽、請求製給複製本、請求補充或更正、請求停止蒐集、處理或利用、請求刪除，也可以請求限制或反對處理、以可攜格式取得資料，並撤回同意。你行使這些權利不會因此受到差別待遇。提出請求不收任何費用。</p>
     <h3>如何行使</h3>
     <ul>
-      <li><strong>手機上的資料：</strong>在「我的」分頁刪除 Rémi 記得的事，在「我的收藏 › 熟面孔」刪除各人物記得的事，或用該分頁底部的「刪除這台手機上的所有資料」清除所有資料，包括 iCloud 上的備份（刪除 App 只會刪除手機上的資料，不包括 iCloud 備份）。</li>
+      <li><strong>手機上的資料：</strong>在「我 › 設定」刪除 Rémi 記得的事，在「我 › 熟客」刪除各人物記得的事，或用「我 › 設定」底部的「刪除這台手機上的所有資料」清除所有資料，包括 iCloud 上的備份（刪除 App 只會刪除手機上的資料，不包括 iCloud 備份）。</li>
       <li><strong>信鴿搭檔：</strong>在 App 中結束搭檔，相關資料會立即刪除。</li>
       <li><strong>訂閱：</strong>在 iPhone「設定 › Apple 帳號 › 訂閱項目」管理或取消。</li>
-      <li><strong>我們伺服器上的資料：</strong>因為沒有帳號，這些資料和你之間唯一的連結是隨機 App 識別碼。請在「我的」分頁底部（「你的 App ID（申請隱私相關請求時使用）」）複製這組識別碼，連同你的請求寄到 <a href="mailto:sav.avisgenius@gmail.com">sav.avisgenius@gmail.com</a>，我們會找出並刪除相關紀錄。如果你已經沒有這組識別碼（例如已刪除 App），請告訴我們你大約什麼時候使用本 App，可以的話再提供你的搭檔顯示名稱，我們會盡力處理。沒有連結任何識別碼的資料（例如語音快取）無法追溯到你。</li>
+      <li><strong>我們伺服器上的資料：</strong>因為沒有帳號，這些資料和你之間唯一的連結是隨機 App 識別碼。請在「我 › 設定」底部（「你的 App ID（申請隱私相關請求時使用）」）複製這組識別碼，連同你的請求寄到 <a href="mailto:sav.avisgenius@gmail.com">sav.avisgenius@gmail.com</a>，我們會找出並刪除相關紀錄。如果你已經沒有這組識別碼（例如已刪除 App），請告訴我們你大約什麼時候使用本 App，可以的話再提供你的搭檔顯示名稱，我們會盡力處理。沒有連結任何識別碼的資料（例如語音快取）無法追溯到你。</li>
     </ul>
     <p>查詢、閱覽或複製本的請求，我們會在 15 天內回覆；其他請求在 30 天內回覆。法律允許延長時，我們會通知你。你也可以向個人資料保護主管機關申訴，例如台灣的主管機關、香港的個人資料私隱專員公署、你所在歐盟國家的機關或英國的 ICO。</p>
   </section>
@@ -725,7 +725,7 @@
     <ul>
       <li><strong>无需账号。</strong>不用邮箱、密码，也不用登录。应用只使用一个在你手机上随机生成的标识符。</li>
       <li><strong>你的声音和你说的话</strong>会经我们的服务器交给 AI 服务，转成文字并生成 Rémi 的回复。我们的服务器不会保存你的录音或对话。</li>
-      <li><strong>你的收藏、学习进度，以及 Rémi 和你在应用里认识的人记得的关于你的事</strong>都保存在你的手机上，并备份到你自己的 iCloud，换新 iPhone 或重新安装时就能找回。我们看不到这份备份。</li>
+      <li><strong>你保存的说法、学习进度，以及 Rémi 和你在应用里认识的人记得的关于你的事</strong>都保存在你的手机上，并备份到你自己的 iCloud，换新 iPhone 或重新安装时就能找回。我们看不到这份备份。</li>
       <li><strong>没有广告、没有跟踪</strong>，也没有任何分析或广告 SDK。我们不会出售或共享你的个人信息。</li>
       <li><strong>订阅</strong>由 Apple 和 RevenueCat 处理，我们看不到你的支付信息。</li>
     </ul>
@@ -740,7 +740,7 @@
     <h2>2. 我们使用哪些数据，以及原因</h2>
 
     <h3>2.1 随机应用标识符</h3>
-    <p>首次打开时，应用会生成一个随机标识符（格式类似 <code>dev_…</code>）。它不是你的姓名、电话号码、硬件标识符，也不是广告标识符（IDFA）。应用每次连接我们的服务器都会附带这个标识符，RevenueCat 也用它作为你的匿名客户编号。我们用它来核实订阅、执行每日合理使用上限、运行“信鸽搭档”连续记录，以及防止滥用。你可以在“我的”标签页底部的“你的 App ID（申请隐私相关请求时使用）”看到这个标识符，轻点即可复制或分享。</p>
+    <p>首次打开时，应用会生成一个随机标识符（格式类似 <code>dev_…</code>）。它不是你的姓名、电话号码、硬件标识符，也不是广告标识符（IDFA）。应用每次连接我们的服务器都会附带这个标识符，RevenueCat 也用它作为你的匿名客户编号。我们用它来核实订阅、执行每日合理使用上限、运行“信鸽搭档”连续记录，以及防止滥用。你可以在“我 › 设置”底部的“你的 App ID（申请隐私相关请求时使用）”看到这个标识符，轻点即可复制或分享。</p>
 
     <h3>2.2 你的声音</h3>
     <p>只有在你按住麦克风按钮时应用才会录音，而且必须先获得你的麦克风权限。录音会发送到我们的服务器，再转交 Deepgram 转成文字，用于对话和发音检查（新手引导和挑战）。我们的服务器只在处理该次请求时把录音暂存在内存中，绝不会写入硬盘或日志。你也可以改用打字。</p>
@@ -768,7 +768,7 @@
 
   <section>
     <h2>3. 留在你手机上的数据</h2>
-    <p>以下数据只保存在你 iPhone 上本应用的存储空间中：你的个人资料（名字、水平、目标）、Rémi 记得的关于你的事、你在应用里认识的人记得的关于你的事（每人最多三条简短笔记，以及下次的招呼语）、你的收藏、学习进度（连续记录、法棍、地图、明信片、印章、个人记录，包括你说过最长的一句）、复习计划和设置。提醒是由手机安排的本地通知，不会发送任何推送令牌。你可以在“我的”标签页逐条或一次性删除 Rémi 记得的事（“全部忘记”也会让你认识的人不再记得你），也可以在“我的收藏 › 熟面孔”逐条删除每个人物记得的事。同一标签页底部的“删除这台手机上的所有数据”会删除以上全部数据（如果你有信鸽搭档，也会同时退出搭档），并让应用从头开始。这些数据可能包含在你自己掌控的 iPhone 备份中，但不会复制到我们的服务器，因此我们无法为你恢复。</p>
+    <p>以下数据只保存在你 iPhone 上本应用的存储空间中：你的个人资料（名字、水平、目标）、Rémi 记得的关于你的事、你在应用里认识的人记得的关于你的事（每人最多三条简短笔记，以及下次的招呼语）、你保存的说法、学习进度（连续记录、法棍、地图、明信片、印章、个人记录，包括你说过最长的一句）、复习计划和设置。提醒是由手机安排的本地通知，不会发送任何推送令牌。你可以在“我 › 设置”逐条或一次性删除 Rémi 记得的事（“全部忘记”也会让你认识的人不再记得你），也可以在“我 › 熟客”逐条删除每个人物记得的事。“我 › 设置”底部的“删除这台手机上的所有数据”会删除以上全部数据（如果你有信鸽搭档，也会同时退出搭档），并让应用从头开始。这些数据可能包含在你自己掌控的 iPhone 备份中，但不会复制到我们的服务器，因此我们无法为你恢复。</p>
     <p><strong>你 iCloud 上的备份。</strong>如果你的 iPhone 已打开 iCloud，应用也会把以上数据（当天场景的缓存和订阅状态除外，订阅状态每次都会再向 Apple 和 RevenueCat 确认）复制一份到你自己的 iCloud（应用的 iCloud 键值存储），让你换新 iPhone 或重新安装应用时，无需账号或登录就能找回进度。这份备份由你的手机直接传到 Apple，受你自己的 iCloud 账户和 Apple 的条款约束，不会经过我们的服务器，我们也无法查看、读取或恢复。如果你用同一个 Apple 账户在两台 iPhone 上使用 Rémi，两台都会保留最新的进度（你的最佳连续记录永远不会减少）。删除应用会删除手机上的数据，但不会删除这份备份；“删除这台手机上的所有数据”会一并删除。如果 iCloud 已关闭，就不会复制任何数据。</p>
   </section>
 
@@ -846,9 +846,9 @@
       <dt>服务器日志</dt>
       <dd>最多 7 天（Cloudflare Workers Logs），之后自动删除。</dd>
       <dt>你手机上的数据</dt>
-      <dd>保存到你在应用中删除（“我的”标签页的“删除这台手机上的所有数据”）或删除应用为止。</dd>
+      <dd>保存到你在应用中删除（“我 › 设置”的“删除这台手机上的所有数据”）或删除应用为止。</dd>
       <dt>你 iCloud 上的备份</dt>
-      <dd>保存到你在“我的”标签页点“删除这台手机上的所有数据”为止（会一并删除备份）。只删除应用不会删除备份，所以重新安装时能找回进度。备份存在你的 iCloud，不在我们这里。</dd>
+      <dd>保存到你在“我 › 设置”点“删除这台手机上的所有数据”为止（会一并删除备份）。只删除应用不会删除备份，所以重新安装时能找回进度。备份存在你的 iCloud，不在我们这里。</dd>
     </dl>
   </section>
 
@@ -877,10 +877,10 @@
     <p>根据你所在地的法律（例如欧盟和英国的 GDPR、新加坡《个人数据保护法》、香港《个人资料（私隐）条例》、台湾《个人资料保护法》、美国加州 CCPA 等），你可以要求查阅或获取数据副本、更正、删除、限制或反对处理、以可携带格式获取数据，或要求我们停止收集、处理或使用你的数据，并可以撤回同意。你行使这些权利不会因此受到区别对待。提出请求不收取任何费用。</p>
     <h3>如何行使</h3>
     <ul>
-      <li><strong>手机上的数据：</strong>在“我的”标签页删除 Rémi 记得的事，在“我的收藏 › 熟面孔”删除各人物记得的事，或用该标签页底部的“删除这台手机上的所有数据”清除全部数据，包括 iCloud 上的备份（删除应用只会删除手机上的数据，不包括 iCloud 备份）。</li>
+      <li><strong>手机上的数据：</strong>在“我 › 设置”删除 Rémi 记得的事，在“我 › 熟客”删除各人物记得的事，或用“我 › 设置”底部的“删除这台手机上的所有数据”清除全部数据，包括 iCloud 上的备份（删除应用只会删除手机上的数据，不包括 iCloud 备份）。</li>
       <li><strong>信鸽搭档：</strong>在应用中结束搭档，相关数据会立即删除。</li>
       <li><strong>订阅：</strong>在 iPhone“设置 › Apple 账户 › 订阅”中管理或取消。</li>
-      <li><strong>我们服务器上的数据：</strong>由于没有账号，这些数据与你之间唯一的关联是随机应用标识符。请在“我的”标签页底部（“你的 App ID（申请隐私相关请求时使用）”）复制该标识符，连同你的请求发邮件至 <a href="mailto:sav.avisgenius@gmail.com">sav.avisgenius@gmail.com</a>，我们会找到并删除相关记录。如果你已经没有该标识符（例如已删除应用），请告诉我们你大约什么时候使用过本应用，如有可能再提供你的搭档显示名称，我们会尽力处理。未关联任何标识符的数据（例如语音缓存）无法追溯到你。</li>
+      <li><strong>我们服务器上的数据：</strong>由于没有账号，这些数据与你之间唯一的关联是随机应用标识符。请在“我 › 设置”底部（“你的 App ID（申请隐私相关请求时使用）”）复制该标识符，连同你的请求发邮件至 <a href="mailto:sav.avisgenius@gmail.com">sav.avisgenius@gmail.com</a>，我们会找到并删除相关记录。如果你已经没有该标识符（例如已删除应用），请告诉我们你大约什么时候使用过本应用，如有可能再提供你的搭档显示名称，我们会尽力处理。未关联任何标识符的数据（例如语音缓存）无法追溯到你。</li>
     </ul>
     <p>对于查阅或获取副本的请求，我们会在 15 天内答复；其他请求在 30 天内答复。法律允许延长时，我们会通知你。你也可以向数据保护机构投诉，例如你所在欧盟国家的机构、英国的 ICO、新加坡个人数据保护委员会（PDPC）或香港个人资料私隐专员公署。</p>
   </section>
