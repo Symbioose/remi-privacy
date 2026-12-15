@@ -179,7 +179,7 @@
     <p>To write Rémi's reply, our server sends OpenAI: your line (transcribed or typed); the earlier lines of the current conversation; the first name you gave, if any; your level and learning goals; the facts Rémi remembers about you (for example your city, your job or your travel plans, which are stored on your phone); in a scene with one of the people of the app (the baker, the waiter…), the two or three short notes that person remembers about you (for example « takes his baguette well done » or « trip to Lyon in April »), also stored on your phone and sent only for that person's scene; the expression of the day and a few saved phrases to practise; your local hour and the number of days since your last conversation (for Rémi's greeting); and the app language. When a conversation ends, it is sent again to write your summary and, in a scene with one of the people of the app, what that person will remember about you and how they will greet you next time (returned to your phone, not kept by our server). Our server does not store any of this, and no identifier is sent to OpenAI with it. Please don't tell Rémi anything sensitive (health, finances, passwords and so on).</p>
 
     <h3>2.4 Rémi's voice</h3>
-    <p>The French lines Rémi speaks (his replies, suggestions, corrected versions of your sentences, and saved phrases you tap to hear) are sent as text to ElevenLabs, or to OpenAI's text-to-speech service when ElevenLabs is not available, which return audio. We keep that audio in a cache on our server so the same line is not produced twice. Cached files are named with a code computed from the text, carry no identifier and are not linked to you; a line can still contain something said in the conversation, such as your first name. When the server voice is unavailable, the app uses your iPhone's built-in voice.</p>
+    <p>The French lines Rémi speaks (his replies, suggestions, corrected versions of your sentences, and saved phrases you tap to hear) are sent as text to ElevenLabs, or to OpenAI's text-to-speech service when ElevenLabs is not available, which return audio. We keep that audio in a cache on our server so the same line is not produced twice. Cached files are named with a code computed from the text, carry no identifier and are not linked to you; a line can still contain something said in the conversation, such as your first name. When the server voice is unavailable, the line stays on screen without sound.</p>
 
     <h3>2.5 Usage counters</h3>
     <p>Our server counts the seconds of conversation per app ID each day, to apply a daily fair-use limit (currently 20 minutes). It also writes one record per conversation session for cost accounting: the app ID, start and end time, number of turns, the amount of AI processing used (tokens, characters, seconds) and the estimated cost. These records contain no text and no audio. A few short-lived counters (free onboarding checks per day, rate limits) are deleted after two days at most, and a 5-minute cache of your subscription status is kept in memory only.</p>
@@ -191,7 +191,7 @@
     <p>Purchases go through Apple's App Store. The RevenueCat SDK in the app, and our server when it checks your subscription, exchange your anonymous app ID and purchase history (product, dates, status) with RevenueCat. The SDK also sends technical data such as device model, system version, app version and store country; see RevenueCat's policy. We never receive your name, your Apple Account or your card details.</p>
 
     <h3>2.8 Technical logs</h3>
-    <p>Our server logs each request's method, path, status code and duration, and the error messages returned by providers. These logs don't contain your recordings, your messages or Rémi's replies. As with any internet service, your IP address is used to send the answer back to your phone; our server code does not record it, but Cloudflare, which hosts our server, may keep it in its own request logs, together with the request's details (such as the address called and the app ID sent with it).</p>
+    <p>Our server logs each request's method, path, status code and duration, and the error messages returned by providers. These logs don't contain your recordings, your messages or Rémi's replies. As with any internet service, your IP address is used to send the answer back to your phone; our server also keeps it (for IPv6, only the network part) in short-lived counters that limit abuse of the free features, deleted after two days at most, and Cloudflare, which hosts our server, may keep it in its own request logs, together with the request's details (such as the address called and the app ID sent with it).</p>
 
     <h3>2.9 Your agreement to AI processing</h3>
     <p>The first screen of the app says, under its button, that by continuing you accept the Terms of Use and this policy, and that your voice and messages are processed by our AI providers (Deepgram, OpenAI and ElevenLabs, see 2.2 to 2.4 and section 4) so Rémi can reply. Tapping that button records your agreement on your phone, with its date and the version of the text. You can withdraw it, or give it again, at any time in <strong>Me › Settings › AI processing of voice and messages</strong>. While it is off, the app sends nothing to these providers: conversations, calls and pronunciation checks are unavailable, and the rest of the app keeps working.</p>
@@ -376,7 +376,7 @@
     <p>為撰寫 Rémi 的回覆，我們的伺服器會把以下資料傳送畀 OpenAI：你這一句（轉換的文字或你打的字）；今次對話較早的內容；你提供的名字（如有）；你的程度及學習目標；Rémi 記得關於你的事（例如居住城市、職業或旅行計劃，儲存在你的手機內）；如果場景入面有 App 裏面嘅人物（例如麵包師傅、侍應），亦會傳送該人物記得關於你的兩三項簡短筆記（例如「傳統法棍要烘脆啲」、「四月去里昂旅行」），同樣儲存在你的手機內，而且只會喺該人物嘅場景傳送；今日的地道表達及數句待練習的收藏句子；你當地的時間（以小時計）及距離上次對話的日數（用於 Rémi 的開場白）；以及 App 語言。對話結束時，整段對話會再傳送一次，以製作你的總結；如場景有 App 人物，亦會一併寫出該人物會記得你的事及下次的招呼語（傳回你的手機，我們的伺服器不會保留）。我們的伺服器不會儲存以上任何內容，傳送畀 OpenAI 時亦不會附上任何識別碼。請勿向 Rémi 透露敏感資料（例如健康、財務狀況或密碼）。</p>
 
     <h3>2.4 Rémi 的聲音</h3>
-    <p>Rémi 讀出的法文句子（包括他的回覆、建議、你句子的修正版本，以及你點擊收聽的收藏句子）會以文字形式傳送至 ElevenLabs；如 ElevenLabs 未能使用，則改用 OpenAI 的語音合成服務，以產生語音。我們會把語音存放於伺服器上的快取，避免同一句重複產生。快取檔案以根據文字計算出的代碼命名，不附任何識別碼，亦不會與你連結；不過句子本身仍可能包含對話中提及的內容，例如你的名字。若伺服器語音未能使用，App 會改用 iPhone 內置語音。</p>
+    <p>Rémi 讀出的法文句子（包括他的回覆、建議、你句子的修正版本，以及你點擊收聽的收藏句子）會以文字形式傳送至 ElevenLabs；如 ElevenLabs 未能使用，則改用 OpenAI 的語音合成服務，以產生語音。我們會把語音存放於伺服器上的快取，避免同一句重複產生。快取檔案以根據文字計算出的代碼命名，不附任何識別碼，亦不會與你連結；不過句子本身仍可能包含對話中提及的內容，例如你的名字。若伺服器語音未能使用，句子會顯示在畫面上，但不會播放聲音。</p>
 
     <h3>2.5 使用量計數</h3>
     <p>我們的伺服器會按 App 識別碼計算每日對話秒數，以執行每日合理使用上限（目前為 20 分鐘）。伺服器亦會為每節對話寫入一項成本紀錄，內容包括 App 識別碼、開始及結束時間、對答次數、AI 處理用量（token、字元、秒數）及估算成本。這些紀錄不含任何文字或錄音。另有少量短暫計數（每日免費發音檢查次數、請求頻率限制）最多保留兩日便會刪除，而訂閱狀態的 5 分鐘快取只存於記憶體。</p>
@@ -388,7 +388,7 @@
     <p>購買經 Apple App Store 進行。App 內的 RevenueCat SDK，以及我們核實訂閱狀態的伺服器，會與 RevenueCat 交換你的匿名 App 識別碼及購買紀錄（產品、日期、狀態）。SDK 亦會傳送技術資料，例如裝置型號、系統版本、App 版本及商店所屬國家或地區，詳見 RevenueCat 的私隱政策。我們絕不會收到你的姓名、Apple 帳户或信用卡資料。</p>
 
     <h3>2.8 技術記錄</h3>
-    <p>我們的伺服器會記錄每個請求的方法、路徑、狀態碼及處理時間，以及服務供應商傳回的錯誤訊息。這些記錄不包括你的錄音、訊息或 Rémi 的回覆。與所有互聯網服務一樣，系統需要你的 IP 地址才能把回應傳回你的手機；我們的伺服器程式不會記錄 IP 地址，但為我們寄存伺服器的 Cloudflare 可能會在其請求記錄中保留，連同該請求的資料（例如所連接的網址及隨請求傳送的 App 識別碼）。</p>
+    <p>我們的伺服器會記錄每個請求的方法、路徑、狀態碼及處理時間，以及服務供應商傳回的錯誤訊息。這些記錄不包括你的錄音、訊息或 Rémi 的回覆。與所有互聯網服務一樣，系統需要你的 IP 地址才能把回應傳回你的手機；我們的伺服器亦會在短期計數器中保留它（IPv6 只保留網絡部分），以防止免費功能被濫用，最多兩日後刪除；為我們寄存伺服器的 Cloudflare 可能會在其請求記錄中保留，連同該請求的資料（例如所連接的網址及隨請求傳送的 App 識別碼）。</p>
 
     <h3>2.9 你對 AI 處理的同意</h3>
     <p>App 的第一個畫面會在按鈕下方說明：繼續即表示你同意使用條款及本政策，並同意你的聲音及訊息交由我們的 AI 服務供應商（Deepgram、OpenAI 及 ElevenLabs，見 2.2 至 2.4 及第 4 節）處理，讓 Rémi 回覆你。按下該按鈕時，App 會在你的手機上記錄你的同意，連同日期及文字版本。你可隨時在「我 › 設定 › 用 AI 處理語音同訊息」撤回或重新給予同意。關閉期間，App 不會向這些服務供應商傳送任何資料：對話、通話及發音檢查均無法使用，App 其餘部分照常運作。</p>
@@ -573,7 +573,7 @@
     <p>為了產生 Rémi 的回覆，我們的伺服器會把以下資料傳給 OpenAI：你這一句（轉出的文字或你輸入的文字）；這次對話先前的內容；你提供的名字（如果有）；你的程度和學習目標；Rémi 記得的關於你的事（例如你住的城市、職業或旅行計畫，存在你的手機裡）；在有 App 人物（例如麵包師傅、服務生）的場景中，還會傳送該人物記得的關於你的兩三則簡短筆記（例如「傳統法棍要烤脆一點」、「四月要去里昂旅行」），同樣存在你的手機裡，而且只在該人物的場景傳送；今日道地用語和幾句要練習的收藏句子；你當地的時間（以小時計）和距離上次對話的天數（用於 Rémi 的開場白）；以及 App 語言。對話結束時，整段對話會再傳送一次，用來產生你的總結；如果場景裡有 App 人物，也會一併寫出該人物會記得你的事和下次的招呼語（傳回你的手機，我們的伺服器不會保存）。我們的伺服器不會保存以上任何內容，傳給 OpenAI 時也不會附上任何識別碼。請不要告訴 Rémi 敏感資料（例如健康、財務狀況或密碼）。</p>
 
     <h3>2.4 Rémi 的聲音</h3>
-    <p>Rémi 唸出的法文句子（包括他的回覆、建議、你句子的修正版本，以及你點選收聽的收藏句子）會以文字形式傳給 ElevenLabs；ElevenLabs 無法使用時，改用 OpenAI 的語音合成服務來產生語音。我們會把語音存放在伺服器上的快取，避免同一句重複產生。快取檔案以根據文字計算出的代碼命名，不附任何識別碼，也不會和你連結；不過句子本身仍可能包含對話中提到的內容，例如你的名字。伺服器語音無法使用時，App 會改用 iPhone 內建語音。</p>
+    <p>Rémi 唸出的法文句子（包括他的回覆、建議、你句子的修正版本，以及你點選收聽的收藏句子）會以文字形式傳給 ElevenLabs；ElevenLabs 無法使用時，改用 OpenAI 的語音合成服務來產生語音。我們會把語音存放在伺服器上的快取，避免同一句重複產生。快取檔案以根據文字計算出的代碼命名，不附任何識別碼，也不會和你連結；不過句子本身仍可能包含對話中提到的內容，例如你的名字。伺服器語音無法使用時，句子會顯示在畫面上，但不會播放聲音。</p>
 
     <h3>2.5 使用量計數</h3>
     <p>我們的伺服器會依 App 識別碼計算每天的對話秒數，以執行每日合理使用上限（目前為 20 分鐘）。伺服器也會為每段對話寫入一筆成本紀錄：App 識別碼、開始和結束時間、對話輪數、AI 處理用量（token、字元、秒數）和估算成本。這些紀錄不含任何文字或錄音。另外有少數短暫的計數（每日免費發音檢查次數、請求頻率限制）最多保存兩天就會刪除，訂閱狀態的 5 分鐘快取則只存在記憶體中。</p>
@@ -585,7 +585,7 @@
     <p>購買透過 Apple App Store 進行。App 內的 RevenueCat SDK，以及我們用來確認訂閱狀態的伺服器，會和 RevenueCat 交換你的匿名 App 識別碼和購買紀錄（產品、日期、狀態）。SDK 也會傳送技術資料，例如裝置型號、系統版本、App 版本和商店所屬國家或地區，詳見 RevenueCat 的隱私政策。我們絕不會收到你的姓名、Apple 帳號或信用卡資料。</p>
 
     <h3>2.8 技術紀錄</h3>
-    <p>我們的伺服器會記錄每個請求的方法、路徑、狀態碼和處理時間，以及服務供應商回傳的錯誤訊息。這些紀錄不包含你的錄音、訊息或 Rémi 的回覆。和所有網路服務一樣，系統需要你的 IP 位址才能把回應傳回你的手機；我們的伺服器程式不會記錄 IP 位址，但代管我們伺服器的 Cloudflare 可能會把它連同請求的相關資料（例如連線的網址和隨請求傳送的 App 識別碼）保存在它自己的請求紀錄中。</p>
+    <p>我們的伺服器會記錄每個請求的方法、路徑、狀態碼和處理時間，以及服務供應商回傳的錯誤訊息。這些紀錄不包含你的錄音、訊息或 Rémi 的回覆。和所有網路服務一樣，系統需要你的 IP 位址才能把回應傳回你的手機；我們的伺服器也會在短期計數器中保留它（IPv6 只保留網路部分），以防止免費功能遭濫用，最多兩天後刪除；代管我們伺服器的 Cloudflare 可能會把它連同請求的相關資料（例如連線的網址和隨請求傳送的 App 識別碼）保存在它自己的請求紀錄中。</p>
 
     <h3>2.9 你對 AI 處理的同意</h3>
     <p>App 的第一個畫面會在按鈕下方說明：繼續即表示你同意使用條款和本政策，並同意你的聲音和訊息交由我們的 AI 服務商（Deepgram、OpenAI 和 ElevenLabs，見 2.2 到 2.4 和第 4 節）處理，讓 Rémi 回覆你。點這個按鈕時，App 會在你的手機上記錄你的同意，包括日期和文字版本。你可以隨時在「我 › 設定 › 用 AI 處理語音和訊息」撤回或重新給予同意。關閉期間，App 不會傳送任何資料給這些服務商：對話、通話和發音檢查都無法使用，App 的其他部分照常運作。</p>
@@ -770,7 +770,7 @@
     <p>为了生成 Rémi 的回复，我们的服务器会把以下数据发送给 OpenAI：你这一句（转出的文字或你输入的文字）；本次对话之前的内容；你提供的名字（如有）；你的水平和学习目标；Rémi 记得的关于你的事（例如你所在的城市、职业或旅行计划，保存在你的手机上）；在有应用人物（例如面包师傅、服务员）的场景中，还会发送该人物记得的关于你的两三条简短笔记（例如“传统法棍要烤脆一点”“四月要去里昂旅行”），同样保存在你的手机上，而且只在该人物的场景发送；今日地道表达和几句待练习的收藏句子；你当地的时间（按小时）和距上次对话的天数（用于 Rémi 的开场白）；以及应用语言。对话结束时，整段对话会再发送一次，用来生成你的总结；如果场景里有应用人物，也会一并写出该人物会记得你的事和下次的招呼语（发回你的手机，我们的服务器不会保存）。我们的服务器不会保存以上任何内容，发送给 OpenAI 时也不附带任何标识符。请不要告诉 Rémi 敏感信息（例如健康、财务状况或密码）。</p>
 
     <h3>2.4 Rémi 的声音</h3>
-    <p>Rémi 读出的法语句子（包括他的回复、建议、你句子的修正版本，以及你点击收听的收藏句子）会以文字形式发送给 ElevenLabs；ElevenLabs 不可用时，改用 OpenAI 的语音合成服务来生成语音。我们会把语音存放在服务器上的缓存中，避免同一句重复生成。缓存文件以根据文字计算出的代码命名，不附带任何标识符，也不会与你关联；不过句子本身仍可能包含对话中提到的内容，例如你的名字。服务器语音不可用时，应用会改用 iPhone 自带语音。</p>
+    <p>Rémi 读出的法语句子（包括他的回复、建议、你句子的修正版本，以及你点击收听的收藏句子）会以文字形式发送给 ElevenLabs；ElevenLabs 不可用时，改用 OpenAI 的语音合成服务来生成语音。我们会把语音存放在服务器上的缓存中，避免同一句重复生成。缓存文件以根据文字计算出的代码命名，不附带任何标识符，也不会与你关联；不过句子本身仍可能包含对话中提到的内容，例如你的名字。服务器语音不可用时，句子会显示在屏幕上，但不会播放声音。</p>
 
     <h3>2.5 使用量计数</h3>
     <p>我们的服务器会按应用标识符统计每天的对话秒数，以执行每日合理使用上限（目前为 20 分钟）。服务器还会为每段对话写入一条成本记录：应用标识符、开始和结束时间、对话轮数、AI 处理用量（token、字符、秒数）和估算成本。这些记录不含任何文字或录音。另有少量短暂的计数（每日免费发音检查次数、请求频率限制）最多保存两天后即删除，订阅状态的 5 分钟缓存则只保存在内存中。</p>
@@ -782,7 +782,7 @@
     <p>购买通过 Apple App Store 进行。应用内的 RevenueCat SDK，以及我们用来核实订阅状态的服务器，会与 RevenueCat 交换你的匿名应用标识符和购买记录（产品、日期、状态）。SDK 还会发送技术数据，例如设备型号、系统版本、应用版本和商店所属国家或地区，详见 RevenueCat 的隐私政策。我们绝不会收到你的姓名、Apple 账户或银行卡信息。</p>
 
     <h3>2.8 技术日志</h3>
-    <p>我们的服务器会记录每个请求的方法、路径、状态码和处理时间，以及服务提供商返回的错误信息。这些日志不包含你的录音、消息或 Rémi 的回复。和所有互联网服务一样，系统需要你的 IP 地址才能把响应发回你的手机；我们的服务器程序不会记录 IP 地址，但托管我们服务器的 Cloudflare 可能会将其连同请求的相关信息（例如访问的网址和随请求发送的应用标识符）保存在其自身的请求日志中。</p>
+    <p>我们的服务器会记录每个请求的方法、路径、状态码和处理时间，以及服务提供商返回的错误信息。这些日志不包含你的录音、消息或 Rémi 的回复。和所有互联网服务一样，系统需要你的 IP 地址才能把响应发回你的手机；我们的服务器也会在短期计数器中保留它（IPv6 只保留网络部分），以防止免费功能被滥用，最多两天后删除；托管我们服务器的 Cloudflare 可能会将其连同请求的相关信息（例如访问的网址和随请求发送的应用标识符）保存在其自身的请求日志中。</p>
 
     <h3>2.9 你对 AI 处理的同意</h3>
     <p>应用的第一个页面会在按钮下方说明：继续即表示你同意使用条款和本政策，并同意你的声音和消息交由我们的 AI 服务商（Deepgram、OpenAI 和 ElevenLabs，见 2.2 到 2.4 和第 4 节）处理，让 Rémi 回复你。点这个按钮时，应用会在你的手机上记录你的同意，包括日期和文字版本。你可以随时在“我 › 设置 › 用 AI 处理语音和消息”撤回或重新给予同意。关闭期间，应用不会向这些服务商发送任何数据：对话、通话和发音检查都无法使用，应用的其他部分照常运行。</p>
