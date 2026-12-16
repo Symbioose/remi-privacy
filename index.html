@@ -146,7 +146,7 @@
   <header>
     <p class="kicker">Rémi: Real Spoken French</p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: 14 December 2026</p>
+    <p class="meta">Effective date: 16 December 2026</p>
   </header>
   <p class="lede">Rémi is an iPhone app where you practise spoken French by talking with Rémi, a Parisian pigeon brought to life by AI. This policy explains in plain words what data the app uses, where it goes, how long it is kept and what you can do about it. It describes what the app and our server actually do.</p>
 
@@ -156,7 +156,7 @@
       <li><strong>No account.</strong> No email, no password, no sign-in. The app identifies itself with a random ID it creates on your phone.</li>
       <li><strong>Your voice and your words</strong> pass through our server to AI services that transcribe them and write Rémi's replies. Our server does not save your recordings or your conversations.</li>
       <li><strong>Your phrases, your progress and what Rémi and the people you meet in the app remember about you</strong> are stored on your phone, and backed up to your own iCloud so a new iPhone or a reinstall finds them again. We never see that copy.</li>
-      <li><strong>No ads, no tracking,</strong> no analytics or advertising SDKs. We don't sell or share your personal information.</li>
+      <li><strong>No ads, no tracking across other apps,</strong> no advertising or third-party analytics SDKs. We keep a little anonymous, not-linked-to-you usage statistics on our own server (see 2.11). We don't sell or share your personal information.</li>
       <li><strong>Subscriptions</strong> are handled by Apple and RevenueCat. We never see your payment details.</li>
     </ul>
   </section>
@@ -182,7 +182,7 @@
     <p>The French lines Rémi speaks (his replies, suggestions, corrected versions of your sentences, and saved phrases you tap to hear) are sent as text to ElevenLabs, or to OpenAI's text-to-speech service when ElevenLabs is not available, which return audio. We keep that audio in a cache on our server so the same line is not produced twice. Cached files are named with a code computed from the text, carry no identifier and are not linked to you; a line can still contain something said in the conversation, such as your first name. When the server voice is unavailable, the line stays on screen without sound.</p>
 
     <h3>2.5 Usage counters</h3>
-    <p>Our server counts the seconds of conversation per app ID each day, to apply a daily fair-use limit (currently 20 minutes). It also writes one record per conversation session for cost accounting: the app ID, start and end time, number of turns, the amount of AI processing used (tokens, characters, seconds) and the estimated cost. These records contain no text and no audio. A few short-lived counters (free onboarding checks per day, rate limits) are deleted after two days at most, and a 5-minute cache of your subscription status is kept in memory only.</p>
+    <p>Our server counts the seconds of conversation per app ID each day, to apply a daily fair-use limit (currently 20 minutes). It also writes one record per conversation session for cost accounting: the app ID, start and end time, number of turns, the amount of AI processing used (tokens, characters, seconds) and the estimated cost. These records contain no text and no audio. A few short-lived counters (free onboarding checks per day, rate limits) are deleted after two days at most, one counter per app ID records how many replies of the short onboarding call were used (a number only, kept so that call stays limited), and a 5-minute cache of your subscription status is kept in memory only.</p>
 
     <h3>2.6 Carrier pigeon duo (optional)</h3>
     <p>If you create an invite or join a friend, our server stores, under your app ID: the display name you choose (1 to 20 characters), an emoji, your time-zone offset from UTC and your last four practice days, plus the invite code and your shared streak. Your friend sees your name, your emoji, whether you practised today and the streak. Nothing from your conversations is shared.</p>
@@ -198,6 +198,9 @@
 
     <h3>2.10 Crash reports</h3>
     <p>If a screen of the app crashes, the app keeps the error message and the technical trace of the code on your phone, and sends them once to our server at the next launch, with the app version and the iOS version. The report carries no app ID, no name and nothing you said or typed; our server also removes anything that looks like a file path, an email address or a long number before writing it to its logs, and uses your IP address only for a short-lived counter that limits reports to 20 per hour. Crash reports are used only to fix bugs and are deleted with the server logs (7 days at most). No third-party crash-reporting SDK is used.</p>
+
+    <h3>2.11 Usage statistics</h3>
+    <p>To understand how people get started and where the app can be improved, our server records a small set of anonymous usage events, for example that an onboarding step was reached, a lesson was started or finished, the paywall was shown, a call ended, or the app was opened. Each event carries only a fixed name and a few bounded values (such as a step name, a rounded number of minutes, a duration band, or a plan name); it never carries your name, your recordings, anything you said or typed, or precise times. These events are sent to our own server in small batches, when you open the app and when you leave it; they are not linked to your identity and are not used to track you across other apps or websites. They are tied to a separate random measurement ID created on your phone for this purpose only, not your random app ID, and not an advertising ID (we use none); it is removed if you delete the app. We use no third-party analytics service or SDK, and we keep these events for at most 400 days.</p>
 
     <p class="note">If you don't provide a piece of data: without microphone access you can still type; without the random app ID the app cannot use our server; the first name and the duo are optional.</p>
   </section>
@@ -256,7 +259,7 @@
     <ul>
       <li>No account, email, phone number, contacts, photos, location or health data.</li>
       <li>No advertising, no ad SDKs, no advertising ID (IDFA), no tracking across other companies' apps or websites.</li>
-      <li>No analytics SDKs and no third-party crash-reporting SDKs (crash reports go only to our own server, see 2.10).</li>
+      <li>No third-party analytics SDKs and no third-party crash-reporting SDKs: our own anonymous usage statistics (see 2.11) and crash reports (see 2.10) go only to our own server.</li>
       <li>We don't sell or share your personal information (including in the sense of California law), and we don't use it for targeted advertising.</li>
       <li>We don't use your conversations to train AI models, and with the settings described above our providers don't either.</li>
       <li>No decisions with legal or similarly significant effects are made by automated means: the AI only writes Rémi's replies and feedback.</li>
@@ -280,6 +283,8 @@
       <dd>While your invite is open (7 days at most) or your duo exists. Deleted when either of you leaves the duo (« Delete everything on this phone » leaves it too), when an invite expires, or automatically when neither of you has practised for 60 days.</dd>
       <dt>Subscription data</dt>
       <dd>Kept by Apple and RevenueCat under their policies and legal obligations (for example tax records).</dd>
+      <dt>Usage statistics</dt>
+      <dd>Anonymous usage events (2.11): 400 days at most, then deleted automatically.</dd>
       <dt>Server logs</dt>
       <dd>7 days at most (Cloudflare Workers Logs), then deleted automatically.</dd>
       <dt>Data on your phone</dt>
@@ -343,7 +348,7 @@
   <header>
     <p class="kicker">Rémi：同巴黎鴿子講法文</p>
     <h1>私隱政策</h1>
-    <p class="meta">生效日期：2026 年 12 月 14 日</p>
+    <p class="meta">生效日期：2026 年 12 月 16 日</p>
   </header>
   <p class="lede">Rémi 是一個 iPhone 應用程式，讓你透過與由 AI 演繹的巴黎鴿子 Rémi 對話，練習地道法文口語。本政策以淺白文字說明本 App 使用哪些資料、資料傳往何處、保留多久，以及你可以怎樣處理。內容按本 App 及我們伺服器的實際運作撰寫。</p>
 
@@ -353,7 +358,7 @@
       <li><strong>無需帳户。</strong>不需要電郵、密碼或登入。App 只會使用一個在你手機上隨機產生的識別碼。</li>
       <li><strong>你的聲音及你所講的內容</strong>會經我們的伺服器交畀 AI 服務，用作轉換文字及撰寫 Rémi 的回覆。我們的伺服器不會儲存你的錄音或對話。</li>
       <li><strong>你儲存的講法、學習進度，以及 Rémi 同你喺 App 入面識嘅人記得關於你的事</strong>都儲存在你的手機內，並會備份到你自己的 iCloud，換新 iPhone 或重新安裝時都可以搵返。我們看不到這份備份。</li>
-      <li><strong>沒有廣告、沒有追蹤</strong>，亦沒有任何分析或廣告 SDK。我們不會出售或分享你的個人資料。</li>
+      <li><strong>沒有廣告、沒有跨 App 追蹤</strong>，亦沒有廣告或第三方分析 SDK。我們只會喺自己嘅伺服器保留少量匿名、唔同你掛鈎嘅使用統計（見 2.11）。我們不會出售或分享你的個人資料。</li>
       <li><strong>訂閱</strong>由 Apple 及 RevenueCat 處理，我們不會接觸到你的付款資料。</li>
     </ul>
   </section>
@@ -379,7 +384,7 @@
     <p>Rémi 讀出的法文句子（包括他的回覆、建議、你句子的修正版本，以及你點擊收聽的收藏句子）會以文字形式傳送至 ElevenLabs；如 ElevenLabs 未能使用，則改用 OpenAI 的語音合成服務，以產生語音。我們會把語音存放於伺服器上的快取，避免同一句重複產生。快取檔案以根據文字計算出的代碼命名，不附任何識別碼，亦不會與你連結；不過句子本身仍可能包含對話中提及的內容，例如你的名字。若伺服器語音未能使用，句子會顯示在畫面上，但不會播放聲音。</p>
 
     <h3>2.5 使用量計數</h3>
-    <p>我們的伺服器會按 App 識別碼計算每日對話秒數，以執行每日合理使用上限（目前為 20 分鐘）。伺服器亦會為每節對話寫入一項成本紀錄，內容包括 App 識別碼、開始及結束時間、對答次數、AI 處理用量（token、字元、秒數）及估算成本。這些紀錄不含任何文字或錄音。另有少量短暫計數（每日免費發音檢查次數、請求頻率限制）最多保留兩日便會刪除，而訂閱狀態的 5 分鐘快取只存於記憶體。</p>
+    <p>我們的伺服器會按 App 識別碼計算每日對話秒數，以執行每日合理使用上限（目前為 20 分鐘）。伺服器亦會為每節對話寫入一項成本紀錄，內容包括 App 識別碼、開始及結束時間、對答次數、AI 處理用量（token、字元、秒數）及估算成本。這些紀錄不含任何文字或錄音。另有少量短暫計數（每日免費發音檢查次數、請求頻率限制）最多保留兩日便會刪除；另有一個按 App 識別碼記錄的計數，只記低引導期間短通話已用咗幾多句回覆（只係一個數字，用嚟限制呢個通話），而訂閱狀態的 5 分鐘快取只存於記憶體。</p>
 
     <h3>2.6 信鴿拍檔（可選用）</h3>
     <p>如你建立邀請或加入朋友，我們的伺服器會以你的 App 識別碼儲存：你選擇的顯示名稱（1 至 20 個字元）、一個 emoji、你與 UTC 的時差及你最近四個練習日，另加邀請碼及你們的共同連續紀錄。你的朋友會看到你的名稱、emoji、你今日有否練習及連續日數。你的對話內容一概不會分享。</p>
@@ -395,6 +400,9 @@
 
     <h3>2.10 當機報告</h3>
     <p>如 App 某個畫面當機，App 會把錯誤訊息及程式的技術追蹤記錄保存在你的手機，並在下次開啟時傳送一次至我們的伺服器，連同 App 版本及 iOS 版本。報告不包含 App 識別碼、姓名，亦不包含你說過或打過的任何內容；我們的伺服器在寫入記錄前，亦會刪去任何看似檔案路徑、電郵地址或長串數字的內容，而你的 IP 地址只用於一個短暫計數，把報告限制為每小時 20 份。當機報告只用於修正錯誤，並會隨伺服器記錄一併刪除（最多 7 日）。我們沒有使用任何第三方當機報告 SDK。</p>
+
+    <h3>2.11 使用統計</h3>
+    <p>為咗了解大家點樣開始，以及 App 有邊度可以改善，我們的伺服器會記錄一小批匿名的使用事件，例如完成咗某個引導步驟、開始或完成咗一堂課、顯示咗付費頁、結束咗一次通話，或者打開咗 App。每個事件只帶一個固定名稱同幾個有界限嘅數值（例如步驟名稱、取整嘅分鐘數、時長區間或方案名稱）；絕不包含你嘅姓名、錄音、你講過或打過嘅任何內容，亦冇精確時間。呢啲事件只會喺你打開同離開 App 嘅時候，分細批傳送到我們自己嘅伺服器；佢哋唔會同你嘅身分掛鈎，亦唔會用嚟喺其他 App 或網站追蹤你。佢哋只係綁定喺一個專為統計而喺你手機上建立嘅隨機量度識別碼，唔係你嘅隨機 App 識別碼，亦唔係廣告識別碼（我們一個都冇用）；刪除 App 就會一併移除。我們冇使用任何第三方分析服務或 SDK，呢啲事件最多保留 400 日。</p>
 
     <p class="note">如你不提供某些資料：未授權咪高峰仍可打字；沒有隨機 App 識別碼，App 便無法使用我們的伺服器；名字及信鴿拍檔均屬自選。</p>
   </section>
@@ -453,7 +461,7 @@
     <ul>
       <li>不會收集帳户、電郵、電話號碼、通訊錄、相片、位置或健康資料。</li>
       <li>沒有廣告、沒有廣告 SDK、不使用廣告識別碼（IDFA），亦不會在其他公司的 App 或網站追蹤你。</li>
-      <li>沒有分析 SDK，亦沒有第三方當機報告 SDK（當機報告只會傳送至我們自己的伺服器，見 2.10）。</li>
+      <li>沒有第三方分析 SDK，亦沒有第三方當機報告 SDK：我們自己的匿名使用統計（見 2.11）同當機報告（見 2.10）只會傳送至我們自己的伺服器。</li>
       <li>我們不會出售或分享你的個人資料（包括加州法例所指的情況），亦不會用於精準廣告。</li>
       <li>我們不會用你的對話訓練 AI 模型；在上述設定下，我們的服務供應商亦不會。</li>
       <li>不會以自動化方式作出具法律效力或類似重大影響的決定：AI 只負責撰寫 Rémi 的回覆及學習建議。</li>
@@ -477,6 +485,8 @@
       <dd>於邀請有效期間（最長 7 天）或拍檔關係存續期間保留。任何一方結束拍檔（「刪除呢部手機上面嘅所有資料」亦會結束拍檔）、邀請過期，或雙方連續 60 日均沒有練習時，資料會自動刪除。</dd>
       <dt>訂閱資料</dt>
       <dd>由 Apple 及 RevenueCat 按其私隱政策及法律責任（例如稅務紀錄）保留。</dd>
+      <dt>使用統計</dt>
+      <dd>匿名使用事件（2.11）：最多 400 日，之後自動刪除。</dd>
       <dt>伺服器記錄</dt>
       <dd>最多 7 日（Cloudflare Workers Logs），之後自動刪除。</dd>
       <dt>你手機上的資料</dt>
@@ -540,7 +550,7 @@
   <header>
     <p class="kicker">Rémi：和巴黎鴿子說法文</p>
     <h1>隱私政策</h1>
-    <p class="meta">生效日期：2026 年 12 月 14 日</p>
+    <p class="meta">生效日期：2026 年 12 月 16 日</p>
   </header>
   <p class="lede">Rémi 是一款 iPhone App，讓你和由 AI 演出的巴黎鴿子 Rémi 對話，練習道地的法文口語。本政策用簡單的文字說明 App 使用哪些資料、資料傳到哪裡、保存多久，以及你可以怎麼處理。內容依照 App 和我們伺服器的實際運作撰寫。</p>
 
@@ -550,7 +560,7 @@
       <li><strong>不需要帳號。</strong>不用 Email、密碼，也不用登入。App 只使用一組在你手機上隨機產生的識別碼。</li>
       <li><strong>你的聲音和你說的話</strong>會經由我們的伺服器交給 AI 服務，轉成文字並產生 Rémi 的回覆。我們的伺服器不會保存你的錄音或對話。</li>
       <li><strong>你儲存的說法、學習進度，以及 Rémi 和你在 App 裡認識的人記得的關於你的事</strong>都存在你的手機裡，並備份到你自己的 iCloud，換新 iPhone 或重新安裝時就能找回。我們看不到這份備份。</li>
-      <li><strong>沒有廣告、沒有追蹤</strong>，也沒有任何分析或廣告 SDK。我們不會出售或分享你的個人資料。</li>
+      <li><strong>沒有廣告、沒有跨 App 追蹤</strong>，也沒有廣告或第三方分析 SDK。我們只會在自己的伺服器保留少量匿名、不與你連結的使用統計（見 2.11）。我們不會出售或分享你的個人資料。</li>
       <li><strong>訂閱</strong>由 Apple 和 RevenueCat 處理，我們看不到你的付款資料。</li>
     </ul>
   </section>
@@ -576,7 +586,7 @@
     <p>Rémi 唸出的法文句子（包括他的回覆、建議、你句子的修正版本，以及你點選收聽的收藏句子）會以文字形式傳給 ElevenLabs；ElevenLabs 無法使用時，改用 OpenAI 的語音合成服務來產生語音。我們會把語音存放在伺服器上的快取，避免同一句重複產生。快取檔案以根據文字計算出的代碼命名，不附任何識別碼，也不會和你連結；不過句子本身仍可能包含對話中提到的內容，例如你的名字。伺服器語音無法使用時，句子會顯示在畫面上，但不會播放聲音。</p>
 
     <h3>2.5 使用量計數</h3>
-    <p>我們的伺服器會依 App 識別碼計算每天的對話秒數，以執行每日合理使用上限（目前為 20 分鐘）。伺服器也會為每段對話寫入一筆成本紀錄：App 識別碼、開始和結束時間、對話輪數、AI 處理用量（token、字元、秒數）和估算成本。這些紀錄不含任何文字或錄音。另外有少數短暫的計數（每日免費發音檢查次數、請求頻率限制）最多保存兩天就會刪除，訂閱狀態的 5 分鐘快取則只存在記憶體中。</p>
+    <p>我們的伺服器會依 App 識別碼計算每天的對話秒數，以執行每日合理使用上限（目前為 20 分鐘）。伺服器也會為每段對話寫入一筆成本紀錄：App 識別碼、開始和結束時間、對話輪數、AI 處理用量（token、字元、秒數）和估算成本。這些紀錄不含任何文字或錄音。另外有少數短暫的計數（每日免費發音檢查次數、請求頻率限制）最多保存兩天就會刪除；另有一個依 App 識別碼記錄的計數，只記錄引導期間短通話已用了幾句回覆（只是一個數字，用來限制這個通話），訂閱狀態的 5 分鐘快取則只存在記憶體中。</p>
 
     <h3>2.6 信鴿搭檔（可選用）</h3>
     <p>如果你建立邀請或加入朋友，我們的伺服器會以你的 App 識別碼儲存：你選擇的顯示名稱（1 到 20 個字元）、一個 emoji、你和 UTC 的時差，以及你最近四個練習日，另外還有邀請碼和你們共同的連續紀錄。你的朋友會看到你的名稱、emoji、你今天有沒有練習，以及連續天數。你的對話內容完全不會分享。</p>
@@ -592,6 +602,9 @@
 
     <h3>2.10 當機回報</h3>
     <p>如果 App 的某個畫面當機，App 會把錯誤訊息和程式的技術追蹤紀錄保存在你的手機上，並在下次開啟時傳送一次到我們的伺服器，連同 App 版本和 iOS 版本。回報不包含 App 識別碼、姓名，也不包含你說過或打過的任何內容；我們的伺服器在寫入紀錄前，還會刪除任何看起來像檔案路徑、電子郵件地址或長串數字的內容，而你的 IP 位址只用於一個短暫的計數，把回報限制在每小時 20 份。當機回報只用來修正錯誤，並會隨伺服器紀錄一起刪除（最多 7 天）。我們沒有使用任何第三方當機回報 SDK。</p>
+
+    <h3>2.11 使用統計</h3>
+    <p>為了了解大家如何開始使用，以及 App 有哪裡可以改善，我們的伺服器會記錄一小批匿名的使用事件，例如完成了某個引導步驟、開始或完成了一堂課、顯示了付費頁、結束了一次通話，或打開了 App。每個事件只帶一個固定名稱和幾個有界限的數值（例如步驟名稱、取整後的分鐘數、時長區間或方案名稱）；絕不包含你的姓名、錄音、你說過或打過的任何內容，也沒有精確時間。這些事件只會在你開啟和離開 App 時，分成小批傳送到我們自己的伺服器；它們不會與你的身分連結，也不會用來在其他 App 或網站追蹤你。它們只綁定於一個專為統計而在你手機上建立的隨機量測識別碼，不是你的隨機 App 識別碼，也不是廣告識別碼（我們一個都沒有使用）；刪除 App 時會一併移除。我們沒有使用任何第三方分析服務或 SDK，而這些事件最多保留 400 天。</p>
 
     <p class="note">如果你不提供某些資料：沒有麥克風權限仍可打字；沒有隨機 App 識別碼，App 就無法使用我們的伺服器；名字和信鴿搭檔都是選用的。</p>
   </section>
@@ -650,7 +663,7 @@
     <ul>
       <li>不蒐集帳號、Email、電話號碼、聯絡人、照片、位置或健康資料。</li>
       <li>沒有廣告、沒有廣告 SDK、不使用廣告識別碼（IDFA），也不會在其他公司的 App 或網站上追蹤你。</li>
-      <li>沒有分析 SDK，也沒有第三方當機回報 SDK（當機回報只會傳到我們自己的伺服器，見 2.10）。</li>
+      <li>沒有第三方分析 SDK，也沒有第三方當機回報 SDK：我們自己的匿名使用統計（見 2.11）和當機回報（見 2.10）只會傳到我們自己的伺服器。</li>
       <li>我們不會出售或分享你的個人資料（包括美國加州法律所指的情形），也不會用於精準廣告。</li>
       <li>我們不會用你的對話訓練 AI 模型；在上述設定下，我們的服務供應商也不會。</li>
       <li>不會以自動化方式做出具法律效果或類似重大影響的決定：AI 只負責產生 Rémi 的回覆和學習回饋。</li>
@@ -674,6 +687,8 @@
       <dd>在邀請有效期間（最多 7 天）或搭檔關係存在期間保存。任何一方結束搭檔（「刪除這台手機上的所有資料」也會結束搭檔）、邀請過期，或雙方連續 60 天都沒有練習時，資料會自動刪除。</dd>
       <dt>訂閱資料</dt>
       <dd>由 Apple 和 RevenueCat 依其隱私政策和法律義務（例如稅務紀錄）保存。</dd>
+      <dt>使用統計</dt>
+      <dd>匿名使用事件（2.11）：最多 400 天，之後自動刪除。</dd>
       <dt>伺服器紀錄</dt>
       <dd>最多 7 天（Cloudflare Workers Logs），之後自動刪除。</dd>
       <dt>你手機上的資料</dt>
@@ -737,7 +752,7 @@
   <header>
     <p class="kicker">Rémi：和巴黎鸽子说法语</p>
     <h1>隐私政策</h1>
-    <p class="meta">生效日期：2026 年 12 月 14 日</p>
+    <p class="meta">生效日期：2026 年 12 月 16 日</p>
   </header>
   <p class="lede">Rémi 是一款 iPhone 应用，让你和由 AI 演绎的巴黎鸽子 Rémi 对话，练习地道的法语口语。本政策用简单的文字说明应用使用哪些数据、数据发往哪里、保存多久，以及你可以怎样处理。内容按应用和我们服务器的实际运作编写。</p>
 
@@ -747,7 +762,7 @@
       <li><strong>无需账号。</strong>不用邮箱、密码，也不用登录。应用只使用一个在你手机上随机生成的标识符。</li>
       <li><strong>你的声音和你说的话</strong>会经我们的服务器交给 AI 服务，转成文字并生成 Rémi 的回复。我们的服务器不会保存你的录音或对话。</li>
       <li><strong>你保存的说法、学习进度，以及 Rémi 和你在应用里认识的人记得的关于你的事</strong>都保存在你的手机上，并备份到你自己的 iCloud，换新 iPhone 或重新安装时就能找回。我们看不到这份备份。</li>
-      <li><strong>没有广告、没有跟踪</strong>，也没有任何分析或广告 SDK。我们不会出售或共享你的个人信息。</li>
+      <li><strong>没有广告、没有跨 App 跟踪</strong>，也没有广告或第三方分析 SDK。我们只会在自己的服务器保留少量匿名、不与你关联的使用统计（见 2.11）。我们不会出售或共享你的个人信息。</li>
       <li><strong>订阅</strong>由 Apple 和 RevenueCat 处理，我们看不到你的支付信息。</li>
     </ul>
   </section>
@@ -773,7 +788,7 @@
     <p>Rémi 读出的法语句子（包括他的回复、建议、你句子的修正版本，以及你点击收听的收藏句子）会以文字形式发送给 ElevenLabs；ElevenLabs 不可用时，改用 OpenAI 的语音合成服务来生成语音。我们会把语音存放在服务器上的缓存中，避免同一句重复生成。缓存文件以根据文字计算出的代码命名，不附带任何标识符，也不会与你关联；不过句子本身仍可能包含对话中提到的内容，例如你的名字。服务器语音不可用时，句子会显示在屏幕上，但不会播放声音。</p>
 
     <h3>2.5 使用量计数</h3>
-    <p>我们的服务器会按应用标识符统计每天的对话秒数，以执行每日合理使用上限（目前为 20 分钟）。服务器还会为每段对话写入一条成本记录：应用标识符、开始和结束时间、对话轮数、AI 处理用量（token、字符、秒数）和估算成本。这些记录不含任何文字或录音。另有少量短暂的计数（每日免费发音检查次数、请求频率限制）最多保存两天后即删除，订阅状态的 5 分钟缓存则只保存在内存中。</p>
+    <p>我们的服务器会按应用标识符统计每天的对话秒数，以执行每日合理使用上限（目前为 20 分钟）。服务器还会为每段对话写入一条成本记录：应用标识符、开始和结束时间、对话轮数、AI 处理用量（token、字符、秒数）和估算成本。这些记录不含任何文字或录音。另有少量短暂的计数（每日免费发音检查次数、请求频率限制）最多保存两天后即删除；另有一个按应用标识符记录的计数，只记录引导期间短通话已用了几句回复（只是一个数字，用来限制这个通话），订阅状态的 5 分钟缓存则只保存在内存中。</p>
 
     <h3>2.6 信鸽搭档（可选）</h3>
     <p>如果你创建邀请或加入朋友，我们的服务器会以你的应用标识符保存：你选择的显示名称（1 到 20 个字符）、一个 emoji、你与 UTC 的时差，以及你最近四个练习日，另外还有邀请码和你们共同的连续记录。你的朋友会看到你的名称、emoji、你今天是否练习过，以及连续天数。你的对话内容完全不会共享。</p>
@@ -789,6 +804,9 @@
 
     <h3>2.10 崩溃报告</h3>
     <p>如果应用的某个页面崩溃，应用会把错误信息和代码的技术跟踪记录保存在你的手机上，并在下次打开时发送一次到我们的服务器，连同应用版本和 iOS 版本。报告不包含应用标识符、姓名，也不包含你说过或输入过的任何内容；我们的服务器在写入日志前，还会删除任何看起来像文件路径、电子邮件地址或长串数字的内容，而你的 IP 地址只用于一个短暂的计数，把报告限制在每小时 20 份。崩溃报告只用于修复错误，并随服务器日志一起删除（最多 7 天）。我们没有使用任何第三方崩溃报告 SDK。</p>
+
+    <h3>2.11 使用统计</h3>
+    <p>为了了解大家如何开始使用，以及应用有哪里可以改善，我们的服务器会记录一小批匿名的使用事件，例如完成了某个引导步骤、开始或完成了一堂课、显示了付费页、结束了一次通话，或打开了应用。每个事件只带一个固定名称和几个有界限的数值（例如步骤名称、取整后的分钟数、时长区间或方案名称）；绝不包含你的姓名、录音、你说过或输入过的任何内容，也没有精确时间。这些事件只会在你打开和离开应用时，分成小批发送到我们自己的服务器；它们不会与你的身份关联，也不会用来在其他应用或网站上跟踪你。它们只绑定于一个专为统计而在你手机上生成的随机测量标识符，不是你的随机应用标识符，也不是广告标识符（我们一个都没有使用）；删除应用时会一并移除。我们没有使用任何第三方分析服务或 SDK，而这些事件最多保留 400 天。</p>
 
     <p class="note">如果你不提供某些数据：没有麦克风权限仍可打字；没有随机应用标识符，应用就无法使用我们的服务器；名字和信鸽搭档都是可选的。</p>
   </section>
@@ -847,7 +865,7 @@
     <ul>
       <li>不收集账号、邮箱、电话号码、通讯录、照片、位置或健康数据。</li>
       <li>没有广告、没有广告 SDK、不使用广告标识符（IDFA），也不会在其他公司的应用或网站上跟踪你。</li>
-      <li>没有分析 SDK，也没有第三方崩溃报告 SDK（崩溃报告只会发送到我们自己的服务器，见 2.10）。</li>
+      <li>没有第三方分析 SDK，也没有第三方崩溃报告 SDK：我们自己的匿名使用统计（见 2.11）和崩溃报告（见 2.10）只会发送到我们自己的服务器。</li>
       <li>我们不会出售或共享你的个人信息（包括美国加州法律所指的情形），也不会用于定向广告。</li>
       <li>我们不会用你的对话训练 AI 模型；在上述设置下，我们的服务提供商也不会。</li>
       <li>不会以自动化方式作出具有法律效力或类似重大影响的决定：AI 只负责生成 Rémi 的回复和学习反馈。</li>
@@ -871,6 +889,8 @@
       <dd>在邀请有效期内（最多 7 天）或搭档关系存续期间保存。任何一方结束搭档（“删除这台手机上的所有数据”也会结束搭档）、邀请过期，或双方连续 60 天都没有练习时，数据会自动删除。</dd>
       <dt>订阅数据</dt>
       <dd>由 Apple 和 RevenueCat 按其隐私政策和法律义务（例如税务记录）保存。</dd>
+      <dt>使用统计</dt>
+      <dd>匿名使用事件（2.11）：最多 400 天，之后自动删除。</dd>
       <dt>服务器日志</dt>
       <dd>最多 7 天（Cloudflare Workers Logs），之后自动删除。</dd>
       <dt>你手机上的数据</dt>
