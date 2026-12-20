@@ -146,7 +146,7 @@
   <header>
     <p class="kicker">Rémi: Real Spoken French</p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: 16 December 2026</p>
+    <p class="meta">Effective date: December 21, 2026</p>
   </header>
   <p class="lede">Rémi is an iPhone app where you practise spoken French by talking with Rémi, a Parisian pigeon brought to life by AI. This policy explains in plain words what data the app uses, where it goes, how long it is kept and what you can do about it. It describes what the app and our server actually do.</p>
 
@@ -173,16 +173,16 @@
     <p>On first launch, the app creates a random identifier (it looks like <code>dev_…</code>). It is not your name, phone number, a hardware ID or the advertising ID (IDFA). The app sends it with every request to our server, and RevenueCat uses it as your anonymous customer ID. We use it to check your subscription, apply the daily fair-use limit, run the Carrier pigeon duo streak and protect the service from abuse. You can see it at the bottom of <strong>Me › Settings</strong>, under « Your app ID (for privacy requests) »; tap it to copy or share it. This same random installation ID is also used as your pseudonymous user ID by our server and RevenueCat.</p>
 
     <h3>2.2 Your voice</h3>
-    <p>The app records only after you tap the microphone (it stops when you finish speaking or tap it again), and only after you have allowed microphone access and agreed to AI processing (2.9). The recording goes to our server, which forwards it to Deepgram to turn it into text. This is used for conversations and for pronunciation checks (onboarding and challenges). Our server holds the recording in memory only while it handles the request: it never writes it to disk or to its logs. You can type instead of speaking.</p>
+    <p>The app records only after you tap or hold the microphone (it stops when you finish speaking, let go, or tap it again), and only after you have allowed microphone access and agreed to AI processing (2.9). The recording goes to our server, which forwards it to Deepgram to turn it into text. This is used for French conversations, pronunciation checks (onboarding and challenges), and spoken word lookups in « How do you say…? » (where you speak a word in your app language: English, Mandarin or Cantonese). Our server holds the recording in memory only while it handles the request: it never writes it to disk or to its logs. You can type instead of speaking.</p>
 
     <h3>2.3 What you say or type, and the conversation context</h3>
-    <p>To write Rémi's reply, our server sends OpenAI: your line (transcribed or typed); the earlier lines of the current conversation; the first name you gave, if any; your level and learning goals; the facts Rémi remembers about you (for example your city, your job or your travel plans, which are stored on your phone); in a scene with one of the people of the app (the baker, the waiter…), the two or three short notes that person remembers about you (for example « takes his baguette well done » or « trip to Lyon in April »), also stored on your phone and sent only for that person's scene; the expression of the day and a few saved phrases to practise; your local hour and the number of days since your last conversation (for Rémi's greeting); and the app language. When a conversation ends, it is sent again to write your summary and, in a scene with one of the people of the app, what that person will remember about you and how they will greet you next time (returned to your phone, not kept by our server). Our server does not store any of this, and no identifier is sent to OpenAI with it. Please don't tell Rémi anything sensitive (health, finances, passwords and so on).</p>
+    <p>To write Rémi's reply, our server sends OpenAI: your line (transcribed or typed); the earlier lines of the current conversation; the first name you gave, if any; your level and learning goals; the facts Rémi remembers about you (for example your city, your job or your travel plans, which are stored on your phone); in a scene with one of the people of the app (the baker, the waiter…), the two or three short notes that person remembers about you (for example « takes his baguette well done » or « trip to Lyon in April »), also stored on your phone and sent only for that person's scene; the expression of the day and a few saved phrases to practise; your local hour and the number of days since your last conversation (for Rémi's greeting); and the app language. When a conversation ends, it is sent again to write your summary and, in a scene with one of the people of the app, what that person will remember about you and how they will greet you next time (returned to your phone, not kept by our server). In « How do you say…? », if a word you type or say is not in the app's built-in bank, that short request and your app language are sent to OpenAI to get the everyday French word. During a lesson, if a pronunciation slip matches a built-in funny word pair, only that fixed pair, the lesson sentence and your app language (never your raw transcript or audio) are sent to OpenAI so Rémi can react. Our server does not store any of this, and no identifier is sent to OpenAI with it. Please don't tell Rémi anything sensitive (health, finances, passwords and so on).</p>
 
     <h3>2.4 Rémi's voice</h3>
     <p>The French lines Rémi speaks (his replies, suggestions, corrected versions of your sentences, and saved phrases you tap to hear) are sent as text to ElevenLabs, or to OpenAI's text-to-speech service when ElevenLabs is not available, which return audio. We keep that audio in a cache on our server so the same line is not produced twice. Cached files are named with a code computed from the text, carry no identifier and are not linked to you; a line can still contain something said in the conversation, such as your first name. When the server voice is unavailable, the line stays on screen without sound.</p>
 
     <h3>2.5 Usage counters</h3>
-    <p>Our server counts the seconds of conversation per app ID each day, to apply a daily fair-use limit (currently 20 minutes). It also writes one record per conversation session for cost accounting: the app ID, start and end time, number of turns, the amount of AI processing used (tokens, characters, seconds) and the estimated cost. These records contain no text and no audio. A few short-lived counters (free onboarding checks per day, rate limits) are deleted after two days at most, one counter per app ID records how many replies of the short onboarding call were used (a number only, kept so that call stays limited), and a 5-minute cache of your subscription status is kept in memory only.</p>
+    <p>Our server counts the seconds of conversation per app ID each day, to apply a daily fair-use limit that depends on your subscription plan (currently 10 minutes per day on the yearly plan and 20 minutes per day on the weekly plan). It also writes one record per conversation session for cost accounting: the app ID, start and end time, number of turns, the amount of AI processing used (tokens, characters, seconds) and the estimated cost. These records contain no text and no audio. A few short-lived counters (onboarding checks per day, rate limits) are deleted after two days at most, one counter per app ID records how many replies of the short onboarding call were used (a number only, kept so that call stays limited), and a 5-minute cache of your subscription status is kept in memory only.</p>
 
     <h3>2.6 Carrier pigeon duo (optional)</h3>
     <p>If you create an invite or join a friend, our server stores, under your app ID: the display name you choose (1 to 20 characters), an emoji, your time-zone offset from UTC and your last four practice days, plus the invite code and your shared streak. Your friend sees your name, your emoji, whether you practised today and the streak. Nothing from your conversations is shared.</p>
@@ -207,7 +207,7 @@
 
   <section>
     <h2>3. What stays on your phone</h2>
-    <p>These are stored only in the app's storage on your iPhone: your profile (first name, level, goals), what Rémi remembers about you, what the people you met in the app remember about you (at most three short notes each, and their next greeting), your phrases, your progress (streak, baguettes, map, postcards, stamps, records, including your longest line), your review schedule and your settings. Reminders are local notifications scheduled by your phone: no push token is sent anywhere. You can delete what Rémi remembers in <strong>Me › Settings</strong>, one item at a time or all at once (« Forget everything » also makes the people you met forget you), and what each person remembers in <strong>Me › The regulars</strong>, one item at a time. « Delete everything on this phone », at the bottom of <strong>Me › Settings</strong>, erases all of it (and leaves your duo, if you have one) and starts the app again from the beginning. This data may be included in your own iPhone backups, which you control, but it is not copied to our server, so we cannot restore it for you.</p>
+    <p>These are stored only in the app's storage on your iPhone: your profile (first name, level, goals), what Rémi remembers about you, what the people you met in the app remember about you (at most three short notes each, and their next greeting), your phrases, your progress (streak, baguettes, map, postcards, stamps, records, including your longest line), your review schedule and your settings. Reminders are local notifications scheduled by your phone: no push token is sent anywhere. You can delete what Rémi remembers in <strong>Me › Settings</strong>, one item at a time or all at once (« Forget everything » also makes the people you met forget you). « Delete everything on this phone », at the bottom of <strong>Me › Settings</strong>, erases all of it (and leaves your duo, if you have one) and starts the app again from the beginning. This data may be included in your own iPhone backups, which you control, but it is not copied to our server, so we cannot restore it for you.</p>
     <p><strong>Your voice recordings.</strong> If you use « Your voice, then and now » (a benchmark phrase you record during onboarding and say again later to hear your progress), those recordings are kept only in this app's storage on your phone. Unlike the microphone recordings in 2.2, they are never sent to our server, and they are not part of the app's iCloud copy above. Delete them one at a time on that screen, or all at once with « Delete my voice recordings » in <strong>Me › Settings</strong>; « Delete everything on this phone » removes them too.</p>
     <p><strong>Your iCloud copy.</strong> If iCloud is on for your iPhone, the app also keeps a copy of all of this (except the cache of the day's scenes and your subscription status, which is checked again with Apple and RevenueCat) in your own iCloud, in the app's iCloud key-value storage, so that a new iPhone or a reinstall of the app finds your progress again, with no account or sign-in. It goes from your phone to Apple directly, under your own iCloud account and Apple's terms: it never passes through our server, and we cannot see, read or restore it. If you use Rémi on two iPhones with the same Apple Account, the most recent progress is kept on both (your best streak never goes down). Deleting the app deletes what is on the phone but not this copy; « Delete everything on this phone » deletes it too. If iCloud is off, nothing is copied.</p>
   </section>
@@ -319,7 +319,7 @@
     <p>Depending on where you live (GDPR and UK GDPR, Hong Kong's Personal Data (Privacy) Ordinance, Taiwan's Personal Data Protection Act, California's CCPA and similar laws), you may ask to access or get a copy of your data, correct it, delete it, restrict or object to its processing, receive it in a portable format, or have us stop collecting, processing or using it, and you may withdraw your consent. We will not treat you differently for using these rights. Requests are free.</p>
     <h3>How to use them</h3>
     <ul>
-      <li><strong>On your phone:</strong> delete what Rémi remembers in Me › Settings and what the people you met remember in Me › The regulars, or erase everything, the iCloud copy included, with « Delete everything on this phone » at the bottom of Me › Settings (deleting the app erases what is on the phone, not the iCloud copy).</li>
+      <li><strong>On your phone:</strong> delete what Rémi and the people you met remember in Me › Settings, or erase everything, the iCloud copy included, with « Delete everything on this phone » at the bottom of Me › Settings (deleting the app erases what is on the phone, not the iCloud copy).</li>
       <li><strong>Duo:</strong> leave the duo in the app; its data is deleted at once.</li>
       <li><strong>Subscription:</strong> manage or cancel it in iPhone Settings › Apple Account › Subscriptions.</li>
       <li><strong>Data on our server:</strong> since there is no account, the only link between that data and you is the random app ID. Copy it from the bottom of Me › Settings (« Your app ID (for privacy requests) ») and send it to <a href="mailto:sav.avisgenius@gmail.com">sav.avisgenius@gmail.com</a> with your request: we will find and delete the matching records. If you no longer have it (for example after deleting the app), tell us roughly when you used the app and, if you can, your duo display name, and we will do our best. Data that is not linked to any ID (such as the voice cache) cannot be traced back to you.</li>
@@ -348,7 +348,7 @@
   <header>
     <p class="kicker">Rémi：同巴黎鴿子講法文</p>
     <h1>私隱政策</h1>
-    <p class="meta">生效日期：2026 年 12 月 16 日</p>
+    <p class="meta">生效日期：2026 年 12 月 21 日</p>
   </header>
   <p class="lede">Rémi 是一個 iPhone 應用程式，讓你透過與由 AI 演繹的巴黎鴿子 Rémi 對話，練習地道法文口語。本政策以淺白文字說明本 App 使用哪些資料、資料傳往何處、保留多久，以及你可以怎樣處理。內容按本 App 及我們伺服器的實際運作撰寫。</p>
 
@@ -375,16 +375,16 @@
     <p>首次開啟時，App 會產生一個隨機識別碼（格式類似 <code>dev_…</code>）。它不是你的姓名、電話號碼、硬件識別碼或廣告識別碼（IDFA）。App 每次連接我們的伺服器都會附上此識別碼，RevenueCat 亦以它作為你的匿名客户編號。我們用它來核實訂閱、執行每日合理使用上限、運作「信鴿拍檔」連續紀錄，以及防止濫用。你可在「我 › 設定」底部「你嘅 App ID（提出私隱要求時用）」查看此識別碼，輕按即可複製或分享。我哋嘅伺服器同 RevenueCat 亦會用同一個隨機安裝識別碼做你嘅化名使用者識別碼。</p>
 
     <h3>2.2 你的聲音</h3>
-    <p>App 只會在你點一下咪高峰之後錄音（講完或者再點一下就會停止），而且必須先得到你授權使用咪高峰，並同意由 AI 處理（2.9）。錄音會傳送至我們的伺服器，再轉交 Deepgram 轉換成文字，用於對話及發音檢查（新手設定及挑戰）。我們的伺服器只會在處理該次請求期間把錄音暫存於記憶體，絕不會寫入硬碟或記錄檔。你亦可以改用打字。</p>
+    <p>App 只會在你點一下或長按咪高峰之後錄音（講完、放手或者再點一下就會停止），而且必須先得到你授權使用咪高峰，並同意由 AI 處理（2.9）。錄音會傳送至我們的伺服器，再轉交 Deepgram 轉換成文字，用於法文對話、發音檢查（新手設定及挑戰），以及在「點講好？」入面用語音查字（以你的 App 語言，即英文、普通話或廣東話講出字詞）。我們的伺服器只會在處理該次請求期間把錄音暫存於記憶體，絕不會寫入硬碟或記錄檔。你亦可以改用打字。</p>
 
     <h3>2.3 你所講或所打的內容及對話背景</h3>
-    <p>為撰寫 Rémi 的回覆，我們的伺服器會把以下資料傳送畀 OpenAI：你這一句（轉換的文字或你打的字）；今次對話較早的內容；你提供的名字（如有）；你的程度及學習目標；Rémi 記得關於你的事（例如居住城市、職業或旅行計劃，儲存在你的手機內）；如果場景入面有 App 裏面嘅人物（例如麵包師傅、侍應），亦會傳送該人物記得關於你的兩三項簡短筆記（例如「傳統法棍要烘脆啲」、「四月去里昂旅行」），同樣儲存在你的手機內，而且只會喺該人物嘅場景傳送；今日的地道表達及數句待練習的收藏句子；你當地的時間（以小時計）及距離上次對話的日數（用於 Rémi 的開場白）；以及 App 語言。對話結束時，整段對話會再傳送一次，以製作你的總結；如場景有 App 人物，亦會一併寫出該人物會記得你的事及下次的招呼語（傳回你的手機，我們的伺服器不會保留）。我們的伺服器不會儲存以上任何內容，傳送畀 OpenAI 時亦不會附上任何識別碼。請勿向 Rémi 透露敏感資料（例如健康、財務狀況或密碼）。</p>
+    <p>為撰寫 Rémi 的回覆，我們的伺服器會把以下資料傳送畀 OpenAI：你這一句（轉換的文字或你打的字）；今次對話較早的內容；你提供的名字（如有）；你的程度及學習目標；Rémi 記得關於你的事（例如居住城市、職業或旅行計劃，儲存在你的手機內）；如果場景入面有 App 裏面嘅人物（例如麵包師傅、侍應），亦會傳送該人物記得關於你的兩三項簡短筆記（例如「傳統法棍要烘脆啲」、「四月去里昂旅行」），同樣儲存在你的手機內，而且只會喺該人物嘅場景傳送；今日的地道表達及數句待練習的收藏句子；你當地的時間（以小時計）及距離上次對話的日數（用於 Rémi 的開場白）；以及 App 語言。對話結束時，整段對話會再傳送一次，以製作你的總結；如場景有 App 人物，亦會一併寫出該人物會記得你的事及下次的招呼語（傳回你的手機，我們的伺服器不會保留）。在「點講好？」功能中，如你輸入或講出的字詞不在 App 內置詞庫內，該簡短查詢及你的 App 語言會傳送至 OpenAI 以取得日常法文講法。在課堂練習期間，如發音偏差配對到內置的諧音詞組，只會將該固定詞組、課堂句子及你的 App 語言（絕不包括你的原始語音文字或錄音）傳送至 OpenAI，讓 Rémi 作出幽默回應。我們的伺服器不會儲存以上任何內容，傳送畀 OpenAI 時亦不會附上任何識別碼。請勿向 Rémi 透露敏感資料（例如健康、財務狀況或密碼）。</p>
 
     <h3>2.4 Rémi 的聲音</h3>
     <p>Rémi 讀出的法文句子（包括他的回覆、建議、你句子的修正版本，以及你點擊收聽的收藏句子）會以文字形式傳送至 ElevenLabs；如 ElevenLabs 未能使用，則改用 OpenAI 的語音合成服務，以產生語音。我們會把語音存放於伺服器上的快取，避免同一句重複產生。快取檔案以根據文字計算出的代碼命名，不附任何識別碼，亦不會與你連結；不過句子本身仍可能包含對話中提及的內容，例如你的名字。若伺服器語音未能使用，句子會顯示在畫面上，但不會播放聲音。</p>
 
     <h3>2.5 使用量計數</h3>
-    <p>我們的伺服器會按 App 識別碼計算每日對話秒數，以執行每日合理使用上限（目前為 20 分鐘）。伺服器亦會為每節對話寫入一項成本紀錄，內容包括 App 識別碼、開始及結束時間、對答次數、AI 處理用量（token、字元、秒數）及估算成本。這些紀錄不含任何文字或錄音。另有少量短暫計數（每日免費發音檢查次數、請求頻率限制）最多保留兩日便會刪除；另有一個按 App 識別碼記錄的計數，只記低引導期間短通話已用咗幾多句回覆（只係一個數字，用嚟限制呢個通話），而訂閱狀態的 5 分鐘快取只存於記憶體。</p>
+    <p>我們的伺服器會按 App 識別碼計算每日對話秒數，以執行視乎訂閱計劃而定的每日合理使用上限（目前年費計劃為每日 10 分鐘，週費計劃為每日 20 分鐘）。伺服器亦會為每節對話寫入一項成本紀錄，內容包括 App 識別碼、開始及結束時間、對答次數、AI 處理用量（token、字元、秒數）及估算成本。這些紀錄不含任何文字或錄音。另有少量短暫計數（每日新手發音檢查次數、請求頻率限制）最多保留兩日便會刪除；另有一個按 App 識別碼記錄的計數，只記低引導期間短通話已用咗幾多句回覆（只係一個數字，用嚟限制呢個通話），而訂閱狀態的 5 分鐘快取只存於記憶體。</p>
 
     <h3>2.6 信鴿拍檔（可選用）</h3>
     <p>如你建立邀請或加入朋友，我們的伺服器會以你的 App 識別碼儲存：你選擇的顯示名稱（1 至 20 個字元）、一個 emoji、你與 UTC 的時差及你最近四個練習日，另加邀請碼及你們的共同連續紀錄。你的朋友會看到你的名稱、emoji、你今日有否練習及連續日數。你的對話內容一概不會分享。</p>
@@ -409,7 +409,7 @@
 
   <section>
     <h2>3. 留在你手機上的資料</h2>
-    <p>以下資料只會儲存在你 iPhone 上本 App 的儲存空間：你的個人資料（名字、程度、目標）、Rémi 記得關於你的事、你在 App 入面識嘅人記得關於你的事（每人最多三項簡短筆記，以及下次的招呼語）、你儲存的講法、學習進度（連續紀錄、法棍、地圖、明信片、印章、個人紀錄，包括你講過最長的一句）、溫習排程及設定。提醒是由手機安排的本機通知，不會傳送任何推送代碼。你可在「我 › 設定」逐項或一次過刪除 Rémi 記得的事（「全部忘記」亦會令你識嘅人唔再記得你），亦可在「我 › 熟客」逐項刪除每個人物記得的事。「我 › 設定」底部的「刪除呢部手機上面嘅所有資料」會刪除以上所有資料（如你有信鴿拍檔，亦會同時結束拍檔），並讓 App 由頭開始。這些資料可能包含在你自己掌控的 iPhone 備份內，但不會複製到我們的伺服器，所以我們無法替你還原。</p>
+    <p>以下資料只會儲存在你 iPhone 上本 App 的儲存空間：你的個人資料（名字、程度、目標）、Rémi 記得關於你的事、你在 App 入面識嘅人記得關於你的事（每人最多三項簡短筆記，以及下次的招呼語）、你儲存的講法、學習進度（連續紀錄、法棍、地圖、明信片、印章、個人紀錄，包括你講過最長的一句）、溫習排程及設定。提醒是由手機安排的本機通知，不會傳送任何推送代碼。你可在「我 › 設定」逐項或一次過刪除 Rémi 記得的事（「全部忘記」亦會令你識嘅人唔再記得你）。「我 › 設定」底部的「刪除呢部手機上面嘅所有資料」會刪除以上所有資料（如你有信鴿拍檔，亦會同時結束拍檔），並讓 App 由頭開始。這些資料可能包含在你自己掌控的 iPhone 備份內，但不會複製到我們的伺服器，所以我們無法替你還原。</p>
     <p><strong>你把聲嘅錄音。</strong>如果你用「我把聲嘅進步」（喺引導時錄低一句標記句，遲啲再講一次，聽吓自己進步咗幾多），呢啲錄音淨係擺喺呢部手機嘅 App 儲存空間度。同第 2.2 項嘅咪高峰錄音唔同，佢哋唔會傳去我們的伺服器，亦唔會包含喺上面講嘅 iCloud 備份入面。你可以喺嗰個畫面逐段刪除，或者喺「我 › 設定」用「刪除我把聲嘅錄音」一次過刪除；「刪除呢部手機上面嘅所有資料」亦會一併刪除。</p>
     <p><strong>你 iCloud 上的備份。</strong>如果你的 iPhone 已開啟 iCloud，App 亦會把以上資料（當日場景的快取及訂閱狀態除外，訂閱狀態每次都會再向 Apple 及 RevenueCat 確認）複製一份到你自己的 iCloud（App 的 iCloud 鍵值儲存），讓你換新 iPhone 或重新安裝 App 時，無需帳户或登入都可以搵返你的進度。這份備份由你的手機直接傳送到 Apple，受你自己的 iCloud 帳户及 Apple 的條款管轄，不會經過我們的伺服器，我們亦無法查看、讀取或還原。如果你用同一個 Apple 帳户喺兩部 iPhone 用 Rémi，兩部都會保留最新的進度（你的最佳連續紀錄永遠不會減少）。刪除 App 會刪除手機上的資料，但不會刪除這份備份；「刪除呢部手機上面嘅所有資料」會一併刪除。如 iCloud 已關閉，則不會複製任何資料。</p>
   </section>
@@ -521,7 +521,7 @@
     <p>視乎你所在地的法例（例如香港《個人資料（私隱）條例》、歐盟及英國《通用數據保障條例》、台灣《個人資料保護法》、美國加州 CCPA 等），你可以要求查閱或索取資料副本、更正、刪除、限制或反對處理、以可攜格式取得資料，或要求我們停止收集、處理或利用你的資料，並可撤回同意。你行使這些權利，不會因此受到差別對待。提出要求無須付費。</p>
     <h3>如何行使</h3>
     <ul>
-      <li><strong>手機上的資料：</strong>在「我 › 設定」刪除 Rémi 記得的事，在「我 › 熟客」刪除各人物記得的事，或在「我 › 設定」底部以「刪除呢部手機上面嘅所有資料」清除所有資料，包括 iCloud 上的備份（刪除 App 只會刪除手機上的資料，不包括 iCloud 備份）。</li>
+      <li><strong>手機上的資料：</strong>在「我 › 設定」刪除 Rémi 同你識嘅人記得的事，或在「我 › 設定」底部以「刪除呢部手機上面嘅所有資料」清除所有資料，包括 iCloud 上的備份（刪除 App 只會刪除手機上的資料，不包括 iCloud 備份）。</li>
       <li><strong>信鴿拍檔：</strong>在 App 內結束拍檔，有關資料會即時刪除。</li>
       <li><strong>訂閱：</strong>在 iPhone「設定 › Apple 帳户 › 訂閱項目」管理或取消。</li>
       <li><strong>我們伺服器上的資料：</strong>由於沒有帳户，這些資料與你之間唯一的連繫是隨機 App 識別碼。請在「我 › 設定」底部（「你嘅 App ID（提出私隱要求時用）」）複製該識別碼，連同你的要求電郵至 <a href="mailto:sav.avisgenius@gmail.com">sav.avisgenius@gmail.com</a>，我們會找出並刪除相關紀錄。如你已沒有該識別碼（例如已刪除 App），請告訴我們你大約何時使用本 App，如可以的話再提供你的拍檔顯示名稱，我們會盡力處理。沒有連繫任何識別碼的資料（例如語音快取）無法追溯到你。</li>
@@ -550,7 +550,7 @@
   <header>
     <p class="kicker">Rémi：和巴黎鴿子說法文</p>
     <h1>隱私政策</h1>
-    <p class="meta">生效日期：2026 年 12 月 16 日</p>
+    <p class="meta">生效日期：2026 年 12 月 21 日</p>
   </header>
   <p class="lede">Rémi 是一款 iPhone App，讓你和由 AI 演出的巴黎鴿子 Rémi 對話，練習道地的法文口語。本政策用簡單的文字說明 App 使用哪些資料、資料傳到哪裡、保存多久，以及你可以怎麼處理。內容依照 App 和我們伺服器的實際運作撰寫。</p>
 
@@ -577,16 +577,16 @@
     <p>第一次開啟時，App 會產生一組隨機識別碼（格式類似 <code>dev_…</code>）。它不是你的姓名、電話號碼、硬體識別碼，也不是廣告識別碼（IDFA）。App 每次連線到我們的伺服器都會附上這組識別碼，RevenueCat 也用它作為你的匿名客戶編號。我們用它來確認訂閱、執行每日合理使用上限、運作「信鴿搭檔」連續紀錄，以及防止濫用。你可以在「我 › 設定」底部的「你的 App ID（申請隱私相關請求時使用）」看到這組識別碼，點一下就能複製或分享。我們的伺服器和 RevenueCat 也會將同一個隨機安裝識別碼當作你的化名使用者識別碼。</p>
 
     <h3>2.2 你的聲音</h3>
-    <p>只有在你點一下麥克風之後 App 才會錄音（說完或再點一下就停止），而且必須先取得你的麥克風權限，並取得你對 AI 處理的同意（2.9）。錄音會傳到我們的伺服器，再轉交 Deepgram 轉成文字，用於對話和發音檢查（新手引導和挑戰）。我們的伺服器只在處理該次請求時把錄音暫存在記憶體中，絕不會寫入硬碟或紀錄檔。你也可以改用打字。</p>
+    <p>只有在你點一下或長按麥克風之後 App 才會錄音（說完、放開或再點一下就停止），而且必須先取得你的麥克風權限，並取得你對 AI 處理的同意（2.9）。錄音會傳到我們的伺服器，再轉交 Deepgram 轉成文字，用於法文對話、發音檢查（新手引導和挑戰），以及在「法文怎麼說？」中用語音查字（以你的 App 語言，即英文、華語或粵語說出字詞）。我們的伺服器只在處理該次請求時把錄音暫存在記憶體中，絕不會寫入硬碟或紀錄檔。你也可以改用打字。</p>
 
     <h3>2.3 你說或輸入的內容，以及對話背景</h3>
-    <p>為了產生 Rémi 的回覆，我們的伺服器會把以下資料傳給 OpenAI：你這一句（轉出的文字或你輸入的文字）；這次對話先前的內容；你提供的名字（如果有）；你的程度和學習目標；Rémi 記得的關於你的事（例如你住的城市、職業或旅行計畫，存在你的手機裡）；在有 App 人物（例如麵包師傅、服務生）的場景中，還會傳送該人物記得的關於你的兩三則簡短筆記（例如「傳統法棍要烤脆一點」、「四月要去里昂旅行」），同樣存在你的手機裡，而且只在該人物的場景傳送；今日道地用語和幾句要練習的收藏句子；你當地的時間（以小時計）和距離上次對話的天數（用於 Rémi 的開場白）；以及 App 語言。對話結束時，整段對話會再傳送一次，用來產生你的總結；如果場景裡有 App 人物，也會一併寫出該人物會記得你的事和下次的招呼語（傳回你的手機，我們的伺服器不會保存）。我們的伺服器不會保存以上任何內容，傳給 OpenAI 時也不會附上任何識別碼。請不要告訴 Rémi 敏感資料（例如健康、財務狀況或密碼）。</p>
+    <p>為了產生 Rémi 的回覆，我們的伺服器會把以下資料傳給 OpenAI：你這一句（轉出的文字或你輸入的文字）；這次對話先前的內容；你提供的名字（如果有）；你的程度和學習目標；Rémi 記得的關於你的事（例如你住的城市、職業或旅行計畫，存在你的手機裡）；在有 App 人物（例如麵包師傅、服務生）的場景中，還會傳送該人物記得的關於你的兩三則簡短筆記（例如「傳統法棍要烤脆一點」、「四月要去里昂旅行」），同樣存在你的手機裡，而且只在該人物的場景傳送；今日道地用語和幾句要練習的收藏句子；你當地的時間（以小時計）和距離上次對話的天數（用於 Rémi 的開場白）；以及 App 語言。對話結束時，整段對話會再傳送一次，用來產生你的總結；如果場景裡有 App 人物，也會一併寫出該人物會記得你的事和下次的招呼語（傳回你的手機，我們的伺服器不會保存）。在「法文怎麼說？」功能中，如果你輸入或說出的字詞不在 App 內建詞庫中，該簡短查詢和你的 App 語言會傳送給 OpenAI 以取得日常法文說法。在課程練習期間，如果發音偏差對應到內建的諧音詞組，只會將該固定詞組、課程句子和你的 App 語言（絕不含你的原始語音文字或錄音）傳送給 OpenAI，讓 Rémi 做出幽默回應。我們的伺服器不會保存以上任何內容，傳給 OpenAI 時也不會附上任何識別碼。請不要告訴 Rémi 敏感資料（例如健康、財務狀況或密碼）。</p>
 
     <h3>2.4 Rémi 的聲音</h3>
     <p>Rémi 唸出的法文句子（包括他的回覆、建議、你句子的修正版本，以及你點選收聽的收藏句子）會以文字形式傳給 ElevenLabs；ElevenLabs 無法使用時，改用 OpenAI 的語音合成服務來產生語音。我們會把語音存放在伺服器上的快取，避免同一句重複產生。快取檔案以根據文字計算出的代碼命名，不附任何識別碼，也不會和你連結；不過句子本身仍可能包含對話中提到的內容，例如你的名字。伺服器語音無法使用時，句子會顯示在畫面上，但不會播放聲音。</p>
 
     <h3>2.5 使用量計數</h3>
-    <p>我們的伺服器會依 App 識別碼計算每天的對話秒數，以執行每日合理使用上限（目前為 20 分鐘）。伺服器也會為每段對話寫入一筆成本紀錄：App 識別碼、開始和結束時間、對話輪數、AI 處理用量（token、字元、秒數）和估算成本。這些紀錄不含任何文字或錄音。另外有少數短暫的計數（每日免費發音檢查次數、請求頻率限制）最多保存兩天就會刪除；另有一個依 App 識別碼記錄的計數，只記錄引導期間短通話已用了幾句回覆（只是一個數字，用來限制這個通話），訂閱狀態的 5 分鐘快取則只存在記憶體中。</p>
+    <p>我們的伺服器會依 App 識別碼計算每天的對話秒數，以執行依訂閱方案而定的每日合理使用上限（目前年訂閱為每日 10 分鐘，週訂閱為每日 20 分鐘）。伺服器也會為每段對話寫入一筆成本紀錄：App 識別碼、開始和結束時間、對話輪數、AI 處理用量（token、字元、秒數）和估算成本。這些紀錄不含任何文字或錄音。另外有少數短暫的計數（每日新手發音檢查次數、請求頻率限制）最多保存兩天就會刪除；另有一個依 App 識別碼記錄的計數，只記錄引導期間短通話已用了幾句回覆（只是一個數字，用來限制這個通話），訂閱狀態的 5 分鐘快取則只存在記憶體中。</p>
 
     <h3>2.6 信鴿搭檔（可選用）</h3>
     <p>如果你建立邀請或加入朋友，我們的伺服器會以你的 App 識別碼儲存：你選擇的顯示名稱（1 到 20 個字元）、一個 emoji、你和 UTC 的時差，以及你最近四個練習日，另外還有邀請碼和你們共同的連續紀錄。你的朋友會看到你的名稱、emoji、你今天有沒有練習，以及連續天數。你的對話內容完全不會分享。</p>
@@ -611,7 +611,7 @@
 
   <section>
     <h2>3. 留在你手機上的資料</h2>
-    <p>以下資料只存在你 iPhone 上這個 App 的儲存空間：你的個人資料（名字、程度、目標）、Rémi 記得的關於你的事、你在 App 裡認識的人記得的關於你的事（每人最多三則簡短筆記，以及下次的招呼語）、你儲存的說法、學習進度（連續紀錄、法棍、地圖、明信片、印章、個人紀錄，包括你說過最長的一句）、複習排程和設定。提醒是由手機排程的本機通知，不會傳送任何推播權杖。你可以在「我 › 設定」逐項或一次刪除 Rémi 記得的事（「全部忘記」也會讓你認識的人不再記得你），也可以在「我 › 熟客」逐項刪除每個人物記得的事。「我 › 設定」底部的「刪除這台手機上的所有資料」會刪除以上所有資料（如果你有信鴿搭檔，也會同時退出搭檔），並讓 App 從頭開始。這些資料可能包含在你自己掌控的 iPhone 備份中，但不會複製到我們的伺服器，所以我們無法幫你還原。</p>
+    <p>以下資料只存在你 iPhone 上這個 App 的儲存空間：你的個人資料（名字、程度、目標）、Rémi 記得的關於你的事、你在 App 裡認識的人記得的關於你的事（每人最多三則簡短筆記，以及下次的招呼語）、你儲存的說法、學習進度（連續紀錄、法棍、地圖、明信片、印章、個人紀錄，包括你說過最長的一句）、複習排程和設定。提醒是由手機排程的本機通知，不會傳送任何推播權杖。你可以在「我 › 設定」逐項或一次刪除 Rémi 記得的事（「全部忘記」也會讓你認識的人不再記得你）。「我 › 設定」底部的「刪除這台手機上的所有資料」會刪除以上所有資料（如果你有信鴿搭檔，也會同時退出搭檔），並讓 App 從頭開始。這些資料可能包含在你自己掌控的 iPhone 備份中，但不會複製到我們的伺服器，所以我們無法幫你還原。</p>
     <p><strong>你的聲音錄音。</strong>如果你使用「我的聲音進步」（在引導時錄下一句標記句，之後再說一次，聽聽自己進步了多少），這些錄音只會保存在這台手機上這個 App 的儲存空間裡。和第 2.2 項的麥克風錄音不同，它們不會傳送到我們的伺服器，也不包含在上面所說的 iCloud 備份中。你可以在那個畫面逐段刪除，或在「我 › 設定」用「刪除我的聲音錄音」一次刪除；「刪除這台手機上的所有資料」也會一併刪除。</p>
     <p><strong>你 iCloud 上的備份。</strong>如果你的 iPhone 已開啟 iCloud，App 也會把以上資料（當天場景的快取和訂閱狀態除外，訂閱狀態每次都會再向 Apple 和 RevenueCat 確認）複製一份到你自己的 iCloud（App 的 iCloud 鍵值儲存），讓你換新 iPhone 或重新安裝 App 時，不需要帳號或登入就能找回進度。這份備份由你的手機直接傳到 Apple，受你自己的 iCloud 帳號和 Apple 的條款規範，不會經過我們的伺服器，我們也無法查看、讀取或還原。如果你用同一個 Apple 帳號在兩台 iPhone 上使用 Rémi，兩台都會保留最新的進度（你的最佳連續紀錄永遠不會減少）。刪除 App 會刪除手機上的資料，但不會刪除這份備份；「刪除這台手機上的所有資料」會一併刪除。如果 iCloud 已關閉，就不會複製任何資料。</p>
   </section>
@@ -723,7 +723,7 @@
     <p>依你所在地的法律（例如台灣《個人資料保護法》、香港《個人資料（私隱）條例》、歐盟和英國的 GDPR、美國加州 CCPA 等），你可以查詢或請求閱覽、請求製給複製本、請求補充或更正、請求停止蒐集、處理或利用、請求刪除，也可以請求限制或反對處理、以可攜格式取得資料，並撤回同意。你行使這些權利不會因此受到差別待遇。提出請求不收任何費用。</p>
     <h3>如何行使</h3>
     <ul>
-      <li><strong>手機上的資料：</strong>在「我 › 設定」刪除 Rémi 記得的事，在「我 › 熟客」刪除各人物記得的事，或用「我 › 設定」底部的「刪除這台手機上的所有資料」清除所有資料，包括 iCloud 上的備份（刪除 App 只會刪除手機上的資料，不包括 iCloud 備份）。</li>
+      <li><strong>手機上的資料：</strong>在「我 › 設定」刪除 Rémi 和你認識的人記得的事，或用「我 › 設定」底部的「刪除這台手機上的所有資料」清除所有資料，包括 iCloud 上的備份（刪除 App 只會刪除手機上的資料，不包括 iCloud 備份）。</li>
       <li><strong>信鴿搭檔：</strong>在 App 中結束搭檔，相關資料會立即刪除。</li>
       <li><strong>訂閱：</strong>在 iPhone「設定 › Apple 帳號 › 訂閱項目」管理或取消。</li>
       <li><strong>我們伺服器上的資料：</strong>因為沒有帳號，這些資料和你之間唯一的連結是隨機 App 識別碼。請在「我 › 設定」底部（「你的 App ID（申請隱私相關請求時使用）」）複製這組識別碼，連同你的請求寄到 <a href="mailto:sav.avisgenius@gmail.com">sav.avisgenius@gmail.com</a>，我們會找出並刪除相關紀錄。如果你已經沒有這組識別碼（例如已刪除 App），請告訴我們你大約什麼時候使用本 App，可以的話再提供你的搭檔顯示名稱，我們會盡力處理。沒有連結任何識別碼的資料（例如語音快取）無法追溯到你。</li>
@@ -752,7 +752,7 @@
   <header>
     <p class="kicker">Rémi：和巴黎鸽子说法语</p>
     <h1>隐私政策</h1>
-    <p class="meta">生效日期：2026 年 12 月 16 日</p>
+    <p class="meta">生效日期：2026 年 12 月 21 日</p>
   </header>
   <p class="lede">Rémi 是一款 iPhone 应用，让你和由 AI 演绎的巴黎鸽子 Rémi 对话，练习地道的法语口语。本政策用简单的文字说明应用使用哪些数据、数据发往哪里、保存多久，以及你可以怎样处理。内容按应用和我们服务器的实际运作编写。</p>
 
@@ -779,16 +779,16 @@
     <p>首次打开时，应用会生成一个随机标识符（格式类似 <code>dev_…</code>）。它不是你的姓名、电话号码、硬件标识符，也不是广告标识符（IDFA）。应用每次连接我们的服务器都会附带这个标识符，RevenueCat 也用它作为你的匿名客户编号。我们用它来核实订阅、执行每日合理使用上限、运行“信鸽搭档”连续记录，以及防止滥用。你可以在“我 › 设置”底部的“你的 App ID（申请隐私相关请求时使用）”看到这个标识符，轻点即可复制或分享。我们的服务器和 RevenueCat 也会将同一个随机安装标识符用作你的假名用户标识符。</p>
 
     <h3>2.2 你的声音</h3>
-    <p>只有在你点一下麦克风之后应用才会录音（说完或再点一下就停止），而且必须先获得你的麦克风权限，并获得你对 AI 处理的同意（2.9）。录音会发送到我们的服务器，再转交 Deepgram 转成文字，用于对话和发音检查（新手引导和挑战）。我们的服务器只在处理该次请求时把录音暂存在内存中，绝不会写入硬盘或日志。你也可以改用打字。</p>
+    <p>只有在你点一下或长按麦克风之后应用才会录音（说完、松开或再点一下就停止），而且必须先获得你的麦克风权限，并获得你对 AI 处理的同意（2.9）。录音会发送到我们的服务器，再转交 Deepgram 转成文字，用于法语对话、发音检查（新手引导和挑战），以及在“法语怎么说？”中用语音查词（以你的应用语言，即英语、普通话或粤语说出词语）。我们的服务器只在处理该次请求时把录音暂存在内存中，绝不会写入硬盘或日志。你也可以改用打字。</p>
 
     <h3>2.3 你说或输入的内容，以及对话背景</h3>
-    <p>为了生成 Rémi 的回复，我们的服务器会把以下数据发送给 OpenAI：你这一句（转出的文字或你输入的文字）；本次对话之前的内容；你提供的名字（如有）；你的水平和学习目标；Rémi 记得的关于你的事（例如你所在的城市、职业或旅行计划，保存在你的手机上）；在有应用人物（例如面包师傅、服务员）的场景中，还会发送该人物记得的关于你的两三条简短笔记（例如“传统法棍要烤脆一点”“四月要去里昂旅行”），同样保存在你的手机上，而且只在该人物的场景发送；今日地道表达和几句待练习的收藏句子；你当地的时间（按小时）和距上次对话的天数（用于 Rémi 的开场白）；以及应用语言。对话结束时，整段对话会再发送一次，用来生成你的总结；如果场景里有应用人物，也会一并写出该人物会记得你的事和下次的招呼语（发回你的手机，我们的服务器不会保存）。我们的服务器不会保存以上任何内容，发送给 OpenAI 时也不附带任何标识符。请不要告诉 Rémi 敏感信息（例如健康、财务状况或密码）。</p>
+    <p>为了生成 Rémi 的回复，我们的服务器会把以下数据发送给 OpenAI：你这一句（转出的文字或你输入的文字）；本次对话之前的内容；你提供的名字（如有）；你的水平和学习目标；Rémi 记得的关于你的事（例如你所在的城市、职业或旅行计划，保存在你的手机上）；在有应用人物（例如面包师傅、服务员）的场景中，还会发送该人物记得的关于你的两三条简短笔记（例如“传统法棍要烤脆一点”“四月要去里昂旅行”），同样保存在你的手机上，而且只在该人物的场景发送；今日地道表达和几句待练习的收藏句子；你当地的时间（按小时）和距上次对话的天数（用于 Rémi 的开场白）；以及应用语言。对话结束时，整段对话会再发送一次，用来生成你的总结；如果场景里有应用人物，也会一并写出该人物会记得你的事和下次的招呼语（发回你的手机，我们的服务器不会保存）。在“法语怎么说？”功能中，如果你输入或说出的词语不在应用内置词库中，该简短查询和你的应用语言会发送给 OpenAI 以获取日常法语说法。在课程练习期间，如果发音偏差对应到内置的谐音词组，只会将该固定词组、课程句子和你的应用语言（绝不含你的原始语音文字或录音）发送给 OpenAI，让 Rémi 做出幽默回应。我们的服务器不会保存以上任何内容，发送给 OpenAI 时也不附带任何标识符。请不要告诉 Rémi 敏感信息（例如健康、财务状况或密码）。</p>
 
     <h3>2.4 Rémi 的声音</h3>
     <p>Rémi 读出的法语句子（包括他的回复、建议、你句子的修正版本，以及你点击收听的收藏句子）会以文字形式发送给 ElevenLabs；ElevenLabs 不可用时，改用 OpenAI 的语音合成服务来生成语音。我们会把语音存放在服务器上的缓存中，避免同一句重复生成。缓存文件以根据文字计算出的代码命名，不附带任何标识符，也不会与你关联；不过句子本身仍可能包含对话中提到的内容，例如你的名字。服务器语音不可用时，句子会显示在屏幕上，但不会播放声音。</p>
 
     <h3>2.5 使用量计数</h3>
-    <p>我们的服务器会按应用标识符统计每天的对话秒数，以执行每日合理使用上限（目前为 20 分钟）。服务器还会为每段对话写入一条成本记录：应用标识符、开始和结束时间、对话轮数、AI 处理用量（token、字符、秒数）和估算成本。这些记录不含任何文字或录音。另有少量短暂的计数（每日免费发音检查次数、请求频率限制）最多保存两天后即删除；另有一个按应用标识符记录的计数，只记录引导期间短通话已用了几句回复（只是一个数字，用来限制这个通话），订阅状态的 5 分钟缓存则只保存在内存中。</p>
+    <p>我们的服务器会按应用标识符统计每天的对话秒数，以执行按订阅方案而定的每日合理使用上限（目前年订阅为每日 10 分钟，周订阅为每日 20 分钟）。服务器还会为每段对话写入一条成本记录：应用标识符、开始和结束时间、对话轮数、AI 处理用量（token、字符、秒数）和估算成本。这些记录不含任何文字或录音。另有少量短暂的计数（每日新手发音检查次数、请求频率限制）最多保存两天后即删除；另有一个按应用标识符记录的计数，只记录引导期间短通话已用了几句回复（只是一个数字，用来限制这个通话），订阅状态的 5 分钟缓存则只保存在内存中。</p>
 
     <h3>2.6 信鸽搭档（可选）</h3>
     <p>如果你创建邀请或加入朋友，我们的服务器会以你的应用标识符保存：你选择的显示名称（1 到 20 个字符）、一个 emoji、你与 UTC 的时差，以及你最近四个练习日，另外还有邀请码和你们共同的连续记录。你的朋友会看到你的名称、emoji、你今天是否练习过，以及连续天数。你的对话内容完全不会共享。</p>
@@ -813,7 +813,7 @@
 
   <section>
     <h2>3. 留在你手机上的数据</h2>
-    <p>以下数据只保存在你 iPhone 上本应用的存储空间中：你的个人资料（名字、水平、目标）、Rémi 记得的关于你的事、你在应用里认识的人记得的关于你的事（每人最多三条简短笔记，以及下次的招呼语）、你保存的说法、学习进度（连续记录、法棍、地图、明信片、印章、个人记录，包括你说过最长的一句）、复习计划和设置。提醒是由手机安排的本地通知，不会发送任何推送令牌。你可以在“我 › 设置”逐条或一次性删除 Rémi 记得的事（“全部忘记”也会让你认识的人不再记得你），也可以在“我 › 熟客”逐条删除每个人物记得的事。“我 › 设置”底部的“删除这台手机上的所有数据”会删除以上全部数据（如果你有信鸽搭档，也会同时退出搭档），并让应用从头开始。这些数据可能包含在你自己掌控的 iPhone 备份中，但不会复制到我们的服务器，因此我们无法为你恢复。</p>
+    <p>以下数据只保存在你 iPhone 上本应用的存储空间中：你的个人资料（名字、水平、目标）、Rémi 记得的关于你的事、你在应用里认识的人记得的关于你的事（每人最多三条简短笔记，以及下次的招呼语）、你保存的说法、学习进度（连续记录、法棍、地图、明信片、印章、个人记录，包括你说过最长的一句）、复习计划和设置。提醒是由手机安排的本地通知，不会发送任何推送令牌。你可以在“我 › 设置”逐条或一次性删除 Rémi 记得的事（“全部忘记”也会让你认识的人不再记得你）。“我 › 设置”底部的“删除这台手机上的所有数据”会删除以上全部数据（如果你有信鸽搭档，也会同时退出搭档），并让应用从头开始。这些数据可能包含在你自己掌控的 iPhone 备份中，但不会复制到我们的服务器，因此我们无法为你恢复。</p>
     <p><strong>你的声音录音。</strong>如果你使用“我的声音进步”（在引导时录下一句标记句，之后再说一次，听听自己进步了多少），这些录音只会保存在这台手机上本应用的存储空间里。和第 2.2 项的麦克风录音不同，它们不会发送到我们的服务器，也不包含在上面所说的 iCloud 备份中。你可以在那个界面逐段删除，或在“我 › 设置”用“删除我的声音录音”一次删除；“删除这台手机上的所有数据”也会一并删除。</p>
     <p><strong>你 iCloud 上的备份。</strong>如果你的 iPhone 已打开 iCloud，应用也会把以上数据（当天场景的缓存和订阅状态除外，订阅状态每次都会再向 Apple 和 RevenueCat 确认）复制一份到你自己的 iCloud（应用的 iCloud 键值存储），让你换新 iPhone 或重新安装应用时，无需账号或登录就能找回进度。这份备份由你的手机直接传到 Apple，受你自己的 iCloud 账户和 Apple 的条款约束，不会经过我们的服务器，我们也无法查看、读取或恢复。如果你用同一个 Apple 账户在两台 iPhone 上使用 Rémi，两台都会保留最新的进度（你的最佳连续记录永远不会减少）。删除应用会删除手机上的数据，但不会删除这份备份；“删除这台手机上的所有数据”会一并删除。如果 iCloud 已关闭，就不会复制任何数据。</p>
   </section>
@@ -925,7 +925,7 @@
     <p>根据你所在地的法律（例如欧盟和英国的 GDPR、新加坡《个人数据保护法》、香港《个人资料（私隐）条例》、台湾《个人资料保护法》、美国加州 CCPA 等），你可以要求查阅或获取数据副本、更正、删除、限制或反对处理、以可携带格式获取数据，或要求我们停止收集、处理或使用你的数据，并可以撤回同意。你行使这些权利不会因此受到区别对待。提出请求不收取任何费用。</p>
     <h3>如何行使</h3>
     <ul>
-      <li><strong>手机上的数据：</strong>在“我 › 设置”删除 Rémi 记得的事，在“我 › 熟客”删除各人物记得的事，或用“我 › 设置”底部的“删除这台手机上的所有数据”清除全部数据，包括 iCloud 上的备份（删除应用只会删除手机上的数据，不包括 iCloud 备份）。</li>
+      <li><strong>手机上的数据：</strong>在“我 › 设置”删除 Rémi 和你认识的人记得的事，或用“我 › 设置”底部的“删除这台手机上的所有数据”清除全部数据，包括 iCloud 上的备份（删除应用只会删除手机上的数据，不包括 iCloud 备份）。</li>
       <li><strong>信鸽搭档：</strong>在应用中结束搭档，相关数据会立即删除。</li>
       <li><strong>订阅：</strong>在 iPhone“设置 › Apple 账户 › 订阅”中管理或取消。</li>
       <li><strong>我们服务器上的数据：</strong>由于没有账号，这些数据与你之间唯一的关联是随机应用标识符。请在“我 › 设置”底部（“你的 App ID（申请隐私相关请求时使用）”）复制该标识符，连同你的请求发邮件至 <a href="mailto:sav.avisgenius@gmail.com">sav.avisgenius@gmail.com</a>，我们会找到并删除相关记录。如果你已经没有该标识符（例如已删除应用），请告诉我们你大约什么时候使用过本应用，如有可能再提供你的搭档显示名称，我们会尽力处理。未关联任何标识符的数据（例如语音缓存）无法追溯到你。</li>
