@@ -3,6 +3,8 @@
   The page behind « Challenge a friend » (app/src/lib/share-links.ts). A friend without the app used to get a
   pierre:// link that opened nothing. Served by GitHub Pages: symbioose.github.io/remi-privacy/challenge/
   (repo Symbioose/remi-privacy, folder challenge/, copied from here). No third party, no cookie, no measure.
+  The source of the four pages beside it (en/, zh-Hant/…: one preview per language, made by build.mjs); the links
+  already sent come here.
   The query (ids, from, score) stays in the page: it is only written as text and passed on to the app.
 -->
 <html lang="en">
@@ -54,8 +56,9 @@
     hk: { lang: "zh-HK", title: "三句法文，夠唔夠膽試？", rival: "{name} 嘅法文攞咗 {score} 分，你贏唔贏到？", body: "巴黎鴿子 Rémi 會聽你講，幫你計分。", get: "去 App Store 下載 Rémi", open: "我有 App，開始挑戰" },
     cn: { lang: "zh-Hans", title: "三句法语，你敢挑战吗？", rival: "{name} 的法语拿了 {score} 分，你能赢吗？", body: "巴黎鸽子 Rémi 会听你说，给你打分。", get: "到 App Store 下载 Rémi", open: "我有 App，开始挑战" }
   };
+  var page = "en";
   var l = (navigator.language || "en").toLowerCase();
-  var t = /^yue|^zh.*(hk|mo)/.test(l) ? texts.hk : /^zh.*(tw|hant)/.test(l) ? texts.tw : /^zh/.test(l) ? texts.cn : texts.en;
+  var t = /^yue|^zh.*(hk|mo)/.test(l) ? texts.hk : /^zh.*(tw|hant)/.test(l) ? texts.tw : /^zh/.test(l) ? texts.cn : /^en/.test(l) ? texts.en : texts[page];
   var params = new URLSearchParams(location.search);
   var name = (params.get("from") || "").slice(0, 20), score = Number(params.get("score"));
   document.documentElement.lang = t.lang;

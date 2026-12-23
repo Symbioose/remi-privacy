@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  The page behind « Challenge a friend » (app/src/lib/share-links.ts). A friend without the app used to get a
+  pierre:// link that opened nothing. Served by GitHub Pages: symbioose.github.io/remi-privacy/challenge/
+  (repo Symbioose/remi-privacy, folder challenge/, copied from here). No third party, no cookie, no measure.
+  The source of the four pages beside it (en/, zh-Hant/…: one preview per language, made by build.mjs); the links
+  already sent come here.
+  The query (ids, from, score) stays in the page: it is only written as text and passed on to the app.
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>三句法文，你敢挑戰嗎？</title>
+<meta property="og:title" content="三句法文，你敢挑戰嗎？">
+<meta property="og:description" content="巴黎鴿子 Rémi 會聽你說，幫你打分數。">
+<meta property="og:image" content="https://symbioose.github.io/remi-privacy/challenge/zh-Hant/preview.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // The Smart App Banner carries the challenge to the app when it is installed (Safari reads it while parsing).
+  var query = location.search.replace(/[^\w.=&%?~+-]/g, "");
+  var deep = "pierre://challenge" + query;
+  var banner = document.createElement("meta");
+  banner.name = "apple-itunes-app";
+  banner.content = "app-id=6843251874, app-argument=" + deep;
+  document.head.appendChild(banner);
+</script>
+<style>
+  :root { --bg:#FFF8EE; --ink:#2A2521; --soft:#6B625A; --red:#D93A3F; --teal:#007F86; --card:#FFFFFF; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1B1A1E; --ink:#F6EFE6; --soft:#B9AFA5; --teal:#1FA3A3; --card:#28262C; } }
+  * { box-sizing:border-box; margin:0; }
+  body { min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:28px 24px calc(28px + env(safe-area-inset-bottom)); background:var(--bg); color:var(--ink); font:400 1.0625rem/1.45 ui-rounded, -apple-system, system-ui, sans-serif; text-align:center; }
+  img { width:min(56vw,240px); height:auto; }
+  h1 { font-size:1.75rem; line-height:1.2; max-width:20ch; text-wrap:balance; }
+  p { color:var(--soft); max-width:32ch; text-wrap:pretty; }
+  a { display:block; width:min(100%,340px); min-height:54px; padding:15px 20px; border-radius:18px; font-weight:700; text-decoration:none; }
+  #get { background:#007F86; color:#FFFFFF; }
+  #open { background:var(--card); color:var(--teal); }
+  a:focus-visible { outline:3px solid var(--teal); outline-offset:3px; }
+</style>
+</head>
+<body>
+<img src="../remi.webp" alt="" width="480" height="640">
+<h1 id="title">三句法文，你敢挑戰嗎？</h1>
+<p id="body">巴黎鴿子 Rémi 會聽你說，幫你打分數。</p>
+<a id="get" href="https://apps.apple.com/app/id6843251874">到 App Store 下載 Rémi</a>
+<a id="open" href="pierre://challenge">我有 App，開始挑戰</a>
+<script>
+  var texts = {
+    en: { lang: "en", title: "Three French lines. Dare to try?", rival: "{name} scored {score} in French. Can you beat it?", body: "Rémi, the Paris pigeon, listens and scores your French.", get: "Get Rémi on the App Store", open: "I have the app: play" },
+    tw: { lang: "zh-Hant", title: "三句法文，你敢挑戰嗎？", rival: "{name} 的法文拿了 {score} 分，你能贏嗎？", body: "巴黎鴿子 Rémi 會聽你說，幫你打分數。", get: "到 App Store 下載 Rémi", open: "我有 App，開始挑戰" },
+    hk: { lang: "zh-HK", title: "三句法文，夠唔夠膽試？", rival: "{name} 嘅法文攞咗 {score} 分，你贏唔贏到？", body: "巴黎鴿子 Rémi 會聽你講，幫你計分。", get: "去 App Store 下載 Rémi", open: "我有 App，開始挑戰" },
+    cn: { lang: "zh-Hans", title: "三句法语，你敢挑战吗？", rival: "{name} 的法语拿了 {score} 分，你能赢吗？", body: "巴黎鸽子 Rémi 会听你说，给你打分。", get: "到 App Store 下载 Rémi", open: "我有 App，开始挑战" }
+  };
+  var page = "tw";
+  var l = (navigator.language || "en").toLowerCase();
+  var t = /^yue|^zh.*(hk|mo)/.test(l) ? texts.hk : /^zh.*(tw|hant)/.test(l) ? texts.tw : /^zh/.test(l) ? texts.cn : /^en/.test(l) ? texts.en : texts[page];
+  var params = new URLSearchParams(location.search);
+  var name = (params.get("from") || "").slice(0, 20), score = Number(params.get("score"));
+  document.documentElement.lang = t.lang;
+  document.getElementById("title").textContent = name && score > 0 && score <= 100 ? t.rival.replace("{name}", function () { return name; }).replace("{score}", String(Math.round(score))) : t.title;
+  document.getElementById("body").textContent = t.body;
+  document.getElementById("get").textContent = t.get;
+  document.getElementById("open").textContent = t.open;
+  document.getElementById("open").href = deep;
+</script>
+</body>
+</html>
